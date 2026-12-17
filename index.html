@@ -1,51 +1,208 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GiftGuru | AI personal shopper</title>
-<meta name="description" content="Tell the AI who the gift is for and get picks with reasons.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>GiftGuru | Find the Perfect Gift</title>
+  <meta name="description" content="Discover thoughtful gifts with GiftGuru, your personal AI gift shopper.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<header class="top">
-  <a class="brand" href="#">GiftGuru</a>
-  <button id="cartBtn" class="cart-btn">Cart (<span id="cartCount">0</span>)</button>
-</header>
-<main>
-  <section class="hero">
-    <span class="badge">AI personal shopper</span>
-    <h1>Tell us who the gift is for.</h1>
-    <p class="sub">Write it like you would tell a friend. English or Roman Urdu both work.</p>
-    <form id="askForm" class="ask">
-      <input id="askInput" type="text" placeholder="Papa ke liye 2000 tak ka gift, cricket pasand hai" autocomplete="off" required>
-      <button type="submit">Find gifts</button>
-    </form>
-    <div class="chips" id="examples">
-      <button type="button">Mom, under 1500, loves candles</button>
-      <button type="button">Student friend, 3000 budget, study</button>
-      <button type="button">Gym lover under 2500</button>
+
+  <div class="announcement">
+    <p>Make every moment special with the perfect gift <span>✦</span></p>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#">Gift<span>Guru.</span></a>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop Gifts</a>
+      <a href="#ai-shopper">AI Gift Finder</a>
+    </nav>
+
+    <button id="cartBtn" class="cart-btn">
+      ♡ Cart (<span id="cartCount">0</span>)
+    </button>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <span class="badge">✦ YOUR PERSONAL GIFT ASSISTANT</span>
+
+        <h1>
+          Gifts that make
+          <span>hearts smile.</span>
+        </h1>
+
+        <p class="sub">
+          Find something special for every person and every occasion.
+          Thoughtful gifts, made easy with GiftGuru.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#shop" class="hero-btn">Explore Gifts <span>→</span></a>
+          <a href="#ai-shopper" class="hero-link">Find a gift with AI ↗</a>
+        </div>
+
+        <div class="hero-trust">
+          <span>✦ Thoughtful choices</span>
+          <span>✦ Gifts for everyone</span>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-decoration decoration-one">✿</div>
+        <div class="hero-decoration decoration-two">♡</div>
+
+        <div class="gift-art">
+          <div class="gift-ribbon"></div>
+          <div class="gift-box">🎁</div>
+          <div class="gift-caption">
+            <span>Made with love</span>
+            <strong>Just for you ♡</strong>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <span>🎀</span>
+        <div>
+          <strong>Thoughtful Gifts</strong>
+          <p>Picked with care</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <span>✨</span>
+        <div>
+          <strong>AI Gift Finder</strong>
+          <p>Find your perfect match</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <span>💝</span>
+        <div>
+          <strong>For Everyone</strong>
+          <p>Something for every heart</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero ai-section" id="ai-shopper">
+
+      <div class="ai-heading">
+        <span class="badge">✦ SMART GIFT FINDER</span>
+        <h2>Not sure what to gift?</h2>
+        <p class="sub">
+          Tell us who you're shopping for, their interests and your budget.
+          Let GiftGuru find something they'll love.
+        </p>
+      </div>
+
+      <form id="askForm" class="ask">
+        <input
+          id="askInput"
+          type="text"
+          placeholder="Papa ke liye 2000 tak ka gift, cricket pasand hai"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Find My Gift →</button>
+      </form>
+
+      <div class="chips" id="examples">
+        <button type="button">Mom, under 1500, loves candles</button>
+        <button type="button">Student friend, 3000 budget, study</button>
+        <button type="button">Gym lover under 2500</button>
+      </div>
+
+      <div id="answer" class="answer" aria-live="polite"></div>
+
+    </section>
+
+    <section class="shop" id="shop">
+
+      <div class="shop-heading">
+        <div>
+          <span class="badge">✦ THE GIFT COLLECTION</span>
+          <h2>Find something lovely.</h2>
+          <p>Little things that create big smiles.</p>
+        </div>
+        <span class="shop-note">Made for every occasion ♡</span>
+      </div>
+
+      <div class="shop-tools">
+        <input
+          id="search"
+          type="search"
+          placeholder="Search your favourite gifts..."
+          aria-label="Search products"
+        >
+      </div>
+
+      <div class="chips" id="cats"></div>
+
+      <div id="grid" class="grid"></div>
+
+    </section>
+
+    <section class="closing">
+      <span>♡</span>
+      <h2>Make someone feel special.</h2>
+      <p>The perfect gift is just a little thought away.</p>
+      <a href="#shop">Explore the collection →</a>
+    </section>
+
+  </main>
+
+  <aside id="cart" class="cart" aria-hidden="true">
+
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button id="closeCart">Close ✕</button>
     </div>
-    <div id="answer" class="answer" aria-live="polite"></div>
-  </section>
-  <section class="shop">
-    <h2>Shop all gifts</h2>
-    <input id="search" type="search" placeholder="Search products" aria-label="Search products">
-    <div class="chips" id="cats"></div>
-    <div id="grid" class="grid"></div>
-  </section>
-</main>
-<aside id="cart" class="cart" aria-hidden="true">
-  <div class="cart-head"><h2>Your cart</h2><button id="closeCart">Close</button></div>
-  <ul id="cartItems"></ul>
-  <p class="total">Total: <strong id="cartTotal">Rs 0</strong></p>
-  <button id="checkoutBtn" class="checkout">Place demo order</button>
-  <p id="orderMsg" class="order-msg"></p>
-</aside>
-<div id="toast" class="toast" role="status"></div>
-<footer>Demo store for portfolio use. No real payments.</footer>
-<script src="app.js"></script>
+
+    <ul id="cartItems"></ul>
+
+    <p class="total">
+      Total: <strong id="cartTotal">Rs 0</strong>
+    </p>
+
+    <button id="checkoutBtn" class="checkout">Place demo order</button>
+
+    <p id="orderMsg" class="order-msg"></p>
+
+  </aside>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <footer>
+    <a class="brand" href="#">Gift<span>Guru.</span></a>
+    <p>Made with ♡ for thoughtful gifting.</p>
+    <small>Demo store for portfolio use. No real payments.</small>
+  </footer>
+
+  <script src="app.js"></script>
+
 </body>
 </html>
