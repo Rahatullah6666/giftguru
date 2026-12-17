@@ -15,8 +15,25 @@ const byId = id => products.find(p => p.id === id);
 function tile(p) {
   const t = el("div", "tile");
   t.style.background = tints[p.cat] || "#eee";
-  const emoji = () => { t.replaceChildren(); t.textContent = p.emoji; };
-  if (p.img) { const i = new Image(); i.alt = p.name; i.onerror = emoji; i.src = p.img; t.append(i); } else emoji();
+
+  const fallback = () => {
+    t.replaceChildren();
+    t.textContent = p.emoji || "🎁";
+  };
+
+  const imagePath = p.image || p.img;
+
+  if (imagePath) {
+    const i = new Image();
+    i.alt = p.name || "Gift product";
+    i.loading = "lazy";
+    i.onerror = fallback;
+    i.src = imagePath;
+    t.replaceChildren(i);
+  } else {
+    fallback();
+  }
+
   return t;
 }
 function card(p, why) {
