@@ -1,5 +1,9 @@
 
-const $ = (selector) => document.querySelector(selector);
+"use strict";
+
+/* ================================
+   GIFTGURU - MAIN APP
+================================ */
 
 const STORAGE = {
   cart: "gg-cart",
@@ -10,31 +14,40 @@ const STORAGE = {
 let products = [];
 let cart = [];
 let wishlist = [];
-let selectedProduct = null;
-let activeCategory = "All";
+let activeProduct = null;
 
-const readStorage = (key, fallback) => {
+const $ = (selector) => document.querySelector(selector);
+
+function readStorage(key, fallback) {
   try {
     const value = JSON.parse(localStorage.getItem(key));
     return value ?? fallback;
   } catch {
     return fallback;
   }
-};
+}
 
-const saveCart = () => {
-  localStorage.setItem(STORAGE.cart, JSON.stringify(cart));
-};
+function saveStorage(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
 
-const saveWishlist = () => {
-  localStorage.setItem(STORAGE.wishlist, JSON.stringify(wishlist));
-};
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
 
-const money = (amount) =>
-  "Rs. " + Number(amount || 0).toLocaleString("en-PK");
+function money(value) {
+  return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+}
 
-const byId = (id) =>
-  products.find((product) => String(product.id) === String(id));
+function byId(id) {
+  return products.find((product) => String(product.id) === String(id));
+}
 
 function showToast(message) {
   const toast = $("#toast");
@@ -49,207 +62,169 @@ function showToast(message) {
   }, 2500);
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
+/* ================================
+   PRODUCT IMAGE
+================================ */
 
-function productImage(product) {
-  const image = product.image || product.img;
+function productImage(product, className = "") {
+  const image = product.image || product.img || "";
+  const safeImage = escapeHTML(image);
 
-  if (!image) {
-    return `<div class="tile">${escapeHTML(product.emoji || "🎁")}</div>`;
+  if (!safeImage) {
+    return `<div class="product-image ${className}">${escapeHTML(product.emoji || "🎁")}</div>`;
   }
 
   return `
-    <div class="tile">
+    <div class="product-image ${className}">
       <img
-        src="${escapeHTML(image)}"
+        src="./${safeImage.replace(/^\.?\//, "")}"
         alt="${escapeHTML(product.name)}"
         loading="lazy"
-        onerror="this.parentElement.innerHTML='🎁'"
+        onerror="this.style.display='none';this.parentElement.innerHTML='<span>🎁</span>';"
       >
     </div>
   `;
 }
 
-function productDescription(product) {
-  if (product.description) return product.description;
-
-  const descriptions = {
-    Fitness: "A thoughtful gift for someone who loves fitness and an active lifestyle.",
-    Tech: "A smart and useful gift for someone who enjoys technology.",
-    Fashion: "A stylish gift for someone who loves fashion and personal style.",
-    Home: "A lovely gift to make someone's home feel more special.",
-    Books: "A thoughtful choice for readers and book lovers.",
-    Treats: "A delightful treat to make someone's day sweeter."
-  };
-
-  return descriptions[product.cat] ||
-    "A special gift selected to make someone's day memorable.";
-}
-
-/* PRODUCT CARD */
+/* ================================
+   PRODUCT CARD
+================================ */
 
 function productCard(product) {
-  const id = escapeHTML(product.id);
-  const isSaved = wishlist.some(
-    (item) => String(item) === String(product.id)
-  );
+  const isLiked = wishlist.includes(String(product.id));
 
   return `
-    <article class="card">
-      <div
-        class="product-image"
-        data-view="${id}"
-        role="button"
-        tabindex="0"
-        aria-label="View ${escapeHTML(product.name)}"
-      >
+    <article class="product-card">
+      <div class="product-card-image" data-detail="${escapeHTML(product.id)}">
         ${productImage(product)}
+        <button
+          class="wishlist-action ${isLiked ? "active" : ""}"
+          data-wishlist="${escapeHTML(product.id)}"
+          aria-label="Add to wishlist"
+          type="button"
+        >${isLiked ? "♥" : "♡"}</button>
       </div>
 
-      <h3>${escapeHTML(product.name)}</h3>
-
-      <p class="price">${money(product.price)}</p>
-
-      <p class="why">
-        ${escapeHTML(product.why || productDescription(product))}
-      </p>
-
-      <button
-        class="detail-btn"
-        type="button"
-        data-view="${id}"
-      >
-        View Details
-      </button>
-
-      <div class="product-actions">
-        <button
-          class="add"
-          type="button"
-          data-add="${id}"
-        >
-          Add to Cart
-        </button>
-
-        <button
-          class="wishlist-action"
-          type="button"
-          data-wish="${id}"
-          aria-label="Add to wishlist"
-        >
-          ${isSaved ? "♥" : "♡"}
-        </button>
+      <div class="product-card-content">
+        <span class="product-category">${escapeHTML(product.cat || product.category || "Gift")}</span>
+        <h3 data-detail="${escapeHTML(product.id)}">${escapeHTML(product.name)}</h3>
+        <div class="product-card-bottom">
+          <strong>${money(product.price)}</strong>
+          <button class="add-cart" data-add="${escapeHTML(product.id)}" type="button">
+            Add to Cart
+          </button>
+        </div>
       </div>
     </article>
   `;
 }
 
-/* PRODUCT RENDERING */
+/* ================================
+   RENDER PRODUCTS
+================================ */
 
 function renderProducts(list = products) {
   const grid = $("#grid");
   if (!grid) return;
 
   if (!list.length) {
-    grid.innerHTML = `<p class="empty">No products found. Try another search.</p>`;
+    grid.innerHTML = `
+      <div class="empty-state">
+        <h3>No gifts found</h3>
+        <p>Try another search or category.</p>
+      </div>
+    `;
     return;
   }
 
   grid.innerHTML = list.map(productCard).join("");
 }
 
+/* ================================
+   CATEGORY FILTERS
+================================ */
+
+function setupCategories() {
+  const cats = $("#cats");
+  if (!cats) return;
+
+  const categories = [
+    "All",
+    ...new Set(products.map((p) => p.cat || p.category).filter(Boolean))
+  ];
+
+  cats.innerHTML = categories.map((category, index) => `
+    <button
+      class="category-btn ${index === 0 ? "active" : ""}"
+      data-category="${escapeHTML(category)}"
+      type="button"
+    >${escapeHTML(category)}</button>
+  `).join("");
+}
+
+let selectedCategory = "All";
+
 function filterProducts() {
-  const searchText = ($("#search")?.value || "")
-    .trim()
-    .toLowerCase();
+  const search = ($("#search")?.value || "").trim().toLowerCase();
 
   const filtered = products.filter((product) => {
+    const category = product.cat || product.category || "";
     const matchesCategory =
-      activeCategory === "All" ||
-      String(product.cat).toLowerCase() === activeCategory.toLowerCase();
+      selectedCategory === "All" || category === selectedCategory;
 
     const searchable = [
       product.name,
-      product.cat,
-      product.tags,
-      product.description
+      category,
+      ...(Array.isArray(product.tags) ? product.tags : [])
     ].join(" ").toLowerCase();
 
-    return matchesCategory && searchable.includes(searchText);
+    return matchesCategory && searchable.includes(search);
   });
 
   renderProducts(filtered);
 }
 
-/* CATEGORY FILTERS */
+/* ================================
+   CART
+================================ */
 
-function setupCategories() {
-  const container = $("#cats");
-  if (!container) return;
-
-  const categories = [
-    "All",
-    ...new Set(products.map((product) => product.cat).filter(Boolean))
-  ];
-
-  container.innerHTML = categories.map((category) => `
-    <button
-      type="button"
-      class="${category === activeCategory ? "on" : ""}"
-      data-category="${escapeHTML(category)}"
-    >
-      ${escapeHTML(category)}
-    </button>
-  `).join("");
+function saveCart() {
+  saveStorage(STORAGE.cart, cart);
 }
-
-/* CART */
 
 function addToCart(id) {
   const product = byId(id);
   if (!product) return;
 
-  const existing = cart.find(
-    (item) => String(item.id) === String(id)
-  );
+  const existing = cart.find((item) => String(item.id) === String(id));
 
   if (existing) {
-    existing.qty += 1;
+    existing.quantity = Number(existing.quantity || 1) + 1;
   } else {
-    cart.push({
-      id: product.id,
-      qty: 1
-    });
+    cart.push({ id: product.id, quantity: 1 });
   }
 
   saveCart();
   renderCart();
-  showToast(`${product.name} added to cart!`);
+  showToast("Added to your cart!");
 }
 
-function updateQuantity(id, change) {
-  const item = cart.find(
-    (entry) => String(entry.id) === String(id)
-  );
-
+function changeQuantity(id, amount) {
+  const item = cart.find((entry) => String(entry.id) === String(id));
   if (!item) return;
 
-  item.qty += change;
+  item.quantity = Number(item.quantity || 1) + amount;
 
-  if (item.qty <= 0) {
-    cart = cart.filter(
-      (entry) => String(entry.id) !== String(id)
-    );
+  if (item.quantity <= 0) {
+    cart = cart.filter((entry) => String(entry.id) !== String(id));
   }
 
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter((item) => String(item.id) !== String(id));
   saveCart();
   renderCart();
 }
@@ -257,51 +232,146 @@ function updateQuantity(id, change) {
 function cartTotal() {
   return cart.reduce((total, item) => {
     const product = byId(item.id);
-    return total + (product ? product.price * item.qty : 0);
+    return total + (product ? product.price * item.quantity : 0);
   }, 0);
 }
 
 function renderCart() {
-  const count = cart.reduce(
-    (total, item) => total + item.qty,
-    0
-  );
+  const cartItems = $("#cartItems");
+  const cartCount = $("#cartCount");
+  const cartTotalElement = $("#cartTotal");
 
-  if ($("#cartCount")) {
-    $("#cartCount").textContent = count;
-  }
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
 
-  const list = $("#cartItems");
-  if (!list) return;
+  if (cartCount) cartCount.textContent = count;
+  if (cartTotalElement) cartTotalElement.textContent = money(cartTotal());
+
+  if (!cartItems) return;
 
   if (!cart.length) {
-    list.innerHTML = `<li class="empty">Your cart is empty.</li>`;
-  } else {
-    list.innerHTML = cart.map((item) => {
-      const product = byId(item.id);
-      if (!product) return "";
-
-      return `
-        <li>
-          <div>
-            <strong>${escapeHTML(product.name)}</strong>
-            <small>${money(product.price)} × ${item.qty}</small>
-          </div>
-
-          <div class="qty">
-            <button type="button" data-qty="${escapeHTML(item.id)}" data-change="-1">−</button>
-            <span>${item.qty}</span>
-            <button type="button" data-qty="${escapeHTML(item.id)}" data-change="1">+</button>
-          </div>
-        </li>
-      `;
-    }).join("");
+    cartItems.innerHTML = `
+      <div class="empty-state">
+        <p>Your cart is empty 🛒</p>
+      </div>
+    `;
+    return;
   }
 
-  if ($("#cartTotal")) {
-    $("#cartTotal").textContent = money(cartTotal());
-  }
+  cartItems.innerHTML = cart.map((item) => {
+    const product = byId(item.id);
+    if (!product) return "";
+
+    return `
+      <div class="cart-item">
+        ${productImage(product)}
+        <div class="cart-item-info">
+          <h4>${escapeHTML(product.name)}</h4>
+          <p>${money(product.price)}</p>
+          <div class="quantity-control">
+            <button type="button" data-minus="${product.id}">−</button>
+            <span>${item.quantity}</span>
+            <button type="button" data-plus="${product.id}">+</button>
+          </div>
+        </div>
+        <button type="button" data-remove="${product.id}" aria-label="Remove">×</button>
+      </div>
+    `;
+  }).join("");
 }
+
+/* ================================
+   WISHLIST
+================================ */
+
+function saveWishlist() {
+  saveStorage(STORAGE.wishlist, wishlist);
+}
+
+function toggleWishlist(id) {
+  const product = byId(id);
+  if (!product) return;
+
+  const key = String(id);
+
+  if (wishlist.includes(key)) {
+    wishlist = wishlist.filter((item) => item !== key);
+    showToast("Removed from wishlist");
+  } else {
+    wishlist.push(key);
+    showToast("Added to wishlist!");
+  }
+
+  saveWishlist();
+  renderWishlist();
+  renderProducts();
+}
+
+function renderWishlist() {
+  const grid = $("#wishlistGrid");
+  const count = $("#wishlistCount");
+
+  if (count) count.textContent = wishlist.length;
+  if (!grid) return;
+
+  const items = wishlist.map(byId).filter(Boolean);
+
+  if (!items.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <p>Your wishlist is empty ♡</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = items.map(productCard).join("");
+}
+
+/* ================================
+   PRODUCT DETAILS
+================================ */
+
+function openProduct(id) {
+  const product = byId(id);
+  if (!product) return;
+
+  activeProduct = product;
+
+  const modal = $("#productModal");
+  if (!modal) return;
+
+  const image = $("#detailImage");
+  const name = $("#detailName");
+  const price = $("#detailPrice");
+  const description = $("#detailDescription");
+
+  if (image) {
+    image.innerHTML = productImage(product);
+  }
+
+  if (name) name.textContent = product.name;
+  if (price) price.textContent = money(product.price);
+
+  if (description) {
+    description.textContent =
+      `${product.name} is a thoughtful gift choice. Perfect for making someone's day special.`;
+  }
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeProduct() {
+  const modal = $("#productModal");
+  if (!modal) return;
+
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+/* ================================
+   CART PANEL
+================================ */
 
 function openCart() {
   $("#cart")?.classList.add("open");
@@ -311,219 +381,9 @@ function closeCart() {
   $("#cart")?.classList.remove("open");
 }
 
-/* WISHLIST */
-
-function toggleWishlist(id) {
-  const product = byId(id);
-  if (!product) return;
-
-  const exists = wishlist.some(
-    (item) => String(item) === String(id)
-  );
-
-  if (exists) {
-    wishlist = wishlist.filter(
-      (item) => String(item) !== String(id)
-    );
-    showToast("Removed from wishlist");
-  } else {
-    wishlist.push(product.id);
-    showToast("Added to wishlist!");
-  }
-
-  saveWishlist();
-  renderWishlist();
-  filterProducts();
-
-  if (selectedProduct) {
-    updateDetailWishlistButton();
-  }
-}
-
-function renderWishlist() {
-  const count = $("#wishlistCount");
-
-  if (count) {
-    count.textContent = wishlist.length;
-  }
-
-  const grid = $("#wishlistGrid");
-  if (!grid) return;
-
-  const savedProducts = wishlist
-    .map((id) => byId(id))
-    .filter(Boolean);
-
-  if (!savedProducts.length) {
-    grid.innerHTML = `<p class="empty">Your wishlist is empty. Save your favourite gifts here!</p>`;
-    return;
-  }
-
-  grid.innerHTML = savedProducts
-    .map(productCard)
-    .join("");
-}
-
-/* PRODUCT DETAILS MODAL */
-
-function openProduct(id) {
-  const product = byId(id);
-  if (!product) return;
-
-  selectedProduct = product;
-
-  const imageContainer = $("#detailImage");
-
-  if (imageContainer) {
-    imageContainer.innerHTML = productImage(product);
-  }
-
-  if ($("#detailName")) {
-    $("#detailName").textContent = product.name;
-  }
-
-  if ($("#detailPrice")) {
-    $("#detailPrice").textContent = money(product.price);
-  }
-
-  if ($("#detailDescription")) {
-    $("#detailDescription").textContent =
-      productDescription(product);
-  }
-
-  updateDetailWishlistButton();
-
-  $("#productModal")?.classList.add("show");
-}
-
-function closeProduct() {
-  $("#productModal")?.classList.remove("show");
-  selectedProduct = null;
-}
-
-function updateDetailWishlistButton() {
-  const button = $("#detailWishlist");
-  if (!button || !selectedProduct) return;
-
-  const saved = wishlist.some(
-    (id) => String(id) === String(selectedProduct.id)
-  );
-
-  button.textContent = saved
-    ? "♥ Saved to Wishlist"
-    : "♡ Add to Wishlist";
-}
-
-/* AI GIFT FINDER */
-
-function findLocalRecommendations(query) {
-  const words = query.toLowerCase().split(/\s+/);
-
-  const scored = products.map((product) => {
-    const text = [
-      product.name,
-      product.cat,
-      product.tags,
-      product.description
-    ].join(" ").toLowerCase();
-
-    let score = 0;
-
-    words.forEach((word) => {
-      if (word.length > 2 && text.includes(word)) {
-        score += 1;
-      }
-    });
-
-    return { product, score };
-  });
-
-  return scored
-    .filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
-    .map((item) => item.product);
-}
-
-function showRecommendations(list, query) {
-  const answer = $("#answer");
-  if (!answer) return;
-
-  if (!list.length) {
-    answer.innerHTML = `
-      <p class="lead">No exact match found.</p>
-      <p>Try searching for tech, fitness, fashion, books, home or treats.</p>
-    `;
-    return;
-  }
-
-  answer.innerHTML = `
-    <p class="lead">Gift ideas for "${escapeHTML(query)}"</p>
-    <div class="picks">
-      ${list.map(productCard).join("")}
-    </div>
-  `;
-}
-
-async function getGiftIdeas(query) {
-  const answer = $("#answer");
-  if (!answer || !query.trim()) return;
-
-  answer.innerHTML = `<p class="think">Finding thoughtful gift ideas</p>`;
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ message: query })
-    });
-
-    if (!response.ok) {
-      throw new Error("AI service unavailable");
-    }
-
-    const data = await response.json();
-
-    if (data.products && Array.isArray(data.products)) {
-      const recommendations = data.products
-        .map((item) => byId(item.id) || item)
-        .filter(Boolean);
-
-      showRecommendations(recommendations, query);
-      return;
-    }
-
-    throw new Error("No product list returned");
-  } catch {
-    const recommendations = findLocalRecommendations(query);
-    showRecommendations(recommendations, query);
-  }
-}
-
-/* CHECKOUT */
-
-function renderCheckoutSummary() {
-  const container = $("#checkoutItems");
-  if (!container) return;
-
-  container.innerHTML = cart.map((item) => {
-    const product = byId(item.id);
-    if (!product) return "";
-
-    return `
-      <div class="checkout-item">
-        <span>${escapeHTML(product.name)} × ${item.qty}</span>
-        <strong>${money(product.price * item.qty)}</strong>
-      </div>
-    `;
-  }).join("");
-
-  if ($("#checkoutTotal")) {
-    $("#checkoutTotal").textContent = money(cartTotal());
-  }
-}
+/* ================================
+   CHECKOUT
+================================ */
 
 function openCheckout() {
   if (!cart.length) {
@@ -531,22 +391,46 @@ function openCheckout() {
     return;
   }
 
+  const modal = $("#checkoutModal");
+  if (!modal) {
+    showToast("Checkout form is unavailable.");
+    return;
+  }
+
+  const items = $("#checkoutItems");
+  const total = $("#checkoutTotal");
+
+  if (items) {
+    items.innerHTML = cart.map((item) => {
+      const product = byId(item.id);
+      return product
+        ? `<p>${escapeHTML(product.name)} × ${item.quantity} — ${money(product.price * item.quantity)}</p>`
+        : "";
+    }).join("");
+  }
+
+  if (total) total.textContent = money(cartTotal());
+
+  $("#checkoutMessage") && ($("#checkoutMessage").textContent = "");
+
   closeCart();
-  renderCheckoutSummary();
-  $("#checkoutMessage")?.replaceChildren();
-  $("#checkoutModal")?.classList.add("show");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
 }
 
 function closeCheckout() {
-  $("#checkoutModal")?.classList.remove("show");
+  const modal = $("#checkoutModal");
+  if (!modal) return;
+
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
 }
 
-function placeDemoOrder(event) {
+function placeOrder(event) {
   event.preventDefault();
 
   if (!cart.length) {
     showToast("Your cart is empty!");
-    closeCheckout();
     return;
   }
 
@@ -556,59 +440,126 @@ function placeDemoOrder(event) {
   const address = $("#customerAddress")?.value.trim();
   const payment = $("#paymentMethod")?.value;
 
+  const message = $("#checkoutMessage");
+
   if (!name || !phone || !city || !address || !payment) {
-    showToast("Please complete all fields.");
+    if (message) message.textContent = "Please complete all fields.";
     return;
   }
 
   const order = {
     orderId: "GG" + Date.now(),
-    customer: {
-      name,
-      phone,
-      city,
-      address,
-      payment
-    },
+    customer: { name, phone, city, address },
+    payment,
     items: cart.map((item) => ({
-      ...item,
-      product: byId(item.id)?.name || "Product"
+      id: item.id,
+      quantity: item.quantity
     })),
     total: cartTotal(),
-    date: new Date().toISOString(),
-    status: "Demo order"
+    createdAt: new Date().toISOString()
   };
 
   const orders = readStorage(STORAGE.orders, []);
   orders.push(order);
-
-  localStorage.setItem(
-    STORAGE.orders,
-    JSON.stringify(orders)
-  );
+  saveStorage(STORAGE.orders, orders);
 
   cart = [];
   saveCart();
   renderCart();
 
-  const message = $("#checkoutMessage");
-
   if (message) {
-    message.innerHTML = `
-      <p class="order-msg">
-        Thank you, ${escapeHTML(name)}!
-        Your demo order ${escapeHTML(order.orderId)}
-        has been created on this device.
-      </p>
-      <p>This is a demo only. No real order or payment was submitted.</p>
-    `;
+    message.textContent =
+      "Demo order placed successfully! Order ID: " + order.orderId;
   }
 
   $("#checkoutForm")?.reset();
-  showToast("Demo order created!");
+  showToast("Demo order placed!");
 }
 
-/* EVENT LISTENERS */
+/* ================================
+   AI GIFT FINDER
+================================ */
+
+function localGiftSuggestions(query) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+
+  const ranked = products.map((product) => {
+    const searchable = [
+      product.name,
+      product.cat || product.category,
+      ...(Array.isArray(product.tags) ? product.tags : [])
+    ].join(" ").toLowerCase();
+
+    const score = words.reduce((total, word) => {
+      return total + (searchable.includes(word) ? 1 : 0);
+    }, 0);
+
+    return { product, score };
+  });
+
+  return ranked
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((item) => item.product);
+}
+
+async function findGift(query) {
+  const answer = $("#answer");
+  if (!answer) return;
+
+  if (!query.trim()) {
+    answer.textContent = "Tell me who you're shopping for and what they like.";
+    return;
+  }
+
+  answer.innerHTML = "<p>Finding thoughtful gift ideas...</p>";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: query })
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+
+      if (data.reply || data.message || data.answer) {
+        answer.textContent = data.reply || data.message || data.answer;
+        return;
+      }
+    }
+  } catch (error) {
+    console.log("AI service unavailable. Using local suggestions.");
+  }
+
+  const suggestions = localGiftSuggestions(query);
+
+  if (!suggestions.length) {
+    answer.innerHTML = `
+      <p>Try searching for gifts like books, fitness, tech, fashion or home.</p>
+    `;
+    return;
+  }
+
+  answer.innerHTML = `
+    <p>Here are some gift ideas for you:</p>
+    <div class="gift-suggestions">
+      ${suggestions.map((product) => `
+        <div class="gift-suggestion">
+          <strong>${escapeHTML(product.name)}</strong>
+          <span>${money(product.price)}</span>
+          <button type="button" data-add="${escapeHTML(product.id)}">Add to Cart</button>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* ================================
+   EVENT LISTENERS
+================================ */
 
 function setupEvents() {
   $("#search")?.addEventListener("input", filterProducts);
@@ -617,15 +568,11 @@ function setupEvents() {
     const button = event.target.closest("[data-category]");
     if (!button) return;
 
-    activeCategory = button.dataset.category;
+    selectedCategory = button.dataset.category;
 
-    $("#cats").querySelectorAll("[data-category]")
-      .forEach((item) => {
-        item.classList.toggle(
-          "on",
-          item.dataset.category === activeCategory
-        );
-      });
+    $("#cats").querySelectorAll("[data-category]").forEach((item) => {
+      item.classList.toggle("active", item === button);
+    });
 
     filterProducts();
   });
@@ -637,104 +584,77 @@ function setupEvents() {
       return;
     }
 
-    const wishButton = event.target.closest("[data-wish]");
-    if (wishButton) {
-      toggleWishlist(wishButton.dataset.wish);
+    const wishlistButton = event.target.closest("[data-wishlist]");
+    if (wishlistButton) {
+      event.stopPropagation();
+      toggleWishlist(wishlistButton.dataset.wishlist);
       return;
     }
 
-    const viewButton = event.target.closest("[data-view]");
-    if (viewButton) {
-      openProduct(viewButton.dataset.view);
+    const detailButton = event.target.closest("[data-detail]");
+    if (detailButton) {
+      openProduct(detailButton.dataset.detail);
       return;
     }
 
-    const quantityButton = event.target.closest("[data-qty]");
-    if (quantityButton) {
-      updateQuantity(
-        quantityButton.dataset.qty,
-        Number(quantityButton.dataset.change)
-      );
+    const plus = event.target.closest("[data-plus]");
+    if (plus) {
+      changeQuantity(plus.dataset.plus, 1);
+      return;
     }
-  });
 
-  document.addEventListener("keydown", (event) => {
-    const viewButton = event.target.closest("[data-view]");
+    const minus = event.target.closest("[data-minus]");
+    if (minus) {
+      changeQuantity(minus.dataset.minus, -1);
+      return;
+    }
 
-    if (
-      viewButton &&
-      (event.key === "Enter" || event.key === " ")
-    ) {
-      event.preventDefault();
-      openProduct(viewButton.dataset.view);
+    const remove = event.target.closest("[data-remove]");
+    if (remove) {
+      removeFromCart(remove.dataset.remove);
     }
   });
 
   $("#cartBtn")?.addEventListener("click", openCart);
   $("#closeCart")?.addEventListener("click", closeCart);
+  $("#checkoutBtn")?.addEventListener("click", openCheckout);
 
   $("#wishlistBtn")?.addEventListener("click", () => {
-    $("#wishlist")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  });
-
-  $("#detailAdd")?.addEventListener("click", () => {
-    if (!selectedProduct) return;
-
-    addToCart(selectedProduct.id);
-    closeProduct();
-  });
-
-  $("#detailWishlist")?.addEventListener("click", () => {
-    if (selectedProduct) {
-      toggleWishlist(selectedProduct.id);
-    }
+    $("#wishlist")?.scrollIntoView({ behavior: "smooth" });
   });
 
   $("#closeProduct")?.addEventListener("click", closeProduct);
   $("#closeCheckout")?.addEventListener("click", closeCheckout);
 
-  $("#productModal")?.addEventListener("click", (event) => {
-    if (event.target.id === "productModal") {
-      closeProduct();
-    }
+  $("#detailAdd")?.addEventListener("click", () => {
+    if (!activeProduct) return;
+    addToCart(activeProduct.id);
+    closeProduct();
   });
 
-  $("#checkoutModal")?.addEventListener("click", (event) => {
-    if (event.target.id === "checkoutModal") {
-      closeCheckout();
-    }
+  $("#detailWishlist")?.addEventListener("click", () => {
+    if (!activeProduct) return;
+    toggleWishlist(activeProduct.id);
   });
 
-  $("#checkoutBtn")?.addEventListener("click", openCheckout);
-
-  $("#checkoutForm")?.addEventListener(
-    "submit",
-    placeDemoOrder
-  );
+  $("#checkoutForm")?.addEventListener("submit", placeOrder);
 
   $("#askForm")?.addEventListener("submit", (event) => {
     event.preventDefault();
-
-    const query = $("#askInput")?.value.trim();
-    if (query) getGiftIdeas(query);
+    findGift($("#askInput")?.value || "");
   });
 
   $("#examples")?.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
 
-    const query =
-      button.dataset.query ||
-      button.textContent.trim();
+    const text = button.dataset.prompt || button.textContent.trim();
+    const input = $("#askInput");
 
-    if ($("#askInput")) {
-      $("#askInput").value = query;
+    if (input) {
+      input.value = text;
+      findGift(text);
     }
-
-    getGiftIdeas(query);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -746,46 +666,77 @@ function setupEvents() {
   });
 }
 
-/* INITIALIZATION */
+/* ================================
+   LOAD PRODUCTS
+================================ */
 
-async function initializeApp() {
-  cart = readStorage(STORAGE.cart, []);
-  wishlist = readStorage(STORAGE.wishlist, []);
+async function loadProducts() {
+  const grid = $("#grid");
+
+  if (grid) {
+    grid.innerHTML = `
+      <div class="loading-state">
+        <p>Loading gifts...</p>
+      </div>
+    `;
+  }
 
   try {
-    const response = await fetch("products.json");
+    const response = await fetch("./products.json?v=" + Date.now(), {
+      cache: "no-store"
+    });
 
     if (!response.ok) {
-      throw new Error("Products could not be loaded");
+      throw new Error("products.json returned HTTP " + response.status);
     }
 
     const data = await response.json();
 
     products = Array.isArray(data)
       ? data
-      : data.products || [];
+      : Array.isArray(data.products)
+        ? data.products
+        : [];
 
-    if (!Array.isArray(products)) {
-      products = [];
+    if (!products.length) {
+      throw new Error("No products found inside products.json");
     }
 
+    console.log("GiftGuru products loaded:", products.length);
+
+    cart = readStorage(STORAGE.cart, []);
+    wishlist = readStorage(STORAGE.wishlist, []).map(String);
+
+    cart = cart.filter((item) => byId(item.id));
+    wishlist = wishlist.filter((id) => byId(id));
+
+    saveCart();
+    saveWishlist();
+
+    setupCategories();
+    setupEvents();
+
+    renderProducts();
+    renderCart();
+    renderWishlist();
+
   } catch (error) {
-    console.error("Product loading error:", error);
-    showToast("Unable to load products. Please refresh.");
+    console.error("GiftGuru loading error:", error);
+
+    if (grid) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <h3>Products could not load</h3>
+          <p>${escapeHTML(error.message)}</p>
+          <button type="button" onclick="location.reload()">Try Again</button>
+        </div>
+      `;
+    }
   }
-
-  cart = cart.filter((item) => byId(item.id));
-  wishlist = wishlist.filter((id) => byId(id));
-
-  saveCart();
-  saveWishlist();
-
-  setupCategories();
-  setupEvents();
-
-  renderProducts();
-  renderCart();
-  renderWishlist();
 }
 
-initializeApp();
+/* ================================
+   START APP
+================================ */
+
+loadProducts();
