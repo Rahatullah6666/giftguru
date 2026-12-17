@@ -77,7 +77,7 @@ function renderGrid() {
 // ---------- AI shopper ----------
 // Version 1 runs locally with keyword matching.
 // Later: set USE_API = true and add /api/chat (Vercel function) to call a real LLM.
-const USE_API = false;
+const USE_API = true;
 
 function localShopper(text) {
   const lower = text.toLowerCase();
@@ -102,12 +102,22 @@ function localShopper(text) {
 
 async function askShopper(text) {
   if (USE_API) {
-    const res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, products })
-    });
-    return res.json();
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text })
+      });
+      if (!res.ok) throw new Error("API error " + res.status);
+      const data = await res.json();
+      const picks = (data.picks || [])
+        .map(x => ({ p: products.find(pr => pr.id === x.id), reason: x.reason }))
+        .filter(x => x.p);
+      return { budget: Infinity, picks };
+    } catch (err) {
+      console.warn("AI unavailable, using local matcher:", err);
+      return localShopper(text);
+    }
   }
   return localShopper(text);
 }
@@ -127,12 +137,12 @@ async function handleAsk(text) {
   intro.textContent = `Top picks${budgetNote}:`;
   box.appendChild(intro);
 
-  result.picks.forEach(({ p, hits }) => {
+  result.picks.forEach(({ p, hits, reason }) => {
     const row = document.createElement("div");
     row.className = "pick";
     row.innerHTML = `<div class="emoji">${p.emoji}</div>
-      <div><strong>${p.name}</strong> (${money(p.price)})
-      <p class="why">Matches: ${hits.join(", ")}</p></div>`;
+      <div><strong>${p.name}</strong> (${money(p.price)})<p class="why"></p></div>`;
+    row.querySelector(".why").textContent = reason || `Matches: ${hits.join(", ")}`;
     const btn = document.createElement("button");
     btn.textContent = "Add";
     btn.onclick = () => addToCart(p.id);
