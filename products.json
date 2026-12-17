@@ -2,182 +2,182 @@
 [
   {
     "id": 1,
-    "name": "Cricket Bat Grip Kit",
-    "price": 1200,
-    "emoji": "🏏",
-    "image": "images/products/cricket-bat-grip-kit.jpg",
-    "cat": "Fitness",
-    "tags": ["cricket", "sports", "men", "dad"]
+    "name": "Smart Fitness Watch",
+    "price": 4999,
+    "emoji": "⌚",
+    "image": "images/products/product1.jpg",
+    "cat": "Tech",
+    "tags": ["watch", "fitness", "technology", "men", "women"]
   },
   {
     "id": 2,
     "name": "Wireless Earbuds",
-    "price": 3500,
+    "price": 3499,
     "emoji": "🎧",
-    "image": "images/products/wireless-earbuds.jpg",
+    "image": "images/products/product2.jpg",
     "cat": "Tech",
-    "tags": ["music", "tech", "gadgets"]
+    "tags": ["earbuds", "music", "wireless", "tech"]
   },
   {
     "id": 3,
-    "name": "Leather Wallet",
-    "price": 1800,
-    "emoji": "👛",
-    "image": "images/products/leather-wallet.jpg",
+    "name": "Premium Backpack",
+    "price": 2999,
+    "emoji": "🎒",
+    "image": "images/products/product3.jpg",
     "cat": "Fashion",
-    "tags": ["dad", "men", "fashion", "daily"]
+    "tags": ["bag", "backpack", "travel", "fashion"]
   },
   {
     "id": 4,
-    "name": "Study Desk Lamp",
-    "price": 1500,
-    "emoji": "💡",
-    "image": "images/products/study-desk-lamp.jpg",
-    "cat": "Home",
-    "tags": ["study", "student", "home"]
+    "name": "Skincare Gift Set",
+    "price": 2499,
+    "emoji": "🧴",
+    "image": "images/products/product4.jpg",
+    "cat": "Fashion",
+    "tags": ["skincare", "beauty", "self care", "women"]
   },
   {
     "id": 5,
-    "name": "Scented Candle Set",
-    "price": 900,
-    "emoji": "🕯️",
-    "image": "images/products/scented-candle-set.jpg",
-    "cat": "Home",
-    "tags": ["candles", "home", "mom", "women", "relax"]
+    "name": "Yoga Mat",
+    "price": 1999,
+    "emoji": "🧘",
+    "image": "images/products/product5.jpg",
+    "cat": "Fitness",
+    "tags": ["yoga", "fitness", "exercise", "health"]
   },
   {
     "id": 6,
-    "name": "Fitness Water Bottle",
-    "price": 800,
-    "emoji": "🥤",
-    "image": "images/products/fitness-water-bottle.jpg",
+    "name": "Dumbbell Set",
+    "price": 3999,
+    "emoji": "🏋️",
+    "image": "images/products/product6.jpg",
     "cat": "Fitness",
-    "tags": ["gym", "fitness", "sports"]
+    "tags": ["gym", "fitness", "workout", "exercise"]
   },
   {
     "id": 7,
-    "name": "Atomic Habits (Book)",
-    "price": 1100,
-    "emoji": "📘",
-    "image": "images/products/atomic-habits-book.jpg",
-    "cat": "Books",
-    "tags": ["books", "reading", "study"]
+    "name": "Ceramic Coffee Mug",
+    "price": 999,
+    "emoji": "☕",
+    "image": "images/products/product7.jpg",
+    "cat": "Home",
+    "tags": ["coffee", "mug", "home", "kitchen"]
   },
   {
     "id": 8,
-    "name": "Smart Watch Band",
-    "price": 2500,
-    "emoji": "⌚",
-    "image": "images/products/smart-watch-band.jpg",
-    "cat": "Tech",
-    "tags": ["tech", "fitness", "gym", "watch"]
+    "name": "Scented Candle Set",
+    "price": 1499,
+    "emoji": "🕯️",
+    "image": "images/products/product8.jpg",
+    "cat": "Home",
+    "tags": ["candle", "home", "relax", "decor"]
   },
   {
     "id": 9,
-    "name": "Chocolate Gift Hamper",
-    "price": 1400,
-    "emoji": "🍫",
-    "image": "images/products/chocolate-gift-hamper.jpg",
-    "cat": "Treats",
-    "tags": ["sweet", "mom", "women", "friends"]
+    "name": "Minimal Desk Lamp",
+    "price": 2299,
+    "emoji": "💡",
+    "image": "images/products/product9.jpg",
+    "cat": "Home",
+    "tags": ["lamp", "desk", "home", "office"]
   },
   {
     "id": 10,
-    "name": "Everyday Backpack",
-    "price": 2800,
-    "emoji": "🎒",
-    "image": "images/products/everyday-backpack.jpg",
+    "name": "Classic Sunglasses",
+    "price": 1799,
+    "emoji": "🕶️",
+    "image": "images/products/product10.jpg",
     "cat": "Fashion",
-    "tags": ["student", "travel", "office"]
+    "tags": ["sunglasses", "fashion", "style"]
   },
   {
     "id": 11,
     "name": "Bluetooth Speaker",
-    "price": 3200,
+    "price": 2799,
     "emoji": "🔊",
-    "image": "images/products/bluetooth-speaker.jpg",
+    "image": "images/products/product11.jpg",
     "cat": "Tech",
-    "tags": ["music", "tech", "party", "friends"]
+    "tags": ["speaker", "music", "bluetooth", "tech"]
   },
   {
     "id": 12,
-    "name": "Yoga Mat",
-    "price": 1900,
-    "emoji": "🧘",
-    "image": "images/products/yoga-mat.jpg",
-    "cat": "Fitness",
-    "tags": ["yoga", "fitness", "women", "relax"]
+    "name": "Portable Power Bank",
+    "price": 2199,
+    "emoji": "🔋",
+    "image": "images/products/product12.jpg",
+    "cat": "Tech",
+    "tags": ["power bank", "mobile", "charging", "tech"]
   },
   {
     "id": 13,
-    "name": "Sunglasses",
-    "price": 1600,
-    "emoji": "🕶️",
-    "image": "images/products/sunglasses.jpg",
-    "cat": "Fashion",
-    "tags": ["fashion", "men", "women", "summer"]
+    "name": "Motivational Book",
+    "price": 1299,
+    "emoji": "📚",
+    "image": "images/products/product13.jpg",
+    "cat": "Books",
+    "tags": ["book", "reading", "motivation", "education"]
   },
   {
     "id": 14,
-    "name": "Notebook and Pen Set",
-    "price": 700,
+    "name": "Leather Journal",
+    "price": 1599,
     "emoji": "📓",
-    "image": "images/products/notebook-pen-set.jpg",
+    "image": "images/products/product14.jpg",
     "cat": "Books",
-    "tags": ["study", "student", "office", "writing"]
+    "tags": ["journal", "notebook", "writing", "stationery"]
   },
   {
     "id": 15,
-    "name": "Dry Fruits Box",
-    "price": 2200,
-    "emoji": "🥜",
-    "image": "images/products/dry-fruits-box.jpg",
+    "name": "Chocolate Gift Box",
+    "price": 1899,
+    "emoji": "🍫",
+    "image": "images/products/product15.jpg",
     "cat": "Treats",
-    "tags": ["sweet", "dad", "mom", "eid", "family"]
+    "tags": ["chocolate", "sweet", "gift", "food"]
   },
   {
     "id": 16,
-    "name": "Ceramic Mug Set",
-    "price": 1300,
-    "emoji": "☕",
-    "image": "images/products/ceramic-mug-set.jpg",
-    "cat": "Home",
-    "tags": ["home", "tea", "coffee", "mom"]
+    "name": "Gourmet Snack Hamper",
+    "price": 2499,
+    "emoji": "🍿",
+    "image": "images/products/product16.jpg",
+    "cat": "Treats",
+    "tags": ["snacks", "food", "hamper", "gift"]
   },
   {
     "id": 17,
-    "name": "Phone Stand and Charger",
-    "price": 2600,
-    "emoji": "🔌",
-    "image": "images/products/phone-stand-charger.jpg",
-    "cat": "Tech",
-    "tags": ["tech", "office", "gadgets"]
+    "name": "Premium Wallet",
+    "price": 1999,
+    "emoji": "👛",
+    "image": "images/products/product17.jpg",
+    "cat": "Fashion",
+    "tags": ["wallet", "leather", "fashion", "men"]
   },
   {
     "id": 18,
-    "name": "Perfume Gift Set",
-    "price": 3400,
-    "emoji": "🌸",
-    "image": "images/products/perfume-gift-set.jpg",
-    "cat": "Fashion",
-    "tags": ["women", "men", "fashion", "luxury"]
+    "name": "Smart Desk Organizer",
+    "price": 1699,
+    "emoji": "🗂️",
+    "image": "images/products/product18.jpg",
+    "cat": "Home",
+    "tags": ["organizer", "desk", "office", "home"]
   },
   {
     "id": 19,
-    "name": "Board Game Night Pack",
-    "price": 2400,
-    "emoji": "🎲",
-    "image": "images/products/board-game-night-pack.jpg",
-    "cat": "Home",
-    "tags": ["friends", "family", "fun", "kids"]
+    "name": "Resistance Bands Set",
+    "price": 1299,
+    "emoji": "💪",
+    "image": "images/products/product19.jpg",
+    "cat": "Fitness",
+    "tags": ["gym", "fitness", "workout", "exercise"]
   },
   {
     "id": 20,
-    "name": "Football",
-    "price": 1500,
-    "emoji": "⚽",
-    "image": "images/products/football.jpg",
-    "cat": "Fitness",
-    "tags": ["sports", "kids", "friends", "football"]
+    "name": "Premium Gift Hamper",
+    "price": 3499,
+    "emoji": "🎁",
+    "image": "images/products/product20.jpg",
+    "cat": "Treats",
+    "tags": ["gift", "hamper", "birthday", "special"]
   }
 ]
