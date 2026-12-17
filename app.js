@@ -153,6 +153,7 @@ function productImage(product, className = "") {
 ================================= */
 
 
+
 function productCard(product) {
   const isLiked = wishlist.includes(String(product.id));
 
@@ -165,7 +166,7 @@ function productCard(product) {
       >
         ${productImage(product)}
 
-        <span class="product-badge">Special Gift</span>
+        <span class="product-badge">SPECIAL PICK</span>
 
         <button
           class="wishlist-action ${isLiked ? "active" : ""}"
@@ -194,7 +195,7 @@ function productCard(product) {
 
         <div class="product-card-bottom">
           <div class="product-price">
-            <small>Price</small>
+            <small>PRICE</small>
             <strong>${money(product.price)}</strong>
           </div>
         </div>
@@ -211,6 +212,7 @@ function productCard(product) {
     </article>
   `;
 }
+
 
 
 /* =================================
