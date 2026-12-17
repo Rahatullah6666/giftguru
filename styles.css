@@ -2975,4 +2975,29 @@ footer .footer-bottom {
   }
 }
 
+/* =================================
+   PREMIUM TOAST NOTIFICATION
+================================= */
+
+#toast {
+  background: #3b2f2f !important;
+  color: #ffffff !important;
+  border: 1px solid #84936b !important;
+  border-radius: 14px !important;
+  padding: 15px 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  z-index: 9999;
+}
+
+#toast * {
+  color: #ffffff !important;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
 
