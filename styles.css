@@ -2111,4 +2111,155 @@ footer a:hover {
     padding: 6px 8px;
   }
 }
+/* =================================
+   PREMIUM PRODUCT CARDS
+================================= */
 
+.product-card {
+  background: #ffffff;
+  border: 1px solid #eee9df;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 18px rgba(59, 47, 47, 0.05);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(59, 47, 47, 0.12);
+}
+
+.product-card-image {
+  position: relative;
+  height: 210px;
+  background: #f8f5ef;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-card-image img {
+  transform: scale(1.06);
+}
+
+.product-card-content {
+  padding: 16px;
+}
+
+.product-category {
+  display: inline-block;
+  color: #84936b;
+  background: #f0f3e9;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.product-card-content h3 {
+  color: #3b2f2f;
+  font-size: 16px;
+  margin: 12px 0 8px;
+}
+
+.product-description {
+  color: #817a72;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.product-card-bottom {
+  margin: 16px 0 12px;
+}
+
+.product-price small {
+  display: block;
+  color: #999087;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.product-price strong {
+  color: #3b2f2f;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.add-cart {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #3b2f2f;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.add-cart:hover {
+  background: #84936b;
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #d4a056;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.wishlist-action {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  border: none;
+  background: #ffffff;
+  color: #3b2f2f;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.wishlist-action.active {
+  color: #d45b5b;
+}
+
+@media (max-width: 600px) {
+  .product-card-image {
+    height: 155px;
+  }
+
+  .product-card-content {
+    padding: 12px;
+  }
+
+  .product-card-content h3 {
+    font-size: 14px;
+  }
+
+  .product-description {
+    font-size: 12px;
+  }
+
+  .product-price strong {
+    font-size: 17px;
+  }
+}
