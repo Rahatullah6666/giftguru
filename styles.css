@@ -3621,3 +3621,34 @@ select {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 25px;
 }
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #grid,
+    #wishlistGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .features {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #grid,
+    #wishlistGrid {
+        grid-template-columns: 1fr;
+    }
+}
