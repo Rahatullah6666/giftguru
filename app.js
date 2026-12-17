@@ -521,9 +521,10 @@ function openProduct(id) {
   }
 
   if (description) {
-    description.textContent =
-      `${product.name} is a thoughtful gift choice. Perfect for making someone's day special.`;
-  }
+  description.textContent =
+    product.description ||
+    `A thoughtful ${product.name} gift for someone special.`;
+}
 
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
