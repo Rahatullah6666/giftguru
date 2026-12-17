@@ -704,11 +704,21 @@ async function loadProducts() {
 
     console.log("GiftGuru products loaded:", products.length);
 
-    cart = readStorage(STORAGE.cart, []);
-    wishlist = readStorage(STORAGE.wishlist, []).map(String);
+    
+const savedCart = readStorage(STORAGE.cart, []);
+const savedWishlist = readStorage(STORAGE.wishlist, []);
 
-    cart = cart.filter((item) => byId(item.id));
-    wishlist = wishlist.filter((id) => byId(id));
+cart = Array.isArray(savedCart) ? savedCart : [];
+
+wishlist = Array.isArray(savedWishlist)
+  ? savedWishlist.map(String)
+  : [];
+
+cart = cart.filter((item) =>
+  item && typeof item === "object" && byId(item.id)
+);
+
+wishlist = wishlist.filter((id) => byId(id));
 
     saveCart();
     saveWishlist();
