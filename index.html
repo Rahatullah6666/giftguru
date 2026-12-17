@@ -1,69 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <meta name="theme-color" content="#FAF8F4">
-  <title>GiftGuru | Gifts That Make Hearts Smile</title>
-  <meta name="description" content="Discover thoughtful gifts for every person and every occasion with GiftGuru.">
+  <meta name="description" content="Discover thoughtful gifts for birthdays, anniversaries and every special occasion. Find the perfect gift with GiftGuru.">
+  <meta name="keywords" content="online gifts, gift shop, birthday gifts, personalized gifts, gift ideas, GiftGuru">
+  <meta name="author" content="GiftGuru">
+
+  <meta property="og:title" content="GiftGuru | Gifts That Make Hearts Smile">
+  <meta property="og:description" content="Discover thoughtful gifts for every person and every occasion.">
+  <meta property="og:type" content="website">
+
+  <title>GiftGuru | Thoughtful Gifts for Every Occasion</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
+
+  <script src="app.js" defer></script>
 </head>
 
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- ANNOUNCEMENT BAR -->
+
   <div class="announcement">
-    🎁 Make every moment special — Find the perfect gift with GiftGuru
+    🎁 Make every moment special — Find the perfect gift with GiftGuru.
   </div>
 
-  <header class="top">
-    <a href="#" class="brand">Gift<span style="color:#A66B4F">Guru.</span></a>
+  <!-- HEADER -->
 
-    <nav class="nav-links">
+  <header class="top">
+
+    <a href="#home" class="brand" aria-label="GiftGuru Home">
+      Gift<span style="color:#A66B4F">Guru.</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#shop">Shop Gifts</a>
       <a href="#ai-shopper">AI Gift Finder</a>
+      <a href="#categories">Categories</a>
       <a href="#wishlist">Wishlist</a>
     </nav>
 
     <div class="header-actions">
-      <button id="wishlistBtn" class="icon-btn" type="button" aria-label="Open wishlist">
+
+      <button
+        id="wishlistBtn"
+        class="icon-btn"
+        type="button"
+        aria-label="Open wishlist"
+      >
         ♡ <span id="wishlistCount">0</span>
       </button>
 
-      <button id="cartBtn" class="cart-btn" type="button">
+      <button
+        id="cartBtn"
+        class="cart-btn"
+        type="button"
+        aria-label="Open shopping cart"
+      >
         🛍 Cart (<span id="cartCount">0</span>)
       </button>
+
     </div>
+
   </header>
 
-  <main>
+  <main id="main-content">
 
-    <!-- HERO -->
+    <!-- HERO SECTION -->
+
     <section class="hero" id="home">
+
       <div class="hero-content">
+
         <span class="badge">THE ART OF GIFTING</span>
 
-        <h1>Gifts that make hearts smile.</h1>
+        <h1>
+          Gifts that make
+          <span>hearts smile.</span>
+        </h1>
 
         <p>
           Thoughtful surprises, beautiful moments.
-          Discover gifts that make every occasion unforgettable.
+          Discover meaningful gifts that make every
+          occasion unforgettable.
         </p>
 
         <div class="hero-actions">
-          <a href="#shop" class="hero-btn">Explore Gifts →</a>
-          <a href="#ai-shopper" class="hero-link">Find a Gift with AI</a>
+
+          <a href="#shop" class="hero-btn">
+            Explore Gifts →
+          </a>
+
+          <a href="#ai-shopper" class="hero-link">
+            Find a Gift with AI ✨
+          </a>
+
         </div>
 
         <div class="hero-trust">
           ✨ Thoughtful picks · 🎁 Special moments · ❤️ Made for everyone
         </div>
+
       </div>
 
-      <div class="hero-visual">
+      <div class="hero-visual" aria-label="Beautifully wrapped gift illustration">
+
         <div class="hero-decoration one">✨</div>
         <div class="hero-decoration two">💝</div>
 
@@ -73,12 +125,18 @@
           </div>
         </div>
 
-        <div class="gift-caption">A little joy, beautifully wrapped.</div>
+        <div class="gift-caption">
+          A little joy, beautifully wrapped.
+        </div>
+
       </div>
+
     </section>
 
-    <!-- FEATURES -->
-    <section class="features">
+    <!-- TRUST BENEFITS -->
+
+    <section class="features" aria-label="Shopping benefits">
+
       <div class="feature">
         <span>🎁</span>
         <div>Thoughtful Gifts</div>
@@ -93,176 +151,659 @@
         <span>❤️</span>
         <div>Made for Every Occasion</div>
       </div>
+
+      <div class="feature">
+        <span>🛍️</span>
+        <div>Easy Shopping</div>
+      </div>
+
+    </section>
+
+    <!-- CATEGORY DISCOVERY -->
+
+    <section class="category-section" id="categories">
+
+      <div class="section-heading">
+        <span class="badge">EXPLORE BY INTEREST</span>
+
+        <h2>Find gifts for every kind of person.</h2>
+
+        <p>
+          Discover something special based on what they love.
+        </p>
+      </div>
+
+      <div class="category-discovery">
+
+        <a href="#shop" class="category-tile">
+          <span>🎂</span>
+          <h3>Birthday Gifts</h3>
+          <p>Celebrate their special day.</p>
+        </a>
+
+        <a href="#shop" class="category-tile">
+          <span>💝</span>
+          <h3>For Loved Ones</h3>
+          <p>Make meaningful memories.</p>
+        </a>
+
+        <a href="#shop" class="category-tile">
+          <span>🎓</span>
+          <h3>For Students</h3>
+          <p>Inspire their next journey.</p>
+        </a>
+
+        <a href="#shop" class="category-tile">
+          <span>⌚</span>
+          <h3>Tech & Lifestyle</h3>
+          <p>Something they will love.</p>
+        </a>
+
+      </div>
+
     </section>
 
     <!-- AI GIFT FINDER -->
+
     <section class="ai-section" id="ai-shopper">
+
       <div class="ai-heading">
+
         <span class="badge">SMART GIFT ASSISTANT</span>
+
         <h2>Not sure what to gift?</h2>
-        <p>Tell us who you're shopping for, their interests and your budget.</p>
+
+        <p>
+          Tell us who you're shopping for, their interests
+          and your budget. Let GiftGuru help you discover
+          thoughtful gift ideas.
+        </p>
+
       </div>
 
       <form class="ask" id="askForm">
+
         <input
           id="askInput"
           type="text"
           placeholder="Example: Gift for dad under 2500"
+          aria-label="Describe the gift you are looking for"
+          maxlength="300"
           required
         >
-        <button type="submit">Find My Gift ✨</button>
+
+        <button type="submit">
+          Find My Gift ✨
+        </button>
+
       </form>
 
       <div class="chips" id="examples">
-        <button type="button">Gift for dad</button>
-        <button type="button">Gift for mom</button>
-        <button type="button">For a student</button>
-        <button type="button">Gym lover under 2500</button>
+
+        <button type="button" data-prompt="Gift for dad">
+          Gift for dad
+        </button>
+
+        <button type="button" data-prompt="Gift for mom">
+          Gift for mom
+        </button>
+
+        <button type="button" data-prompt="Gift for a student">
+          For a student
+        </button>
+
+        <button type="button" data-prompt="Gym lover under 2500">
+          Gym lover under 2500
+        </button>
+
       </div>
 
-      <div class="answer" id="answer"></div>
+      <div
+        class="answer"
+        id="answer"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
     </section>
 
-    <!-- SHOP -->
+    <!-- SHOP SECTION -->
+
     <section class="shop" id="shop">
+
       <div class="shop-heading">
+
         <div>
+
           <span class="badge">OUR COLLECTION</span>
+
           <h2>Find your perfect gift.</h2>
-          <p class="shop-note">A little something for someone special.</p>
+
+          <p class="shop-note">
+            A little something for someone special.
+          </p>
+
         </div>
+
       </div>
 
+      <!-- SEARCH AND CATEGORIES -->
+
       <div class="shop-tools">
+
         <input
           id="search"
           type="search"
           placeholder="Search gifts..."
-          aria-label="Search gifts"
+          aria-label="Search products"
         >
-        <div class="chips" id="cats"></div>
+
+        <div
+          class="chips"
+          id="cats"
+          aria-label="Filter products by category"
+        ></div>
+
       </div>
 
-      <div class="grid" id="grid">
+      <!-- DYNAMIC PRODUCT GRID -->
+
+      <div
+        class="grid"
+        id="grid"
+        aria-live="polite"
+      >
+
         <p class="empty">Loading gifts...</p>
+
       </div>
+
+    </section>
+
+    <!-- WHY GIFTGURU -->
+
+    <section class="why-section">
+
+      <div class="section-heading">
+
+        <span class="badge">THE GIFTGURU EXPERIENCE</span>
+
+        <h2>More than just a gift.</h2>
+
+        <p>
+          We make finding thoughtful surprises
+          simple, enjoyable and meaningful.
+        </p>
+
+      </div>
+
+      <div class="why-grid">
+
+        <article class="why-card">
+          <span>✨</span>
+          <h3>Curated Collections</h3>
+          <p>
+            Explore thoughtfully selected products
+            for different interests and occasions.
+          </p>
+        </article>
+
+        <article class="why-card">
+          <span>🤖</span>
+          <h3>Smart Recommendations</h3>
+          <p>
+            Get personalized gift suggestions
+            with our intelligent gift assistant.
+          </p>
+        </article>
+
+        <article class="why-card">
+          <span>❤️</span>
+          <h3>Meaningful Moments</h3>
+          <p>
+            Find little surprises that help
+            turn ordinary days into special memories.
+          </p>
+        </article>
+
+      </div>
+
     </section>
 
     <!-- WISHLIST -->
+
     <section class="shop wishlist-section" id="wishlist">
+
       <div class="shop-heading">
+
         <div>
+
           <span class="badge">YOUR FAVOURITES</span>
+
           <h2>Your Wishlist ♡</h2>
-          <p class="shop-note">Save the gifts you love for later.</p>
+
+          <p class="shop-note">
+            Save the gifts you love for later.
+          </p>
+
         </div>
+
       </div>
 
-      <div class="grid" id="wishlistGrid">
-        <p class="empty">Your wishlist is waiting for some love. ♡</p>
+      <div
+        class="grid"
+        id="wishlistGrid"
+        aria-live="polite"
+      >
+
+        <p class="empty">
+          Your wishlist is waiting for some love. ♡
+        </p>
+
       </div>
+
     </section>
 
-    <!-- CLOSING -->
+    <!-- TESTIMONIALS -->
+
+    <section class="testimonial-section">
+
+      <div class="section-heading">
+
+        <span class="badge">KIND WORDS</span>
+
+        <h2>Thoughtful gifting starts here.</h2>
+
+        <p>
+          A little inspiration for your next special surprise.
+        </p>
+
+      </div>
+
+      <div class="testimonial-grid">
+
+        <article class="testimonial-card">
+
+          <div class="testimonial-stars">★★★★★</div>
+
+          <p>
+            "Finding a meaningful gift should feel
+            just as special as giving one."
+          </p>
+
+          <h4>Thoughtful Gifting</h4>
+
+          <span>Our philosophy</span>
+
+        </article>
+
+        <article class="testimonial-card">
+
+          <div class="testimonial-stars">★★★★★</div>
+
+          <p>
+            "A little inspiration can make choosing
+            the perfect present much easier."
+          </p>
+
+          <h4>Smart Recommendations</h4>
+
+          <span>Our approach</span>
+
+        </article>
+
+        <article class="testimonial-card">
+
+          <div class="testimonial-stars">★★★★★</div>
+
+          <p>
+            "Every occasion deserves something
+            meaningful and memorable."
+          </p>
+
+          <h4>Beautiful Moments</h4>
+
+          <span>Our inspiration</span>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- CLOSING CTA -->
+
     <section class="closing">
+
+      <span class="badge">MAKE IT MEMORABLE</span>
+
       <h2>Make someone's day special. 💝</h2>
-      <p>The perfect gift is just a little thought away.</p>
-      <a href="#shop" class="hero-btn">Shop Gifts</a>
+
+      <p>
+        The perfect gift is just a little thought away.
+      </p>
+
+      <a href="#shop" class="hero-btn">
+        Discover Gifts →
+      </a>
+
     </section>
 
   </main>
 
   <!-- PRODUCT DETAIL MODAL -->
-  <div class="modal-overlay" id="productModal" aria-hidden="true">
-    <div class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="detailName">
-      <button class="modal-close" id="closeProduct" type="button" aria-label="Close">×</button>
+
+  <div
+    class="modal-overlay"
+    id="productModal"
+    aria-hidden="true"
+  >
+
+    <div
+      class="modal product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detailName"
+    >
+
+      <button
+        class="modal-close"
+        id="closeProduct"
+        type="button"
+        aria-label="Close product details"
+      >
+        ×
+      </button>
 
       <div id="detailImage" class="detail-image"></div>
 
       <div class="detail-content">
+
         <span class="badge">GIFT DETAILS</span>
+
         <h2 id="detailName">Product Name</h2>
+
         <p id="detailPrice" class="price"></p>
+
         <p id="detailDescription" class="detail-description"></p>
 
         <div class="detail-actions">
-          <button id="detailAdd" class="hero-btn" type="button">Add to Cart</button>
-          <button id="detailWishlist" class="wishlist-action" type="button">♡ Wishlist</button>
+
+          <button
+            id="detailAdd"
+            class="hero-btn"
+            type="button"
+          >
+            Add to Cart
+          </button>
+
+          <button
+            id="detailWishlist"
+            class="wishlist-action"
+            type="button"
+          >
+            ♡ Wishlist
+          </button>
+
         </div>
+
       </div>
+
     </div>
+
   </div>
 
-  <!-- CART PANEL -->
-  <aside class="cart" id="cart" aria-hidden="true">
+  <!-- SHOPPING CART PANEL -->
+
+  <aside
+    class="cart"
+    id="cart"
+    aria-label="Shopping cart"
+    aria-hidden="true"
+  >
+
     <div class="cart-head">
+
       <h2>Your Shopping Cart</h2>
-      <button id="closeCart" type="button" aria-label="Close cart">×</button>
+
+      <button
+        id="closeCart"
+        type="button"
+        aria-label="Close cart"
+      >
+        ×
+      </button>
+
     </div>
 
-    <ul id="cartItems"></ul>
+    <!-- DIV used because app.js dynamically renders div.cart-item elements -->
+
+    <div id="cartItems"></div>
 
     <div class="cart-summary">
-      <h3>Total: <span id="cartTotal">Rs 0</span></h3>
-      <button class="checkout" id="checkoutBtn" type="button">
+
+      <h3>
+        Total:
+        <span id="cartTotal">Rs. 0</span>
+      </h3>
+
+      <button
+        class="checkout"
+        id="checkoutBtn"
+        type="button"
+      >
         Proceed to Checkout →
       </button>
+
       <p id="orderMsg" class="order-msg"></p>
+
     </div>
+
   </aside>
 
   <!-- CHECKOUT MODAL -->
-  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
-    <div class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <button class="modal-close" id="closeCheckout" type="button" aria-label="Close">×</button>
 
-      <span class="badge">SECURE CHECKOUT</span>
+  <div
+    class="modal-overlay"
+    id="checkoutModal"
+    aria-hidden="true"
+  >
+
+    <div
+      class="modal checkout-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkoutTitle"
+    >
+
+      <button
+        class="modal-close"
+        id="closeCheckout"
+        type="button"
+        aria-label="Close checkout"
+      >
+        ×
+      </button>
+
+      <span class="badge">CHECKOUT</span>
+
       <h2 id="checkoutTitle">Complete Your Order</h2>
-      <p class="shop-note">Enter your delivery details below.</p>
+
+      <p class="shop-note">
+        Enter your delivery details below.
+      </p>
 
       <form id="checkoutForm">
+
         <label for="customerName">Full Name</label>
-        <input id="customerName" name="name" type="text" placeholder="Your full name" required>
+
+        <input
+          id="customerName"
+          name="name"
+          type="text"
+          placeholder="Your full name"
+          autocomplete="name"
+          maxlength="100"
+          required
+        >
 
         <label for="customerPhone">Phone Number</label>
-        <input id="customerPhone" name="phone" type="tel" placeholder="03XXXXXXXXX" pattern="03[0-9]{9}" required>
+
+        <input
+          id="customerPhone"
+          name="phone"
+          type="tel"
+          placeholder="03XXXXXXXXX"
+          pattern="03[0-9]{9}"
+          autocomplete="tel"
+          required
+        >
 
         <label for="customerCity">City</label>
-        <input id="customerCity" name="city" type="text" placeholder="Your city" required>
+
+        <input
+          id="customerCity"
+          name="city"
+          type="text"
+          placeholder="Your city"
+          autocomplete="address-level2"
+          required
+        >
 
         <label for="customerAddress">Delivery Address</label>
-        <textarea id="customerAddress" name="address" rows="3" placeholder="House, street and area" required></textarea>
+
+        <textarea
+          id="customerAddress"
+          name="address"
+          rows="3"
+          placeholder="House, street and area"
+          autocomplete="street-address"
+          maxlength="500"
+          required
+        ></textarea>
 
         <label for="paymentMethod">Payment Method</label>
-        <select id="paymentMethod" name="payment" required>
-          <option value="Cash on Delivery">Cash on Delivery</option>
+
+        <select
+          id="paymentMethod"
+          name="payment"
+          required
+        >
+
+          <option value="Cash on Delivery">
+            Cash on Delivery
+          </option>
+
         </select>
 
         <div class="checkout-summary">
+
           <h3>Order Summary</h3>
+
           <div id="checkoutItems"></div>
-          <p>Total: <strong id="checkoutTotal">Rs 0</strong></p>
+
+          <p>
+            Total:
+            <strong id="checkoutTotal">Rs. 0</strong>
+          </p>
+
         </div>
 
-        <button type="submit" class="checkout" id="placeOrderBtn">
+        <button
+          type="submit"
+          class="checkout"
+          id="placeOrderBtn"
+        >
           Place Demo Order
         </button>
 
-        <p id="checkoutMessage" class="order-msg"></p>
+        <p
+          id="checkoutMessage"
+          class="order-msg"
+          role="status"
+          aria-live="polite"
+        ></p>
+
       </form>
+
     </div>
+
   </div>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast" role="status"></div>
+  <!-- TOAST NOTIFICATION -->
 
-  <footer>
-    <a href="#home" class="brand">GiftGuru.</a>
-    <p>Thoughtful gifts. Beautiful moments. Made with ❤️</p>
-    <p>© 2026 GiftGuru. All rights reserved.</p>
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-content">
+
+      <div class="footer-brand">
+
+        <a href="#home" class="brand">
+          Gift<span style="color:#A66B4F">Guru.</span>
+        </a>
+
+        <p>
+          Thoughtful gifts. Beautiful moments.
+          Making every occasion a little more special.
+        </p>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h3>Explore</h3>
+
+        <a href="#home">Home</a>
+        <a href="#shop">Shop Gifts</a>
+        <a href="#categories">Categories</a>
+        <a href="#ai-shopper">AI Gift Finder</a>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h3>Your Account</h3>
+
+        <a href="#wishlist">My Wishlist</a>
+        <a href="#shop">Browse Products</a>
+        <a href="#cart">Shopping Cart</a>
+
+      </div>
+
+      <div class="footer-links">
+
+        <h3>Our Story</h3>
+
+        <a href="#home">About GiftGuru</a>
+        <a href="#ai-shopper">Smart Gifting</a>
+        <a href="#shop">Our Collection</a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © 2026 GiftGuru. All rights reserved.
+      </p>
+
+      <p>
+        Thoughtfully made with ❤️
+      </p>
+
+    </div>
+
   </footer>
 
-  <script src="app.js" defer></script>
-
 </body>
-</html>
+                                          </html>
