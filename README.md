@@ -1,52 +1,43 @@
-const PRODUCTS = require("../products.json").map(({ id, name, price, cat, tags }) => ({ id, name, price, cat, tags }));
+# GiftGuru: AI Personal Shopper
 
-const SYSTEM = `You are a gift shopping assistant for an online store.
-Pick up to 3 products ONLY from the catalog below that best fit the request.
-Respect any budget the user gives (prices are in Rs).
-The user may write English or Roman Urdu. Write each reason as one short, simple English sentence.
-Reply with JSON only, in this shape: {"picks":[{"id":1,"reason":"..."}]}`;
+A demo e-commerce store where you describe who the gift is for, and an AI assistant picks products from the catalog with a short reason for each.
 
-module.exports = async (req, res) => {
-  if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
+**Live demo:** https://giftguru-eta.vercel.app
 
-  const message = String((req.body && req.body.message) || "").slice(0, 300);
-  if (!message) return res.status(400).json({ error: "Empty message" });
+Example: *"Meri behen ke liye 1500 tak ka gift, kitabein aur candles pasand hain"* (English and Roman Urdu both work).
 
-  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+## Features
 
-  try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: SYSTEM + "\nCatalog: " + JSON.stringify(PRODUCTS) }]
-          },
-          contents: [{ role: "user", parts: [{ text: message }] }],
-          generationConfig: { responseMimeType: "application/json" }
-        })
-      }
-    );
+- AI shopper that understands natural language and budgets
+- 20 products with search and category filters
+- Cart with quantities, saved in the browser, demo checkout
+- Mobile-first responsive design
+- Automatic fallback to a local keyword matcher if the AI is unavailable
 
-    if (!r.ok) return res.status(502).json({ error: "Gemini error " + r.status });
+## Tech stack
 
-    const data = await r.json();
-    const parts = (data.candidates && data.candidates[0] && data.candidates[0].content.parts) || [];
-    const parsed = JSON.parse(parts.map(p => p.text || "").join("") || "{}");
+- Frontend: HTML, CSS, vanilla JavaScript
+- Backend: Vercel serverless function (Node.js) at `/api/chat`
+- AI: Google Gemini API
+- Hosting: Vercel, deployed from GitHub on every commit
 
-    const valid = new Set(PRODUCTS.map(p => p.id));
-    const picks = (parsed.picks || [])
-      .filter(x => valid.has(x.id))
-      .slice(0, 3)
-      .map(x => ({ id: x.id, reason: String(x.reason || "").slice(0, 160) }));
+## How it works
 
-    return res.status(200).json({ picks });
-  } catch (e) {
-    return res.status(500).json({ error: "Server error" });
-  }
-};
+1. The browser sends the user's message to `/api/chat`.
+2. The serverless function adds the product catalog (`products.json`, shared with the frontend) to a system prompt and calls the Gemini API, asking for JSON output.
+3. The function checks that every returned product ID exists in the catalog, then sends the picks back.
+4. The page shows each pick with the AI's reason. If the call fails, a local matcher takes over.
+
+The API key lives in Vercel environment variables and is never exposed to the browser.
+
+## What I learned
+
+- Building and deploying a full-stack app entirely from a phone
+- Calling an LLM from a backend, structured JSON output, validating model output
+- Keeping secrets out of client code
+
+## Roadmap
+
+- Real product photos
+- Rate limiting on the AI endpoint
+- Rebuild in React/Next.js
