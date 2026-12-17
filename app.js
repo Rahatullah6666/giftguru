@@ -152,6 +152,7 @@ function productImage(product, className = "") {
    PRODUCT CARD
 ================================= */
 
+
 function productCard(product) {
   const isLiked = wishlist.includes(String(product.id));
 
@@ -163,6 +164,8 @@ function productCard(product) {
         data-detail="${escapeHTML(product.id)}"
       >
         ${productImage(product)}
+
+        <span class="product-badge">Special Gift</span>
 
         <button
           class="wishlist-action ${isLiked ? "active" : ""}"
@@ -182,23 +185,33 @@ function productCard(product) {
           ${escapeHTML(product.name)}
         </h3>
 
+        <p class="product-description">
+          ${escapeHTML(
+            product.description ||
+            `A thoughtful ${product.name} gift for someone special.`
+          )}
+        </p>
+
         <div class="product-card-bottom">
-
-          <strong>${money(product.price)}</strong>
-
-          <button
-            class="add-cart"
-            data-add="${escapeHTML(product.id)}"
-            type="button"
-          >
-            Add to Cart
-          </button>
-
+          <div class="product-price">
+            <small>Price</small>
+            <strong>${money(product.price)}</strong>
+          </div>
         </div>
+
+        <button
+          class="add-cart"
+          data-add="${escapeHTML(product.id)}"
+          type="button"
+        >
+          <span>＋</span> Add to Cart
+        </button>
+
       </div>
     </article>
   `;
 }
+
 
 /* =================================
    RENDER PRODUCTS
