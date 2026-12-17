@@ -3600,3 +3600,24 @@ select {
     grid-template-columns: 1fr;
   }
 }
+/* Main Hero Layout */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+/* Features Layout */
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* Wishlist Products Layout */
+#wishlistGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
