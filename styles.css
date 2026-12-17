@@ -2564,3 +2564,174 @@ select:focus-visible {
 }
 
 /* ---------- END OF GIFTGURU CSS ---------- */
+
+/* =========================================
+   GIFTGURU — APP.JS COMPATIBILITY PATCH
+========================================= */
+
+/* Product card image wrapper */
+.product-card-image {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.product-card-image .product-image {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.product-card-image .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card-image .wishlist-action {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--dark);
+  font-size: 19px;
+  box-shadow: var(--shadow);
+}
+
+.product-card-image .wishlist-action.active {
+  color: var(--danger);
+}
+
+/* Product card content */
+.product-card-content {
+  padding: 18px;
+}
+
+.product-card-content h3 {
+  font-size: 14px;
+  color: var(--dark);
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.product-card-content .product-description {
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Product bottom */
+.product-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.product-price small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+/* Add to cart */
+.product-card-content > .add-cart {
+  width: 100%;
+  min-height: 43px;
+  border-radius: 10px;
+  background: var(--sage-dark);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.product-card-content > .add-cart:hover {
+  background: var(--dark);
+}
+
+/* Cart quantity controls */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.quantity-control button {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+.quantity-control button:hover {
+  background: var(--sage);
+  color: var(--white);
+}
+
+.quantity-control span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Cart product image */
+#cartItems .product-image {
+  width: 65px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Empty states */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 55px 20px;
+  text-align: center;
+  background: var(--cream);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+}
+
+.empty-state h3 {
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 12px;
+}
+
+.empty-state button {
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: var(--sage-dark);
+  color: white;
+  border-radius: 10px;
+}
+
+/* Mobile product cards */
+@media (max-width: 650px) {
+  .product-card-image {
+    height: 190px;
+  }
+
+  .product-card-content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .product-card-image {
+    height: 155px;
+  }
+}
