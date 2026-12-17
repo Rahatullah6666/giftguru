@@ -3000,4 +3000,62 @@ footer .footer-bottom {
   opacity: 1;
 }
 
+/* =================================
+   TOP CENTER TOAST NOTIFICATION
+================================= */
+
+#toast {
+  position: fixed !important;
+  top: 20px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translate(-50%, -20px) !important;
+
+  width: max-content;
+  max-width: calc(100% - 32px);
+
+  background: #3b2f2f !important;
+  color: #ffffff !important;
+
+  border: 2px solid #84936b !important;
+  border-radius: 14px !important;
+
+  padding: 16px 24px !important;
+
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+
+  box-shadow: 0 8px 28px rgba(48, 41, 37, 0.28) !important;
+
+  z-index: 99999 !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease, transform 0.3s ease,
+              visibility 0.3s ease !important;
+}
+
+#toast.show {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-50%, 0) !important;
+}
+
+#toast * {
+  color: #ffffff !important;
+}
+
+@media (max-width: 600px) {
+  #toast {
+    top: 14px !important;
+    max-width: calc(100% - 28px);
+    padding: 14px 18px !important;
+    font-size: 14px !important;
+  }
+}
+
 
