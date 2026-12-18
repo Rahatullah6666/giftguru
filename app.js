@@ -1050,3 +1050,14 @@ navigationLinks.forEach(link => {
         });
     });
 });
+
+
+/* GIFTGURU HEADER BUTTON FEEDBACK */
+
+document.getElementById("wishlistBtn")?.addEventListener("click", function () {
+    this.classList.toggle("active");
+});
+
+document.getElementById("cartBtn")?.addEventListener("click", function () {
+    this.classList.toggle("active");
+});
