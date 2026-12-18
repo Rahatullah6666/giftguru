@@ -4742,3 +4742,141 @@ body{font-size:16px}
 .mobile-nav a.active {
     padding-left: 16px;
 }
+
+/* HEART & CART CLICK FEEDBACK */
+
+#wishlistBtn,
+#cartBtn {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                transform 0.2s ease;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#wishlistBtn:active,
+#cartBtn:active {
+    background: #F5E6DD !important;
+    color: #A66B4F !important;
+    transform: scale(0.96);
+}
+
+/* Selected Wishlist */
+#wishlistBtn.active {
+    background: #F5E6DD !important;
+    color: #A66B4F !important;
+}
+
+/* Selected Cart */
+#cartBtn.active {
+    background: #F5E6DD !important;
+    color: #A66B4F !important;
+}
+
+#wishlistBtn.active svg,
+#cartBtn.active svg {
+    color: #A66B4F !important;
+    stroke: #A66B4F !important;
+}
+
+/* =================================
+   GIFTGURU PROFESSIONAL HEADER
+================================= */
+
+/* Sticky header */
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    transition: box-shadow 0.25s ease;
+}
+
+/* Active navigation */
+.nav-links a.active,
+.nav-links a.active:hover,
+.mobile-nav a.active,
+.mobile-nav a.active:hover {
+    color: #A66B4F !important;
+    background: #F5E6DD !important;
+    font-weight: 700 !important;
+    border-radius: 9px;
+}
+
+/* Header button feedback */
+#wishlistBtn,
+#cartBtn,
+#mobileMenuBtn,
+#mobileSearchBtn {
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                transform 0.2s ease;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#wishlistBtn:active,
+#cartBtn:active,
+#mobileMenuBtn:active,
+#mobileSearchBtn:active {
+    background: #F5E6DD !important;
+    transform: scale(0.95);
+}
+
+/* Selected heart and cart */
+#wishlistBtn.active,
+#cartBtn.active {
+    background: #F5E6DD !important;
+    color: #A66B4F !important;
+}
+
+#wishlistBtn.active svg,
+#cartBtn.active svg {
+    stroke: #A66B4F !important;
+}
+
+/* Notification badges */
+#wishlistCount,
+#cartCount {
+    transition: transform 0.2s ease;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Smooth mobile menu */
+#mobileMenuPanel {
+    transition: max-height 0.35s ease,
+                opacity 0.3s ease,
+                transform 0.3s ease;
+}
+
+#mobileMenuPanel.mobile-open {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Smooth mobile search */
+#mobileSearchPanel {
+    transition: opacity 0.25s ease,
+                transform 0.25s ease;
+}
+
+/* Search suggestions */
+#searchSuggestions.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Smooth navigation */
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* Header shadow after scroll */
+.top.header-scrolled {
+    box-shadow: 0 5px 20px rgba(48, 40, 35, 0.09);
+}
