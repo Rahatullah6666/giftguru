@@ -1052,12 +1052,77 @@ navigationLinks.forEach(link => {
 });
 
 
-/* GIFTGURU HEADER BUTTON FEEDBACK */
+/* GIFTGURU HEADER STATE SYNC */
+(() => {
+    const cartButton = document.getElementById("cartBtn");
+    const cartDrawer = document.getElementById("cart");
+    const wishlistButton = document.getElementById("wishlistBtn");
+    const wishlistSection = document.getElementById("wishlist");
 
-document.getElementById("wishlistBtn")?.addEventListener("click", function () {
-    this.classList.toggle("active");
-});
+    // Cart active state follows the real drawer state
+    if (cartButton && cartDrawer) {
+        const syncCartState = () => {
+            const isOpen = cartDrawer.classList.contains("open");
+            cartButton.classList.toggle("active", isOpen);
+            cartButton.setAttribute("aria-expanded", String(isOpen));
+        };
 
-document.getElementById("cartBtn")?.addEventListener("click", function () {
-    this.classList.toggle("active");
-});
+        new MutationObserver(syncCartState).observe(cartDrawer, {
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+
+        syncCartState();
+    }
+
+    // Wishlist active state follows wishlist section visibility
+    if (wishlistButton && wishlistSection) {
+        const wishlistObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                wishlistButton.classList.toggle(
+                    "active",
+                    entry.isIntersecting
+                );
+            });
+        }, { threshold: 0.2 });
+
+        wishlistObserver.observe(wishlistSection);
+    }
+})();
+
+/* GIFTGURU NAVIGATION & SCROLL EFFECTS */
+(() => {
+    const header = document.querySelector(".top");
+    const links = document.querySelectorAll(
+        ".nav-links a, .mobile-nav a"
+    );
+
+    // Header shadow on scroll
+    const updateHeader = () => {
+        header?.classList.toggle(
+            "header-scrolled",
+            window.scrollY > 20
+        );
+    };
+
+    window.addEventListener("scroll", updateHeader, {
+        passive: true
+    });
+
+    updateHeader();
+
+    // Active navigation on click
+    links.forEach(link => {
+        link.addEventListener("click", () => {
+            const target = link.getAttribute("href");
+
+            links.forEach(item => {
+                item.classList.toggle(
+                    "active",
+                    item.getAttribute("href") === target
+                );
+            });
+        });
+    });
+})();
+
