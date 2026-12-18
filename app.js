@@ -822,3 +822,79 @@ if (mobileMenuBtn && navLinks) {
         });
     });
 }
+
+/* GIFTGURU LIVE PRODUCT SEARCH */
+
+const giftSearch = document.getElementById("giftSearch");
+const searchSuggestions = document.getElementById("searchSuggestions");
+const clearSearch = document.getElementById("clearSearch");
+
+let searchProducts = [];
+
+fetch("./products.json")
+    .then(response => response.json())
+    .then(data => {
+        searchProducts = Array.isArray(data) ? data : data.products || [];
+    })
+    .catch(error => console.error("Search loading error:", error));
+
+function filterGiftProducts(query) {
+    const cards = document.querySelectorAll(".product-card");
+
+    cards.forEach(card => {
+        const match = card.textContent.toLowerCase().includes(query);
+        card.style.display = !query || match ? "" : "none";
+    });
+}
+
+giftSearch?.addEventListener("input", () => {
+    const query = giftSearch.value.trim().toLowerCase();
+
+    filterGiftProducts(query);
+    searchSuggestions.innerHTML = "";
+
+    if (!query) {
+        searchSuggestions.classList.remove("active");
+        return;
+    }
+
+    const matches = searchProducts
+        .filter(product => product.name.toLowerCase().includes(query))
+        .slice(0, 5);
+
+    if (!matches.length) {
+        searchSuggestions.innerHTML =
+            '<div class="search-suggestion">No matching gifts found.</div>';
+    } else {
+        matches.forEach(product => {
+            const item = document.createElement("div");
+            item.className = "search-suggestion";
+            item.textContent = product.name;
+
+            item.addEventListener("click", () => {
+                giftSearch.value = product.name;
+                filterGiftProducts(product.name.toLowerCase());
+                searchSuggestions.classList.remove("active");
+                document.getElementById("shop")?.scrollIntoView({
+                    behavior: "smooth"
+                });
+            });
+
+            searchSuggestions.appendChild(item);
+        });
+    }
+
+    searchSuggestions.classList.add("active");
+});
+
+clearSearch?.addEventListener("click", () => {
+    giftSearch.value = "";
+    filterGiftProducts("");
+    searchSuggestions.classList.remove("active");
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".search-section")) {
+        searchSuggestions?.classList.remove("active");
+    }
+});
