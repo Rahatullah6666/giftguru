@@ -1051,3 +1051,10 @@ document.querySelectorAll(".popular-searches button").forEach(button => {
 });
 
 refreshHeaderIcons();
+
+// Refresh all Lucide icons after page loads
+window.addEventListener("load", function () {
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+});
