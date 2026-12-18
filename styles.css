@@ -3969,3 +3969,19 @@ header {
         box-shadow: 0 0 0 7px rgba(192, 57, 43, 0.12);
     }
 }
+/* FOOTER BRAND LOGO */
+
+.footer-logo {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.footer-logo span:first-child {
+    color: #F5F1E6;
+}
+
+.footer-logo span:last-child {
+    color: #C58B68;
+}
