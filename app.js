@@ -208,22 +208,26 @@ function getFilteredProducts() {
 }
 
 function renderProducts() {
-  const grid = $("#grid");
-  if (!grid) return;
+    const grid = $("#grid");
+    if (!grid) return;
 
-  const filtered = getFilteredProducts();
+    const filtered = getFilteredProducts();
 
-  if (!filtered.length) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <h3>No gifts found</h3>
-        <p>Try another search or category.</p>
-      </div>
-    `;
-    return;
-  }
+    if (!filtered.length) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <h3>No gifts found</h3>
+                <p>Try another search or category.</p>
+            </div>
+        `;
+    } else {
+        grid.innerHTML = filtered.map(productCard).join("");
+    }
 
-  grid.innerHTML = filtered.map(productCard).join("");
+    // Refresh Lucide icons after rendering products
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
 }
 
 function renderCategories() {
