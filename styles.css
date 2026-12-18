@@ -4330,3 +4330,138 @@ body{font-size:16px}
 .footer-logo span:last-child {
     color: #A66B4F;
    }
+
+/* GIFTGURU PROFESSIONAL HEADER */
+
+.top {
+    width: 100%;
+    min-height: 82px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeae3;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.top .brand {
+    flex-shrink: 0;
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #302823;
+}
+
+.top .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-shrink: 0;
+}
+
+.top .nav-links a {
+    color: #49443e;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.top .nav-links a:hover {
+    color: #A66B4F;
+}
+
+.header-search {
+    flex: 1;
+    max-width: 300px;
+    min-width: 140px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    background: #f7f6f2;
+    border: 1px solid #eae6de;
+    border-radius: 12px;
+}
+
+.header-search svg {
+    width: 18px;
+    height: 18px;
+    color: #78845d;
+    flex-shrink: 0;
+}
+
+.header-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    color: #302823;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1050px) {
+    .top {
+        gap: 16px;
+        padding: 0 3%;
+    }
+
+    .top .nav-links {
+        gap: 13px;
+    }
+
+    .header-search {
+        max-width: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top {
+        min-height: 68px;
+        gap: 10px;
+        padding: 0 14px;
+    }
+
+    .top .brand {
+        font-size: 23px;
+    }
+
+    .top .nav-links {
+        display: none;
+    }
+
+    .header-search {
+        flex: 1;
+        min-width: 0;
+        height: 39px;
+    }
+
+    .header-search input {
+        font-size: 11px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
