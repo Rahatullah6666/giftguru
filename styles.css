@@ -4685,3 +4685,49 @@ body{font-size:16px}
     stroke: #ffffff;
     fill: none;
 }
+/* HEADER ICONS — KEEP ORIGINAL COLORS */
+
+.header-actions button,
+.header-actions button:hover,
+.header-actions button:focus,
+.header-actions button:active {
+    background: transparent !important;
+    color: #302823 !important;
+    box-shadow: none !important;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.header-actions button svg {
+    color: #302823 !important;
+    stroke: #302823 !important;
+}
+
+/* SEARCH BAR */
+.header-search,
+.header-search:focus-within {
+    background: #f7f6f2 !important;
+    border-color: #eae6de !important;
+    box-shadow: none !important;
+}
+
+/* MOBILE MENU BUTTON */
+.mobile-menu-btn:active,
+.mobile-icon-btn:active {
+    background: transparent !important;
+    color: #302823 !important;
+}
+
+/* ACTIVE MENU ITEM */
+.nav-links a.active,
+.mobile-nav a.active {
+    color: #A66B4F !important;
+    background: #F5F1E6 !important;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+/* MOBILE ACTIVE MENU */
+.mobile-nav a.active {
+    padding-left: 16px;
+}
