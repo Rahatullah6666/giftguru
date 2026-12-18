@@ -939,3 +939,15 @@ if (voiceSearchBtn && SpeechRecognition) {
         alert("Voice search is not supported by this browser.");
     });
 }
+
+// FOOTER SHOPPING CART LINK
+
+const footerCartLink = document.getElementById("footerCartLink");
+const cartBtn = document.getElementById("cartBtn");
+
+if (footerCartLink && cartBtn) {
+    footerCartLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        cartBtn.click();
+    });
+}
