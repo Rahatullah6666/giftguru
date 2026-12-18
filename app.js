@@ -792,3 +792,33 @@ document.addEventListener("DOMContentLoaded", () => {
         lucide.createIcons();
     }
 });
+// MOBILE MENU
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const navLinks = document.querySelector(".nav-links");
+
+if (mobileMenuBtn && navLinks) {
+    mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("mobile-open");
+
+        const isOpen = navLinks.classList.contains("mobile-open");
+
+        mobileMenuBtn.innerHTML = isOpen
+            ? '<i data-lucide="x"></i>'
+            : '<i data-lucide="menu"></i>';
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            isOpen ? "Close menu" : "Open menu"
+        );
+
+        if (window.lucide) lucide.createIcons();
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("mobile-open");
+            mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+            if (window.lucide) lucide.createIcons();
+        });
+    });
+}
