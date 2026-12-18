@@ -1028,3 +1028,25 @@ window.addEventListener("load", function () {
         window.lucide.createIcons();
     }
 });
+
+/* GIFTGURU ACTIVE NAVIGATION */
+
+const navigationLinks = document.querySelectorAll(
+    '.nav-links a, .mobile-nav a'
+);
+
+navigationLinks.forEach(link => {
+    link.addEventListener("click", function () {
+        const target = this.getAttribute("href");
+
+        navigationLinks.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        document.querySelectorAll(
+            `.nav-links a[href="${target}"], .mobile-nav a[href="${target}"]`
+        ).forEach(item => {
+            item.classList.add("active");
+        });
+    });
+});
