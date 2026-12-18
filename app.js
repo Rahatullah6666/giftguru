@@ -898,3 +898,44 @@ document.addEventListener("click", event => {
         searchSuggestions?.classList.remove("active");
     }
 });
+
+/* GIFTGURU VOICE SEARCH */
+
+const voiceSearchBtn = document.getElementById("voiceSearchBtn");
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (voiceSearchBtn && SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    voiceSearchBtn.addEventListener("click", () => {
+        recognition.start();
+    });
+
+    recognition.onstart = () => {
+        voiceSearchBtn.classList.add("listening");
+    };
+
+    recognition.onresult = (event) => {
+        giftSearch.value = event.results[0][0].transcript;
+        giftSearch.dispatchEvent(new Event("input"));
+    };
+
+    recognition.onend = () => {
+        voiceSearchBtn.classList.remove("listening");
+    };
+
+    recognition.onerror = () => {
+        voiceSearchBtn.classList.remove("listening");
+        alert("Voice search could not start. Please try again.");
+    };
+} else if (voiceSearchBtn) {
+    voiceSearchBtn.addEventListener("click", () => {
+        alert("Voice search is not supported by this browser.");
+    });
+}
