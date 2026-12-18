@@ -960,3 +960,94 @@ if (footerCartLink && cartBtn) {
         cartBtn.click();
     });
 }
+
+/* GIFTGURU MOBILE HEADER */
+
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileMenuPanel = document.getElementById("mobileMenuPanel");
+const mobileSearchBtn = document.getElementById("mobileSearchBtn");
+const mobileSearchPanel = document.getElementById("mobileSearchPanel");
+const closeMobileSearch = document.getElementById("closeMobileSearch");
+
+const mobileSearchInput = document.getElementById("mobileSearchInput");
+const mobileMenuSearch = document.getElementById("mobileMenuSearch");
+const headerSearch = document.getElementById("headerSearch");
+const shopSearch = document.getElementById("search");
+
+function refreshHeaderIcons() {
+    if (window.lucide) lucide.createIcons();
+}
+
+mobileMenuBtn?.addEventListener("click", () => {
+    mobileMenuPanel.classList.toggle("mobile-open");
+
+    const opened = mobileMenuPanel.classList.contains("mobile-open");
+
+    mobileMenuBtn.innerHTML = opened
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+
+    mobileMenuBtn.setAttribute(
+        "aria-label",
+        opened ? "Close menu" : "Open menu"
+    );
+
+    refreshHeaderIcons();
+});
+
+mobileMenuPanel?.querySelectorAll(".mobile-nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        mobileMenuPanel.classList.remove("mobile-open");
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+        refreshHeaderIcons();
+    });
+});
+
+mobileSearchBtn?.addEventListener("click", () => {
+    mobileSearchPanel.classList.add("search-open");
+    mobileMenuPanel.classList.remove("mobile-open");
+    refreshHeaderIcons();
+    mobileSearchInput.focus();
+});
+
+closeMobileSearch?.addEventListener("click", () => {
+    mobileSearchPanel.classList.remove("search-open");
+});
+
+function performGiftSearch(value) {
+    if (!value.trim() || !shopSearch) return;
+
+    shopSearch.value = value.trim();
+    shopSearch.dispatchEvent(new Event("input", { bubbles: true }));
+
+    mobileSearchPanel.classList.remove("search-open");
+    mobileMenuPanel.classList.remove("mobile-open");
+
+    document.getElementById("shop")?.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+mobileSearchInput?.addEventListener("keydown", e => {
+    if (e.key === "Enter") performGiftSearch(mobileSearchInput.value);
+});
+
+mobileMenuSearch?.addEventListener("keydown", e => {
+    if (e.key === "Enter") performGiftSearch(mobileMenuSearch.value);
+});
+
+headerSearch?.addEventListener("input", () => {
+    if (!shopSearch) return;
+    shopSearch.value = headerSearch.value;
+    shopSearch.dispatchEvent(new Event("input", { bubbles: true }));
+});
+
+document.querySelectorAll(".popular-searches button").forEach(button => {
+    button.addEventListener("click", () => {
+        const value = button.dataset.search;
+        mobileSearchInput.value = value;
+        performGiftSearch(value);
+    });
+});
+
+refreshHeaderIcons();
