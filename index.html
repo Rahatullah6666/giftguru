@@ -37,41 +37,52 @@
   Make every moment special — Find the perfect gift with GiftGuru.
   </div>
 
-  <!-- HEADER -->
+  
+<!-- HEADER -->
+<header class="top">
 
-  <header class="top">
-
-    <a href="#home" class="brand" aria-label="GiftGuru Home">
+  <a href="#home" class="brand" aria-label="GiftGuru Home">
     Gift<span>Guru.</span>
-    </a>
+  </a>
 
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#shop">Shop Gifts</a>
-      <a href="#ai-shopper">AI Gift Finder</a>
-      <a href="#categories">Categories</a>
-      <a href="#wishlist">Wishlist</a>
-    </nav>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#shop">Shop Gifts</a>
+    <a href="#ai-shopper">AI Gift Finder</a>
+    <a href="#categories">Categories</a>
+    <a href="#wishlist">Wishlist</a>
+  </nav>
 
-    <div class="header-actions">
+  <div class="header-search">
+    <i data-lucide="search"></i>
+    <input
+      type="search"
+      id="headerSearch"
+      placeholder="Search for perfect gifts..."
+      aria-label="Search gifts"
+    >
+  </div>
 
-      <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open menu">
-    <i data-lucide="menu"></i>
-      </button>
-      
-  <button id="wishlistBtn" class="icon-btn" type="button" aria-label="Open wishlist">
-    <i data-lucide="heart"></i>
-    <span id="wishlistCount">0</span>
-  </button>
+  <div class="header-actions">
 
-  <button id="cartBtn" class="cart-btn" type="button" aria-label="Open shopping cart">
-    <i data-lucide="shopping-bag"></i>
-    Cart (<span id="cartCount">0</span>)
-  </button>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open menu">
+      <i data-lucide="menu"></i>
+    </button>
 
-    </div>
+    <button id="wishlistBtn" class="icon-btn" type="button" aria-label="Open wishlist">
+      <i data-lucide="heart"></i>
+      <span id="wishlistCount">0</span>
+    </button>
 
-  </header>
+    <button id="cartBtn" class="cart-btn" type="button" aria-label="Open shopping cart">
+      <i data-lucide="shopping-bag"></i>
+      Cart (<span id="cartCount">0</span>)
+    </button>
+
+  </div>
+
+</header>
+
 
   <!-- LIVE PRODUCT SEARCH -->
 <section class="search-section">
