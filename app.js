@@ -123,13 +123,13 @@ function productCard(product, reason = "") {
         ` : ""}
 
         <button
-          class="wishlist-action"
-          type="button"
-          data-wishlist="${id}"
-          aria-label="Add to wishlist"
-        >
-          ${liked ? "♥" : "♡"}
-        </button>
+    class="wishlist-action ${liked ? "active" : ""}"
+    data-wishlist="${id}"
+    type="button"
+    aria-label="Add to wishlist"
+>
+    <i data-lucide="heart"></i>
+</button>
 
       </div>
 
@@ -168,12 +168,13 @@ function productCard(product, reason = "") {
           </button>
 
           <button
-            type="button"
-            data-detail="${id}"
-            aria-label="View product details"
-          >
-            👁
-          </button>
+    class="quick-view-btn"
+    type="button"
+    data-detail="${id}"
+    aria-label="View product details"
+>
+    <i data-lucide="eye"></i>
+</button>
 
         </div>
 
