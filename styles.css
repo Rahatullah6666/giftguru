@@ -3652,3 +3652,24 @@ select {
         grid-template-columns: 1fr;
     }
 }
+[data-lucide] {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+.feature > span [data-lucide],
+.category-tile > span [data-lucide],
+.why-card > span [data-lucide] {
+    width: 30px;
+    height: 30px;
+}
+
+.header-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
