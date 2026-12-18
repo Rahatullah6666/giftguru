@@ -37,7 +37,7 @@
   Make every moment special — Find the perfect gift with GiftGuru.
   </div>
 
-  
+
 <!-- HEADER -->
 <header class="top">
 
@@ -45,6 +45,7 @@
     Gift<span>Guru.</span>
   </a>
 
+  <!-- DESKTOP NAVIGATION -->
   <nav class="nav-links" aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#shop">Shop Gifts</a>
@@ -53,36 +54,89 @@
     <a href="#wishlist">Wishlist</a>
   </nav>
 
-  <div class="header-search">
+  <!-- DESKTOP SEARCH -->
+  <div class="header-search desktop-search">
     <i data-lucide="search"></i>
-    <input
-      type="search"
-      id="headerSearch"
-      placeholder="Search for perfect gifts..."
-      aria-label="Search gifts"
-    >
+    <input id="headerSearch" type="search"
+      placeholder="Search for perfect gifts...">
   </div>
 
+  <!-- HEADER ACTIONS -->
   <div class="header-actions">
 
-    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Open menu">
-      <i data-lucide="menu"></i>
+    <button id="mobileSearchBtn" class="mobile-icon-btn"
+      type="button" aria-label="Search">
+      <i data-lucide="search"></i>
     </button>
 
-    <button id="wishlistBtn" class="icon-btn" type="button" aria-label="Open wishlist">
+    <button id="wishlistBtn" class="icon-btn"
+      type="button" aria-label="Open wishlist">
       <i data-lucide="heart"></i>
       <span id="wishlistCount">0</span>
     </button>
 
-    <button id="cartBtn" class="cart-btn" type="button" aria-label="Open shopping cart">
+    <button id="cartBtn" class="cart-btn"
+      type="button" aria-label="Open shopping cart">
       <i data-lucide="shopping-bag"></i>
-      Cart (<span id="cartCount">0</span>)
+      <span class="cart-label">Cart</span>
+      (<span id="cartCount">0</span>)
     </button>
+
+    <button id="mobileMenuBtn" class="mobile-menu-btn"
+      type="button" aria-label="Open menu">
+      <i data-lucide="menu"></i>
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenuPanel" class="mobile-menu-panel">
+
+    <div class="mobile-menu-search">
+      <i data-lucide="search"></i>
+      <input id="mobileMenuSearch" type="search"
+        placeholder="Search for perfect gifts...">
+    </div>
+
+    <nav class="mobile-nav">
+      <a href="#home"><i data-lucide="house"></i> Home</a>
+      <a href="#shop"><i data-lucide="shopping-bag"></i> Shop Gifts</a>
+      <a href="#ai-shopper"><i data-lucide="sparkles"></i> AI Gift Finder</a>
+      <a href="#categories"><i data-lucide="grid-2x2"></i> Categories</a>
+      <a href="#wishlist"><i data-lucide="heart"></i> Wishlist</a>
+    </nav>
 
   </div>
 
 </header>
 
+<!-- MOBILE SEARCH SCREEN -->
+<div id="mobileSearchPanel" class="mobile-search-panel">
+
+  <div class="mobile-search-top">
+    <a href="#home" class="brand">Gift<span>Guru.</span></a>
+    <button id="closeMobileSearch" type="button" aria-label="Close search">
+      <i data-lucide="x"></i>
+    </button>
+  </div>
+
+  <div class="mobile-menu-search">
+    <i data-lucide="search"></i>
+    <input id="mobileSearchInput" type="search"
+      placeholder="Search for perfect gifts...">
+  </div>
+
+  <h4>Popular Searches</h4>
+  <div class="popular-searches">
+    <button type="button" data-search="Gift for dad">Gift for dad</button>
+    <button type="button" data-search="Gift for mom">Gift for mom</button>
+    <button type="button" data-search="Birthday gifts">Birthday gifts</button>
+    <button type="button" data-search="Tech gifts">Tech gifts</button>
+    <button type="button" data-search="Under 2500">Under 2500</button>
+    <button type="button" data-search="Personalized">Personalized</button>
+  </div>
+
+</div>
 
   <!-- LIVE PRODUCT SEARCH -->
 <section class="search-section">
