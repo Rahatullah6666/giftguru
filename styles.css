@@ -4313,3 +4313,20 @@ body{font-size:16px}
     height: 19px;
     stroke-width: 1.9;
 }
+/* FOOTER LOGO SAME SIZE AS HEADER */
+
+.footer-logo {
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+}
+
+.footer-logo span:first-child {
+    color: #F5F1E6;
+}
+
+.footer-logo span:last-child {
+    color: #A66B4F;
+   }
