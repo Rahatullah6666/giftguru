@@ -4660,3 +4660,28 @@ body{font-size:16px}
         font-size: 11px;
     }
 }
+
+/* TOAST TEXT CENTER FIX */
+#toast {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* WISHLIST HEART COLOR FIX */
+.wishlist-action.active {
+    background: #A66B4F;
+    color: #ffffff;
+}
+
+.wishlist-action.active svg {
+    color: #ffffff;
+    stroke: #ffffff;
+    fill: none;
+}
