@@ -203,6 +203,9 @@ section {
   color: var(--sage-dark);
 }
 
+.brand span{
+   color: #A66B4F;
+}
 /* ---------- NAVIGATION LINKS ---------- */
 
 .nav-links {
