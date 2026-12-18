@@ -4731,3 +4731,14 @@ body{font-size:16px}
 .mobile-nav a.active {
     padding-left: 16px;
 }
+.nav-links a.active,
+.mobile-nav a.active {
+    color: #A66B4F !important;
+    background: #F5F1E6 !important;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.mobile-nav a.active {
+    padding-left: 16px;
+}
