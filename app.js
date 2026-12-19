@@ -1224,19 +1224,32 @@ window.addEventListener("load", function () {
 })();
 
 
-/* GIFTGURU MOBILE MENU AUTO CLOSE */
+/* GIFTGURU MOBILE MENU ACCESSIBILITY */
 
 document.addEventListener("click", event => {
     if (!mobileMenuPanel || !mobileMenuBtn) return;
 
-    const clickedInsideMenu = mobileMenuPanel.contains(event.target);
-    const clickedMenuButton = mobileMenuBtn.contains(event.target);
+    const clickedInsideMenu =
+        mobileMenuPanel.contains(event.target);
+
+    const clickedMenuButton =
+        mobileMenuBtn.contains(event.target);
 
     if (!clickedInsideMenu && !clickedMenuButton) {
         mobileMenuPanel.classList.remove("mobile-open");
 
-        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
-        mobileMenuBtn.setAttribute("aria-label", "Open menu");
+        mobileMenuBtn.innerHTML =
+            '<i data-lucide="menu"></i>';
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
 
         refreshHeaderIcons();
     }
