@@ -242,3 +242,16 @@ button{cursor:pointer;border:0;background:none}
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .think::after{content:"..."}
 }
+
+.mobile-nav a {
+    padding: 12px 16px;
+    border-radius: 10px;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a:focus,
+.mobile-nav a:active {
+    background: #f1eaff;
+    color: #7652d8;
+}
