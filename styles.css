@@ -5292,3 +5292,45 @@ a:focus:not(:focus-visible) {
         gap: 5px;
     }
 }
+/* GIFTGURU — PREMIUM MOBILE SEARCH INPUT */
+
+#mobileSearchPanel .mobile-menu-search {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: #F7F6F2;
+    border: 1px solid #EAE6DE;
+    border-radius: 15px;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+#mobileSearchPanel .mobile-menu-search:focus-within {
+    border-color: #A66B4F;
+    box-shadow: 0 0 0 3px rgba(166, 107, 79, 0.10);
+}
+
+#mobileSearchPanel .mobile-menu-search input {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #302823;
+    font-size: 15px;
+}
+
+#mobileSearchPanel .mobile-menu-search input::placeholder {
+    color: #9A9289;
+}
+
+#mobileSearchPanel .mobile-menu-search svg {
+    width: 20px;
+    height: 20px;
+    color: #A66B4F;
+    flex-shrink: 0;
+}
