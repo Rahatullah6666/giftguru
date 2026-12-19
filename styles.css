@@ -249,12 +249,6 @@ button{cursor:pointer;border:0;background:none}
     transition: background 0.25s ease, color 0.25s ease;
 }
 
-.mobile-nav a:hover,
-.mobile-nav a:focus,
-.mobile-nav a:active {
-    background: #e8f5e9;
-    color: #2e7d32;
-}
 .mobile-nav a.active,
 .mobile-nav a[aria-current="page"] {
     background: #e8f5e9;
