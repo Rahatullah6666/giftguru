@@ -5334,3 +5334,118 @@ a:focus:not(:focus-visible) {
     color: #A66B4F;
     flex-shrink: 0;
 }
+
+/* GIFTGURU — PREMIUM MOBILE SEARCH SCREEN */
+
+#mobileSearchPanel {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    background: #FAF8F4;
+    padding: 24px 20px;
+}
+
+#mobileSearchPanel.search-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow-y: auto;
+    animation: searchScreenIn 0.25s ease;
+}
+
+@keyframes searchScreenIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#mobileSearchPanel .mobile-search-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+#mobileSearchPanel .mobile-search-top button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    background: #F0ECE5;
+    color: #302823;
+    cursor: pointer;
+}
+
+#mobileSearchPanel .mobile-menu-search {
+    min-height: 56px;
+    border: 1px solid #EAE6DE;
+    border-radius: 15px;
+    background: #FFFFFF;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#mobileSearchPanel .mobile-menu-search:focus-within {
+    border-color: #A66B4F;
+    box-shadow: 0 0 0 3px rgba(166, 107, 79, 0.10);
+}
+
+#mobileSearchPanel .mobile-menu-search input {
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #302823;
+    font-size: 15px;
+}
+
+#mobileSearchPanel .mobile-menu-search svg {
+    width: 20px;
+    height: 20px;
+    color: #A66B4F;
+    flex-shrink: 0;
+}
+
+#mobileSearchPanel h4 {
+    margin: 30px 0 15px;
+    color: #302823;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#mobileSearchPanel .popular-searches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#mobileSearchPanel .popular-searches button {
+    padding: 11px 15px;
+    border: 1px solid #EAE6DE;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #49443E;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#mobileSearchPanel .popular-searches button:active {
+    background: #F5E6DD;
+    color: #A66B4F;
+    border-color: #A66B4F;
+}
