@@ -5346,11 +5346,21 @@ a:focus:not(:focus-visible) {
 }
 
 #mobileSearchPanel.search-open {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    box-sizing: border-box;
+    background: #FAF8F4 !important;
+    z-index: 99999 !important;
     overflow-y: auto;
+    overscroll-behavior: contain;
     animation: searchScreenIn 0.25s ease;
 }
 
