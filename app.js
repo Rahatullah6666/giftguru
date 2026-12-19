@@ -1051,44 +1051,236 @@ mobileSearchBtn?.addEventListener("click", () => {
     mobileMenuPanel?.classList.remove("mobile-open");
 
     mobileMenuBtn?.setAttribute(
-        "aria-expanded",
-        "false"
-    );
+
+/* GIFTGURU SMART SEARCH NAVIGATION */
+
+(() => {
+    const input = document.getElementById("giftSearch");
+    const suggestions = document.getElementById("searchSuggestions");
+
+    if (!input || !suggestions) return;
+
+    let activeIndex = -1;
+
+    input.addEventListener("keydown", event => {
+        const items = suggestions.querySelectorAll(".search-suggestion");
+
+        if (!items.length) return;
+
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            activeIndex = (activeIndex + 1) % items.length;
+        } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            activeIndex = activeIndex <= 0
+                ? items.length - 1
+                : activeIndex - 1;
+        } else if (event.key === "Enter" && activeIndex >= 0) {
+            event.preventDefault();
+            items[activeIndex].click();
+            activeIndex = -1;
+            return;
+        } else if (event.key === "Escape") {
+            suggestions.classList.remove("active");
+            activeIndex = -1;
+            return;
+        }
+
+        items.forEach((item, index) => {
+            item.classList.toggle("keyboard-active", index === activeIndex);
+        });
+    });
+
+    input.addEventListener("input", () => {
+        activeIndex = -1;
+    });
+})();
+
+
+/* GIFTGURU VOICE SEARCH */
+
+const voiceSearchBtn = document.getElementById("voiceSearchBtn");
+const giftSearch = document.getElementById("giftSearch");
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (voiceSearchBtn && SpeechRecognition && giftSearch) {
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    voiceSearchBtn.addEventListener("click", () => {
+        try {
+            recognition.start();
+        } catch (error) {
+            console.warn("Voice search is already active.");
+        }
+    });
+
+    recognition.onstart = () => {
+        voiceSearchBtn.classList.add("listening");
+    };
+
+    recognition.onresult = event => {
+        giftSearch.value = event.results[0][0].transcript;
+        giftSearch.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+
+    recognition.onend = () => {
+        voiceSearchBtn.classList.remove("listening");
+    };
+
+    recognition.onerror = () => {
+        voiceSearchBtn.classList.remove("listening");
+        alert("Voice search could not start. Please try again.");
+    };
+} else if (voiceSearchBtn) {
+    voiceSearchBtn.addEventListener("click", () => {
+        alert("Voice search is not supported by this browser.");
+    });
+}
+
+
+/* FOOTER SHOPPING CART LINK */
+
+const footerCartLink = document.getElementById("footerCartLink");
+const cartBtn = document.getElementById("cartBtn");
+
+if (footerCartLink && cartBtn) {
+    footerCartLink.addEventListener("click", event => {
+        event.preventDefault();
+        cartBtn.click();
+    });
+}
+
+
+/* GIFTGURU MOBILE HEADER */
+
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const mobileMenuPanel = document.getElementById("mobileMenuPanel");
+const mobileSearchBtn = document.getElementById("mobileSearchBtn");
+const mobileSearchPanel = document.getElementById("mobileSearchPanel");
+const closeMobileSearch = document.getElementById("closeMobileSearch");
+
+const mobileSearchInput = document.getElementById("mobileSearchInput");
+const mobileMenuSearch = document.getElementById("mobileMenuSearch");
+const headerSearch = document.getElementById("headerSearch");
+const shopSearch = document.getElementById("search");
+
+
+/* REFRESH ICONS */
+
+function refreshHeaderIcons() {
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+}
+
+
+/* CLOSE MOBILE MENU */
+
+function closeMobileMenu() {
+    mobileMenuPanel?.classList.remove("mobile-open");
 
     if (mobileMenuBtn) {
-        mobileMenuBtn.innerHTML =
-            '<i data-lucide="menu"></i>';
-
-        mobileMenuBtn.setAttribute(
-            "aria-label",
-            "Open menu"
-        );
+        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+        mobileMenuBtn.setAttribute("aria-label", "Open menu");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
     }
 
     refreshHeaderIcons();
+}
+
+
+/* MOBILE MENU TOGGLE */
+
+mobileMenuBtn?.addEventListener("click", () => {
+    if (!mobileMenuPanel) return;
+
+    const opened = mobileMenuPanel.classList.toggle("mobile-open");
+
+    mobileMenuBtn.innerHTML = opened
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+
+    mobileMenuBtn.setAttribute(
+        "aria-label",
+        opened ? "Close menu" : "Open menu"
+    );
+
+    mobileMenuBtn.setAttribute("aria-expanded", String(opened));
+
+    refreshHeaderIcons();
+});
+
+
+/* CLOSE MENU AFTER NAVIGATION */
+
+mobileMenuPanel?.querySelectorAll(".mobile-nav a").forEach(link => {
+    link.addEventListener("click", closeMobileMenu);
+});
+
+
+/* OPEN MOBILE SEARCH */
+
+mobileSearchBtn?.addEventListener("click", () => {
+    if (!mobileSearchPanel) return;
+
+    closeMobileMenu();
+
+    mobileSearchPanel.classList.add("search-open");
+
+    refreshHeaderIcons();
+
     mobileSearchInput?.focus();
 });
 
+
+/* CLOSE MOBILE SEARCH - CROSS BUTTON */
+
+closeMobileSearch?.addEventListener("click", () => {
+    mobileSearchPanel?.classList.remove("search-open");
+
+    mobileSearchBtn?.focus();
+});
+
+
+/* PERFORM GIFT SEARCH */
+
 function performGiftSearch(value) {
-    if (!value.trim() || !shopSearch) return;
+    if (!value || !value.trim() || !shopSearch) return;
 
     shopSearch.value = value.trim();
-    shopSearch.dispatchEvent(new Event("input", { bubbles: true }));
 
-    mobileSearchPanel.classList.remove("search-open");
-    mobileMenuPanel.classList.remove("mobile-open");
+    shopSearch.dispatchEvent(
+        new Event("input", { bubbles: true })
+    );
+
+    mobileSearchPanel?.classList.remove("search-open");
+
+    closeMobileMenu();
 
     document.getElementById("shop")?.scrollIntoView({
         behavior: "smooth"
     });
 }
 
-mobileSearchInput?.addEventListener("keydown", e => {
-    if (e.key === "Enter") performGiftSearch(mobileSearchInput.value);
+
+/* SEARCH ON ENTER */
+
+mobileSearchInput?.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        performGiftSearch(mobileSearchInput.value);
+    }
 });
 
-mobileMenuSearch?.addEventListener("keydown", e => {
-    if (e.key === "Enter") performGiftSearch(mobileMenuSearch.value);
+mobileMenuSearch?.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        performGiftSearch(mobileMenuSearch.value);
+    }
 });
 
 
@@ -1099,6 +1291,7 @@ function syncGiftGuruSearch(source, target) {
 
     source.addEventListener("input", () => {
         target.value = source.value;
+
         target.dispatchEvent(
             new Event("input", { bubbles: true })
         );
@@ -1110,21 +1303,50 @@ syncGiftGuruSearch(mobileSearchInput, shopSearch);
 syncGiftGuruSearch(mobileMenuSearch, shopSearch);
 
 
+/* POPULAR SEARCHES */
+
 document.querySelectorAll(".popular-searches button").forEach(button => {
     button.addEventListener("click", () => {
         const value = button.dataset.search;
-        mobileSearchInput.value = value;
+
+        if (mobileSearchInput) {
+            mobileSearchInput.value = value;
+        }
+
         performGiftSearch(value);
     });
 });
 
+
+/* ESCAPE KEY CONTROLS */
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        mobileSearchPanel?.classList.remove("search-open");
+        closeMobileMenu();
+    }
+});
+
+
+/* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", event => {
+    if (
+        mobileMenuPanel?.classList.contains("mobile-open") &&
+        !mobileMenuPanel.contains(event.target) &&
+        !mobileMenuBtn?.contains(event.target)
+    ) {
+        closeMobileMenu();
+    }
+});
+
+
+/* REFRESH ALL LUCIDE ICONS */
+
 refreshHeaderIcons();
 
-// Refresh all Lucide icons after page loads
-window.addEventListener("load", function () {
-    if (window.lucide) {
-        window.lucide.createIcons();
-    }
+window.addEventListener("load", () => {
+    refreshHeaderIcons();
 });
 
 /* GIFTGURU HEADER STATE SYNC */
