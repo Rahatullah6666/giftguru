@@ -5103,22 +5103,28 @@ section[id] {
     padding-left: 20px;
 }
 
-/* GIFTGURU ESCAPE KEY CONTROLS */
+/* GIFTGURU SMOOTH SCROLL */
 
-document.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
+html {
+    scroll-behavior: smooth;
+}
 
-    if (mobileMenuPanel?.classList.contains("mobile-open")) {
-        mobileMenuPanel.classList.remove("mobile-open");
-
-        mobileMenuBtn.innerHTML =
-            '<i data-lucide="menu"></i>';
-
-        mobileMenuBtn.setAttribute(
-            "aria-label",
-            "Open menu"
-        );
-
-        refreshHeaderIcons();
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
-});
+}
+/* GIFTGURU ACCESSIBILITY FOCUS */
+
+.nav-links a:focus-visible,
+.mobile-nav a:focus-visible,
+.header-actions button:focus-visible {
+    outline: 2px solid #A66B4F;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
