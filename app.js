@@ -878,6 +878,60 @@ document.addEventListener("click", event => {
     }
 });
 
+
+/* GIFTGURU SMART SEARCH NAVIGATION */
+
+(() => {
+    const input = document.getElementById("giftSearch");
+    const suggestions = document.getElementById("searchSuggestions");
+
+    if (!input || !suggestions) return;
+
+    let activeIndex = -1;
+
+    input.addEventListener("keydown", event => {
+        const items = suggestions.querySelectorAll(".search-suggestion");
+
+        if (!items.length) return;
+
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            activeIndex = (activeIndex + 1) % items.length;
+        }
+
+        else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            activeIndex = activeIndex <= 0
+                ? items.length - 1
+                : activeIndex - 1;
+        }
+
+        else if (event.key === "Enter" && activeIndex >= 0) {
+            event.preventDefault();
+            items[activeIndex].click();
+            activeIndex = -1;
+            return;
+        }
+
+        else if (event.key === "Escape") {
+            suggestions.classList.remove("active");
+            activeIndex = -1;
+            return;
+        }
+
+        items.forEach((item, index) => {
+            item.classList.toggle(
+                "keyboard-active",
+                index === activeIndex
+            );
+        });
+    });
+
+    input.addEventListener("input", () => {
+        activeIndex = -1;
+    });
+})();
+
 /* GIFTGURU VOICE SEARCH */
 
 const voiceSearchBtn = document.getElementById("voiceSearchBtn");
