@@ -1254,3 +1254,27 @@ document.addEventListener("click", event => {
         refreshHeaderIcons();
     }
 });
+/* GIFTGURU ESCAPE KEY CONTROLS */
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    if (mobileMenuPanel?.classList.contains("mobile-open")) {
+        mobileMenuPanel.classList.remove("mobile-open");
+
+        mobileMenuBtn.innerHTML =
+            '<i data-lucide="menu"></i>';
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        refreshHeaderIcons();
+    }
+});
