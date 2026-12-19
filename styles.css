@@ -4971,3 +4971,96 @@ section[id] {
     color: #A66B4F;
     padding-left: 21px;
 }
+
+
+/* GIFTGURU STICKY PREMIUM HEADER */
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.top.header-scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 5px 22px rgba(48, 40, 35, 0.10);
+}
+
+/* Keep page sections visible below header */
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+
+/* GIFTGURU SMART SEARCH SUGGESTIONS */
+
+.search-suggestion {
+    padding: 13px 16px;
+    cursor: pointer;
+    color: #49443E;
+    border-bottom: 1px solid #F0ECE6;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.search-suggestion:last-child {
+    border-bottom: none;
+}
+
+.search-suggestion:hover,
+.search-suggestion.keyboard-active {
+    background: #F5E6DD;
+    color: #A66B4F;
+}
+
+#searchSuggestions {
+    border: 1px solid #EAE6DE;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(48, 40, 35, 0.10);
+    overflow: hidden;
+    z-index: 100;
+}
+
+/* GIFTGURU SEARCH CLEAR BUTTON */
+
+#clearSearch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #8A8178;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+#clearSearch:hover {
+    background: #F5E6DD;
+    color: #A66B4F;
+}
+
+#clearSearch:active {
+    transform: scale(0.88);
+}
+
+/* Search input focus */
+#giftSearch:focus {
+    outline: none;
+}
+
+.search-section:focus-within {
+    border-color: #C49A82;
+    box-shadow: 0 0 0 3px rgba(166, 107, 79, 0.10);
+}
