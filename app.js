@@ -1266,7 +1266,14 @@ document.addEventListener("click", event => {
     const clickedMenuButton =
         mobileMenuBtn.contains(event.target);
 
-    if (!clickedInsideMenu && !clickedMenuButton) {
+    const isMenuOpen =
+        mobileMenuPanel.classList.contains("mobile-open");
+
+    if (
+        isMenuOpen &&
+        !clickedInsideMenu &&
+        !clickedMenuButton
+    ) {
         mobileMenuPanel.classList.remove("mobile-open");
 
         mobileMenuBtn.innerHTML =
@@ -1285,6 +1292,7 @@ document.addEventListener("click", event => {
         refreshHeaderIcons();
     }
 });
+
 /* GIFTGURU ESCAPE KEY CONTROLS */
 
 document.addEventListener("keydown", event => {
@@ -1307,5 +1315,11 @@ document.addEventListener("keydown", event => {
         );
 
         refreshHeaderIcons();
+    }
+
+    if (mobileSearchPanel?.classList.contains("search-open")) {
+        mobileSearchPanel.classList.remove("search-open");
+
+        mobileSearchBtn?.focus();
     }
 });
