@@ -4951,6 +4951,7 @@ section[id] {
     max-height: 600px;
     opacity: 1;
     visibility: visible;
+   pointer-events: auto;
     transform: translateY(0);
 }
 
