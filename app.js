@@ -1029,29 +1029,6 @@ window.addEventListener("load", function () {
     }
 });
 
-/* GIFTGURU ACTIVE NAVIGATION */
-
-const navigationLinks = document.querySelectorAll(
-    '.nav-links a, .mobile-nav a'
-);
-
-navigationLinks.forEach(link => {
-    link.addEventListener("click", function () {
-        const target = this.getAttribute("href");
-
-        navigationLinks.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        document.querySelectorAll(
-            `.nav-links a[href="${target}"], .mobile-nav a[href="${target}"]`
-        ).forEach(item => {
-            item.classList.add("active");
-        });
-    });
-});
-
-
 /* GIFTGURU HEADER STATE SYNC */
 (() => {
     const cartButton = document.getElementById("cartBtn");
@@ -1126,3 +1103,24 @@ navigationLinks.forEach(link => {
     });
 })();
 
+
+/* GIFTGURU BADGE ANIMATION */
+
+(() => {
+    ["cartCount", "wishlistCount"].forEach(id => {
+        const badge = document.getElementById(id);
+        if (!badge) return;
+
+        const observer = new MutationObserver(() => {
+            badge.classList.remove("updated");
+            void badge.offsetWidth;
+            badge.classList.add("updated");
+        });
+
+        observer.observe(badge, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+    });
+})();
