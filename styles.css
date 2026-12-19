@@ -5140,3 +5140,46 @@ a:focus:not(:focus-visible) {
     transform: translateY(0);
     pointer-events: auto;
 }
+/* GIFTGURU MOBILE HEADER RESPONSIVE FIX */
+
+@media (max-width: 768px) {
+
+    .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    .nav-links {
+        display: none !important;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+    }
+
+    #mobileMenuBtn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    #mobileMenuPanel {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    #mobileMenuPanel .mobile-nav {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
