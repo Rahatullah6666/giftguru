@@ -5064,3 +5064,61 @@ section[id] {
     border-color: #C49A82;
     box-shadow: 0 0 0 3px rgba(166, 107, 79, 0.10);
 }
+
+
+/* GIFTGURU ACTIVE SCROLL NAVIGATION */
+
+.nav-links a.active,
+.mobile-nav a.active {
+    color: #A66B4F !important;
+    background: #F5E6DD !important;
+    font-weight: 700 !important;
+    border-radius: 9px;
+    transition: all 0.25s ease;
+}
+
+.nav-links a.active {
+    box-shadow: inset 0 -2px 0 #A66B4F;
+}
+
+.mobile-nav a.active {
+    padding-left: 20px;
+}
+/* GIFTGURU ACTIVE NAVIGATION */
+
+.nav-links a.active,
+.mobile-nav a.active {
+    color: #A66B4F !important;
+    background: #F5E6DD !important;
+    font-weight: 700 !important;
+    border-radius: 9px;
+    transition: all 0.25s ease;
+}
+
+.nav-links a.active {
+    box-shadow: inset 0 -2px 0 #A66B4F;
+}
+
+.mobile-nav a.active {
+    padding-left: 20px;
+}
+
+/* GIFTGURU ESCAPE KEY CONTROLS */
+
+document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    if (mobileMenuPanel?.classList.contains("mobile-open")) {
+        mobileMenuPanel.classList.remove("mobile-open");
+
+        mobileMenuBtn.innerHTML =
+            '<i data-lucide="menu"></i>';
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+        refreshHeaderIcons();
+    }
+});
