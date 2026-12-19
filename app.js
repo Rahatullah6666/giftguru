@@ -1003,9 +1003,9 @@ function refreshHeaderIcons() {
 }
 
 mobileMenuBtn?.addEventListener("click", () => {
-    mobileMenuPanel.classList.toggle("mobile-open");
+    if (!mobileMenuPanel) return;
 
-    const opened = mobileMenuPanel.classList.contains("mobile-open");
+    const opened = mobileMenuPanel.classList.toggle("mobile-open");
 
     mobileMenuBtn.innerHTML = opened
         ? '<i data-lucide="x"></i>'
@@ -1016,26 +1016,57 @@ mobileMenuBtn?.addEventListener("click", () => {
         opened ? "Close menu" : "Open menu"
     );
 
+    mobileMenuBtn.setAttribute(
+        "aria-expanded",
+        String(opened)
+    );
+
     refreshHeaderIcons();
 });
 
 mobileMenuPanel?.querySelectorAll(".mobile-nav a").forEach(link => {
     link.addEventListener("click", () => {
         mobileMenuPanel.classList.remove("mobile-open");
-        mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+
+        mobileMenuBtn.innerHTML =
+            '<i data-lucide="menu"></i>';
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
         refreshHeaderIcons();
     });
 });
 
 mobileSearchBtn?.addEventListener("click", () => {
     mobileSearchPanel.classList.add("search-open");
-    mobileMenuPanel.classList.remove("mobile-open");
-    refreshHeaderIcons();
-    mobileSearchInput.focus();
-});
 
-closeMobileSearch?.addEventListener("click", () => {
-    mobileSearchPanel.classList.remove("search-open");
+    mobileMenuPanel?.classList.remove("mobile-open");
+
+    mobileMenuBtn?.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    if (mobileMenuBtn) {
+        mobileMenuBtn.innerHTML =
+            '<i data-lucide="menu"></i>';
+
+        mobileMenuBtn.setAttribute(
+            "aria-label",
+            "Open menu"
+        );
+    }
+
+    refreshHeaderIcons();
+    mobileSearchInput?.focus();
 });
 
 function performGiftSearch(value) {
