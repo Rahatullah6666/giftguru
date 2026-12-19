@@ -249,7 +249,7 @@ button{cursor:pointer;border:0;background:none}
     transition: background 0.25s ease, color 0.25s ease;
 }
 
-..mobile-nav a:hover,
+.mobile-nav a:hover,
 .mobile-nav a:focus,
 .mobile-nav a:active {
     background: #e8f5e9;
