@@ -675,19 +675,24 @@ section {
     height: 37px;
   }
 
-  .nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 8px 0 2px;
-  }
+  .top .nav .nav-links {
+        display: none !important;
+    }
 
-  .nav-links a {
-    font-size: 11px;
-    white-space: nowrap;
-  }
+    .top .nav {
+        flex-wrap: nowrap;
+        min-height: 65px;
+        gap: 10px;
+    }
+
+    .top .nav .brand {
+        flex-shrink: 0;
+    }
+
+    .top .nav .nav-actions {
+        margin-left: auto;
+        flex-shrink: 0;
+    }
 
   .nav-actions {
     gap: 8px;
