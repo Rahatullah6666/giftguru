@@ -255,3 +255,8 @@ button{cursor:pointer;border:0;background:none}
     background: #e8f5e9;
     color: #2e7d32;
 }
+.mobile-nav a.active,
+.mobile-nav a[aria-current="page"] {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
