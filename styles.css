@@ -5128,3 +5128,14 @@ button:focus:not(:focus-visible),
 a:focus:not(:focus-visible) {
     outline: none;
 }
+#mobileMenuPanel {
+    display: block;
+}
+
+#mobileMenuPanel.mobile-open {
+    max-height: 600px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
