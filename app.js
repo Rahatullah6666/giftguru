@@ -1060,11 +1060,24 @@ mobileMenuSearch?.addEventListener("keydown", e => {
     if (e.key === "Enter") performGiftSearch(mobileMenuSearch.value);
 });
 
-headerSearch?.addEventListener("input", () => {
-    if (!shopSearch) return;
-    shopSearch.value = headerSearch.value;
-    shopSearch.dispatchEvent(new Event("input", { bubbles: true }));
-});
+
+/* GIFTGURU SYNCHRONIZED SEARCH */
+
+function syncGiftGuruSearch(source, target) {
+    if (!source || !target) return;
+
+    source.addEventListener("input", () => {
+        target.value = source.value;
+        target.dispatchEvent(
+            new Event("input", { bubbles: true })
+        );
+    });
+}
+
+syncGiftGuruSearch(headerSearch, shopSearch);
+syncGiftGuruSearch(mobileSearchInput, shopSearch);
+syncGiftGuruSearch(mobileMenuSearch, shopSearch);
+
 
 document.querySelectorAll(".popular-searches button").forEach(button => {
     button.addEventListener("click", () => {
@@ -1121,14 +1134,26 @@ window.addEventListener("load", function () {
     }
 })();
 
-/* GIFTGURU NAVIGATION & SCROLL EFFECTS */
+/* GIFTGURU SMART SCROLL NAVIGATION */
+
 (() => {
     const header = document.querySelector(".top");
     const links = document.querySelectorAll(
         ".nav-links a, .mobile-nav a"
     );
 
-    // Header shadow on scroll
+    const sections = [...links]
+        .map(link => {
+            const target = link.getAttribute("href");
+
+            if (!target || !target.startsWith("#")) return null;
+
+            return document.querySelector(target);
+        })
+        .filter((section, index, array) =>
+            section && array.indexOf(section) === index
+        );
+
     const updateHeader = () => {
         header?.classList.toggle(
             "header-scrolled",
@@ -1142,17 +1167,36 @@ window.addEventListener("load", function () {
 
     updateHeader();
 
-    // Active navigation on click
-    links.forEach(link => {
-        link.addEventListener("click", () => {
-            const target = link.getAttribute("href");
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            const visible = entries
+                .filter(entry => entry.isIntersecting)
+                .sort((a, b) =>
+                    b.intersectionRatio - a.intersectionRatio
+                );
 
-            links.forEach(item => {
-                item.classList.toggle(
+            if (!visible.length) return;
+
+            const currentId = "#" + visible[0].target.id;
+
+            links.forEach(link => {
+                link.classList.toggle(
                     "active",
-                    item.getAttribute("href") === target
+                    link.getAttribute("href") === currentId
                 );
             });
+        }, {
+            rootMargin: "-20% 0px -60% 0px",
+            threshold: [0, 0.2, 0.5]
+        });
+
+        sections.forEach(section => observer.observe(section));
+    }
+
+    links.forEach(link => {
+        link.addEventListener("click", () => {
+            document.getElementById("mobileMenuPanel")
+                ?.classList.remove("mobile-open");
         });
     });
 })();
