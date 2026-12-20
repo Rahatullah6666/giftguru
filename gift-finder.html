@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <title>AI Gift Finder | GiftGuru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
+  <script src="app.js" defer></script>
+  <style>
+    .finder-hero{padding:80px 22px;text-align:center;background:#e9eee3}
+    .finder-hero h1{font:500 clamp(2.5rem,5vw,4rem) 'Playfair Display',serif;margin:15px 0}
+    .finder-hero p{max-width:570px;margin:auto;color:#747b70}
+    .finder-box{max-width:760px;margin:-35px auto 0;position:relative;background:white;border:1px solid #e6e9df;border-radius:24px;padding:32px;box-shadow:0 18px 55px rgba(34,43,30,.10)}
+    .finder-box label{display:block;font-weight:700;margin-bottom:12px}
+    .finder-box textarea{width:100%;min-height:125px;padding:16px;border:1px solid #e6e9df;border-radius:14px;resize:vertical;outline:none}
+    .finder-box textarea:focus{border-color:#71845c}
+    .finder-box .button{margin-top:15px}
+    .finder-examples{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+    .finder-examples button{padding:9px 14px;border:1px solid #e6e9df;border-radius:30px;background:#fff;color:#4d6240;font-size:.78rem}
+    .finder-examples button:hover{background:#e9eee3}
+    #answer{max-width:1100px;margin:40px auto 0}
+    #answer:empty{display:none}
+    .ai-lead{font-weight:700;margin-bottom:18px}
+    .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    @media(max-width:600px){.finder-box{margin:-20px 15px 0;padding:22px}.finder-hero{padding:65px 20px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">A little help goes a long way · Find a thoughtful gift</div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="occasions.html">Occasions</a>
+      <a class="active" href="gift-finder.html">Gift Finder</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-icon" href="wishlist.html"><i data-lucide="heart"></i></a>
+      <a class="cart-trigger" href="cart.html"><i data-lucide="shopping-bag"></i> Bag</a>
+      <a class="account-link" href="login.html">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="finder-hero">
+      <span class="eyebrow"><i data-lucide="sparkles"></i> YOUR PERSONAL GIFT ASSISTANT</span>
+      <h1>Let's find their perfect gift.</h1>
+      <p>Tell us who you're shopping for, what they love and your budget. We'll explore the collection for thoughtful ideas.</p>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="finder-box">
+        <form id="askForm">
+          <label for="askInput">Who are you buying a gift for?</label>
+          <textarea id="askInput" maxlength="300" required placeholder="Example: A birthday gift for my brother. He loves technology and my budget is Rs. 3,000."></textarea>
+          <button class="button button-dark" type="submit">
+            Find my gift <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="eyebrow" style="margin-top:25px">NEED AN IDEA? TRY ONE OF THESE</p>
+        <div class="finder-examples" id="examples">
+          <button type="button" data-prompt="Birthday gift for my mother">For Mom</button>
+          <button type="button" data-prompt="Gift for my brother under 3000">For Brother</button>
+          <button type="button" data-prompt="Romantic anniversary gift">Anniversary</button>
+          <button type="button" data-prompt="Affordable gift for a friend">For a Friend</button>
+        </div>
+      </div>
+
+      <div id="answer" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="section site-footer">
+    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+    <p>Thoughtful gifts for meaningful moments.</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQs</a>
+    </div>
+    <small>© 2026 GiftGuru. All rights reserved.</small>
+  </footer>
+</body>
+</html>
