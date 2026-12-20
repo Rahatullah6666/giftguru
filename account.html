@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your GiftGuru account and personal details.">
+  <title>My Account | GiftGuru</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="top">
+    <a href="index.html" class="brand">GiftGuru.</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="occasions.html">Occasions</a>
+      <a href="gift-finder.html">AI Gift Finder</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html">Bag</a>
+    </div>
+  </header>
+
+  <main class="account-page">
+    <section class="page-heading">
+      <p class="eyebrow">MY PROFILE</p>
+      <h1>My Account</h1>
+      <p>Manage your personal information and account settings.</p>
+    </section>
+
+    <section class="account-layout">
+
+      <aside class="account-sidebar">
+        <h2>Account Menu</h2>
+        <nav aria-label="Account navigation">
+          <a href="account.html" aria-current="page">My Profile</a>
+          <a href="orders.html">My Orders</a>
+          <a href="wishlist.html">My Wishlist</a>
+          <a href="cart.html">Shopping Bag</a>
+          <a href="login.html">Logout</a>
+        </nav>
+      </aside>
+
+      <section class="account-content">
+        <h2>Personal Information</h2>
+
+        <form id="accountForm">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery Address</label>
+            <textarea id="address" name="address" rows="4" placeholder="Enter your delivery address"></textarea>
+          </div>
+
+          <button type="submit">Save Changes</button>
+        </form>
+      </section>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 GiftGuru. All rights reserved.</p>
+    <a href="contact.html">Contact Us</a>
+    <a href="faq.html">Help & FAQs</a>
+  </footer>
+
+</body>
+</html>
