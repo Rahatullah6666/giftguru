@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <title>Shop by Occasion | GiftGuru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
+  <script src="app.js" defer></script>
+  <style>
+    .occasion-hero{padding:85px 22px;text-align:center;background:#e9eee3}
+    .occasion-hero h1{font:500 clamp(2.5rem,5vw,4rem) 'Playfair Display',serif;margin:14px 0}
+    .occasion-hero p{max-width:570px;margin:auto;color:#747b70}
+    .occasion-collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:35px}
+    .occasion-tile{position:relative;min-height:260px;overflow:hidden;border-radius:22px;background:#71845c;color:white}
+    .occasion-tile img{width:100%;height:100%;min-height:260px;object-fit:cover;position:absolute;inset:0;transition:.4s}
+    .occasion-tile:hover img{transform:scale(1.05)}
+    .occasion-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(20,27,18,.78))}
+    .occasion-tile button{position:absolute;z-index:2;inset:0;width:100%;background:transparent;color:white;text-align:left;padding:25px;display:flex;flex-direction:column;justify-content:end;align-items:start}
+    .occasion-tile strong{font:500 2rem 'Playfair Display',serif}
+    .occasion-tile span{font-size:.82rem}
+    @media(max-width:650px){.occasion-collections{grid-template-columns:1fr}.occasion-tile{min-height:230px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">Thoughtful gifts for every special moment</div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a class="active" href="occasions.html">Occasions</a>
+      <a href="gift-finder.html">Gift Finder</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-icon" href="wishlist.html"><i data-lucide="heart"></i></a>
+      <a class="cart-trigger" href="cart.html"><i data-lucide="shopping-bag"></i> Bag</a>
+      <a class="account-link" href="login.html">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="occasion-hero">
+      <span class="eyebrow">CELEBRATE EVERY MOMENT</span>
+      <h1>Gifts that make moments memorable.</h1>
+      <p>From birthdays to little everyday surprises, find something thoughtful for every occasion.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SHOP THE MOMENT</span>
+          <h2>What's the occasion?</h2>
+        </div>
+        <p>A meaningful gift starts with a little thought.</p>
+      </div>
+
+      <div class="occasion-collections" id="examples">
+        <div class="occasion-tile">
+          <img src="https://images.pexels.com/photos/4920957/pexels-photo-4920957.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Birthday gifts">
+          <button type="button" data-prompt="Birthday gift">
+            <strong>Birthdays</strong>
+            <span>Make their day unforgettable ↗</span>
+          </button>
+        </div>
+
+        <div class="occasion-tile">
+          <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Anniversary gifts">
+          <button type="button" data-prompt="Anniversary gift">
+            <strong>Anniversaries</strong>
+            <span>Celebrate your special bond ↗</span>
+          </button>
+        </div>
+
+        <div class="occasion-tile">
+          <img src="https://images.pexels.com/photos/ gifts/1229180/pexels-photo-1229180.jpeg" alt="Thank you gift">
+          <button type="button" data-prompt="Thank you gift">
+            <strong>Thank You</strong>
+            <span>Show your appreciation ↗</span>
+          </button>
+        </div>
+
+        <div class="occasion-tile">
+          <img src="https://images.pexels.com/photos/4920943/pexels-photo-4920943.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Surprise gifts">
+          <button type="button" data-prompt="Surprise gift for a friend">
+            <strong>Just Because</strong>
+            <span>Surprise them for no reason ↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">NEED A LITTLE HELP?</span>
+          <h2>Let GiftGuru find the right gift.</h2>
+        </div>
+        <a href="gift-finder.html" class="text-link">Try Gift Finder →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section site-footer">
+    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+    <p>Thoughtful gifts for meaningful moments.</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQs</a>
+    </div>
+    <small>© 2026 GiftGuru. All rights reserved.</small>
+  </footer>
+</body>
+</html>
