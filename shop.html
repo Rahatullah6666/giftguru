@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f0">
+  <title>Shop All Gifts | GiftGuru</title>
+  <meta name="description" content="Explore thoughtful gifts for every person and occasion at GiftGuru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Complimentary delivery on orders above Rs. 3,000 · Cash on delivery</div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a class="active" href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="occasions.html">Occasions</a>
+      <a href="gift-finder.html">Gift Finder</a>
+    </nav>
+    <div class="header-search">
+      <i data-lucide="search"></i>
+      <input id="search" type="search" placeholder="Search gifts..." aria-label="Search gifts">
+    </div>
+    <div class="header-actions">
+      <a class="header-icon" href="wishlist.html" aria-label="Wishlist">
+        <i data-lucide="heart"></i>
+        <span class="count" data-wishlist-count>0</span>
+      </a>
+      <a class="cart-trigger" href="cart.html">
+        <i data-lucide="shopping-bag"></i>
+        <span>Bag</span>
+        <b data-cart-count>0</b>
+      </a>
+      <a class="account-link" href="login.html">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE GIFT COLLECTION</span>
+          <h2>Find something they'll love.</h2>
+        </div>
+        <p>Thoughtful picks, lovely surprises and little things that make every moment special.</p>
+      </div>
+
+      <div class="shop-toolbar">
+        <div id="cats" class="category-filters" aria-label="Filter by category"></div>
+        <p class="shop-note">Explore our collection</p>
+      </div>
+
+      <div id="grid" class="product-grid" aria-live="polite">
+        <p>Loading gifts...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section site-footer">
+    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+    <p>Thoughtful gifts for meaningful moments.</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQs</a>
+    </div>
+    <small>© 2026 GiftGuru. All rights reserved.</small>
+  </footer>
+
+  <div id="product-modal" class="product-modal" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
