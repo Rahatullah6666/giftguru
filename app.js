@@ -1,922 +1,178 @@
-
 "use strict";
 
-/* =========================================
-   GIFTGURU — COMPLETE APP.JS
-   Compatible with supplied index.html
-========================================= */
-
-const STORAGE = {
-  cart: "gg-cart",
-  wishlist: "gg-wishlist",
-  orders: "gg-demo-orders"
-};
-
-let products = [];
-let cart = [];
-let wishlist = [];
-let activeProduct = null;
-let selectedCategory = "All";
-
-const $ = (selector) => document.querySelector(selector);
-
-const money = (amount) =>
-  "Rs. " + Number(amount || 0).toLocaleString("en-PK");
-
-function readStorage(key, fallback = []) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return Array.isArray(value) ? value : fallback;
-  } catch {
-    return fallback;
+/* GiftGuru storefront interactions. Product catalogue is loaded from products.json. */
+const STORAGE={cart:"gg-cart",wishlist:"gg-wishlist",orders:"gg-demo-orders",users:"gg-demo-users"};
+let products=[],cart=[],wishlist=[],activeProduct=null,selectedCategory="All";
+const $=s=>document.querySelector(s);
+const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
+const read=(key,fallback=[])=>{try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:fallback}catch{return fallback}};
+const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
+const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+const byId=id=>products.find(p=>String(p.id)===String(id));
+const price=p=>Number(p.price||p.amount||0);
+const category=p=>p.category||p.cat||p.type||"Gifts";
+const image=p=>{const raw=p.image||p.img||"";return /^(https?:\/\/|data:|\/)/i.test(raw)?raw:"./"+raw.replace(/^\.?\//,"")};
+function toast(message){const el=$("#toast");if(!el)return;el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
+function productImage(p){return `<div class="product-image"><img src="${escapeHTML(image(p))}" alt="${escapeHTML(p.name||"Gift")}" loading="lazy" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/1229180/pexels-photo-1229180.jpeg?auto=compress&cs=tinysrgb&w=600'"></div>`}
+function productCard(p,reason=""){const id=escapeHTML(p.id),liked=wishlist.some(x=>String(x.id)===String(p.id));return `<article class="product-card"><div class="product-card-image" data-detail="${id}">${productImage(p)}${p.badge?`<span class="product-badge">${escapeHTML(p.badge)}</span>`:""}<button class="wishlist-action ${liked?"active":""}" type="button" data-wishlist="${id}" aria-label="Toggle wishlist" aria-pressed="${liked}"><i data-lucide="heart"></i></button></div><div class="product-info"><span class="product-category">${escapeHTML(category(p))}</span><h3 data-detail="${id}">${escapeHTML(p.name||"Gift")}</h3>${reason?`<p class="ai-reason">${escapeHTML(reason)}</p>`:""}<p class="product-description">${escapeHTML(p.description||"A thoughtful gift for someone special.")}</p><div class="product-price"><strong>${money(price(p))}</strong>${p.originalPrice?`<del>${money(p.originalPrice)}</del>`:""}</div><div class="product-actions"><button class="add-cart" data-add="${id}" type="button">Add to bag</button><button class="view-btn" data-detail="${id}" type="button" aria-label="View details"><i data-lucide="eye"></i></button></div></div></article>`}
+function refreshIcons(){if(window.lucide)window.lucide.createIcons()}
+function renderProducts(){const grid=$("#grid");if(!grid)return;const q=($("#search")?.value||"").toLowerCase().trim();const list=products.filter(p=>(selectedCategory==="All"||category(p).toLowerCase()===selectedCategory.toLowerCase())&&[p.name,category(p),p.description,...(Array.isArray(p.tags)?p.tags:[])].join(" ").toLowerCase().includes(q));grid.innerHTML=list.length?list.map(p=>productCard(p)).join(""):'<div class="empty">No gifts found. Try another search or category.</div>';refreshIcons()}
+function renderCategories(){const el=$("#cats");if(!el)return;const cats=["All",...new Set(products.map(category).filter(Boolean))];el.innerHTML=cats.map(c=>`<button type="button" class="${c===selectedCategory?"active":""}" data-category="${escapeHTML(c)}" aria-pressed="${c===selectedCategory}">${escapeHTML(c)}</button>`).join("")}
+function renderCart(){
+  cart=cart.filter(item=>byId(item.id));
+  save(STORAGE.cart,cart);
+  const count=cart.reduce((n,item)=>n+item.qty,0);
+  const total=cart.reduce((n,item)=>n+price(byId(item.id))*item.qty,0);
+  document.querySelectorAll("[data-cart-count]").forEach(el=>el.textContent=count);
+  const list=$("#cart-items");
+  if(list)list.innerHTML=cart.length?cart.map(item=>{
+    const p=byId(item.id);
+    return `<div class="cart-item">${productImage(p)}<div class="cart-item-info"><h4>${escapeHTML(p.name)}</h4><strong>${money(price(p))}</strong><div class="quantity"><button data-qty="${p.id}" data-change="-1">−</button><span>${item.qty}</span><button data-qty="${p.id}" data-change="1">+</button></div></div><button data-remove="${p.id}" aria-label="Remove item">×</button></div>`;
+  }).join(""):'<div class="empty">Your bag is empty.</div>';
+  if($("#cart-total"))$("#cart-total").textContent=money(total);
+  if($("#checkout-btn"))$("#checkout-btn").disabled=!cart.length;
+}
+function renderWishlist(){
+  wishlist=wishlist.filter(item=>byId(item.id));
+  save(STORAGE.wishlist,wishlist);
+  document.querySelectorAll("[data-wishlist-count]").forEach(el=>el.textContent=wishlist.length);
+  const list=$("#wishlist-items");
+  if(list)list.innerHTML=wishlist.length?wishlist.map(p=>productCard(byId(p.id))).join(""):'<div class="empty">No saved gifts yet.</div>';
+  refreshIcons();
+}
+function addToCart(id){
+  const p=byId(id);if(!p)return;
+  const found=cart.find(item=>String(item.id)===String(id));
+  if(found)found.qty++;
+  else cart.push({id:p.id,qty:1});
+  save(STORAGE.cart,cart);renderCart();toast("Added to your bag");
+}
+function changeQty(id,change){
+  const item=cart.find(x=>String(x.id)===String(id));if(!item)return;
+  item.qty+=Number(change);
+  if(item.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));
+  save(STORAGE.cart,cart);renderCart();
+}
+function toggleWishlist(id){
+  const p=byId(id);if(!p)return;
+  const exists=wishlist.some(x=>String(x.id)===String(id));
+  wishlist=exists?wishlist.filter(x=>String(x.id)!==String(id)):[...wishlist,{id:p.id}];
+  save(STORAGE.wishlist,wishlist);renderWishlist();renderProducts();
+  toast(exists?"Removed from wishlist":"Saved to wishlist");
+}
+function openProduct(id){
+  const p=byId(id);if(!p)return;
+  activeProduct=p;
+  const modal=$("#product-modal");if(!modal)return;
+  modal.innerHTML=`<div class="modal-backdrop" data-close-modal></div><div class="modal-panel"><button class="modal-close" data-close-modal aria-label="Close">×</button>${productImage(p)}<div class="modal-content"><span>${escapeHTML(category(p))}</span><h2>${escapeHTML(p.name)}</h2><h3>${money(price(p))}</h3><p>${escapeHTML(p.description||"A thoughtful gift for someone special.")}</p><button class="add-cart" data-add="${escapeHTML(p.id)}">Add to bag</button></div></div>`;
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+}
+function closeModal(){
+  const modal=$("#product-modal");if(!modal)return;
+  modal.classList.remove("open");modal.setAttribute("aria-hidden","true");
+}
+function openPanel(id){
+  const panel=$(id);if(!panel)return;
+  panel.classList.add("open");panel.setAttribute("aria-hidden","false");
+  document.body.classList.add("panel-open");
+}
+function closePanels(){
+  document.querySelectorAll(".drawer.open,.mobile-menu.open").forEach(el=>{
+    el.classList.remove("open");el.setAttribute("aria-hidden","true");
+  });
+  document.body.classList.remove("panel-open");
+}
+function localGiftSuggestions(query){
+  const words=query.toLowerCase().split(/\s+/).filter(Boolean);
+  return products.map(p=>{
+    const searchable=[p.name,category(p),p.description,...(Array.isArray(p.tags)?p.tags:[])].join(" ").toLowerCase();
+    const score=words.reduce((total,word)=>total+(searchable.includes(word)?1:0),0);
+    return {product:p,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
+}
+async function findGifts(query){
+  const results=$("#gift-results");
+  if(!results)return;
+  results.innerHTML='<p>Finding thoughtful gifts...</p>';
+  try{
+    const response=await fetch("/api/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:query})
+    });
+    if(!response.ok)throw new Error("API unavailable");
+    const data=await response.json();
+    results.innerHTML=escapeHTML(data.reply||data.message||"No suggestions available.");
+  }catch{
+    const matches=localGiftSuggestions(query);
+    results.innerHTML=matches.length?matches.map(x=>productCard(x.product)).join(""):"<p>No matching gifts found. Try different words.</p>";
+    refreshIcons();
   }
 }
-
-function saveStorage(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    /* storage unavailable */
-  }
+function checkout(){
+  if(!cart.length)return;
+  const orders=read(STORAGE.orders);
+  orders.push({
+    id:"GG-"+Date.now(),
+    date:new Date().toISOString(),
+    items:cart.map(item=>({...item})),
+    total:cart.reduce((n,item)=>n+price(byId(item.id))*item.qty,0),
+    status:"Demo order"
+  });
+  save(STORAGE.orders,orders);
+  cart=[];save(STORAGE.cart,cart);renderCart();
+  closePanels();toast("Demo order placed successfully");
 }
-
-function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-function byId(id) {
-  return products.find(
-    product => String(product.id) === String(id)
-  );
-}
-
-function getPrice(product) {
-  return Number(product.price || product.amount || 0);
-}
-
-function getCategory(product) {
-  return product.category || product.cat || product.type || "Gifts";
-}
-
-function getImage(product) {
-  return product.image || product.img || "";
-}
-
-const ICONS = {
-  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
-  eye: '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>'
-};
-
-function icon(name, size = 20) {
-  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
-}
-
-function productImage(product, className = "", eager = false) {
-  const image = getImage(product);
-
-  const safeImage = /^(https?:\/\/|data:|\/)/i.test(image)
-    ? image
-    : "./" + image.replace(/^\.?\//, "");
-
-  return `
-    <div class="product-image ${className}">
-      <img
-        src="${escapeHTML(safeImage)}"
-        alt="${escapeHTML(product.name || "Gift product")}"
-        loading="${eager ? "eager" : "lazy"}"
-        onerror="this.onerror=null;this.src='https://placehold.co/600x500/f8f5ef/49382f?text=GiftGuru';"
-      >
-    </div>
-  `;
-}
-
-function showToast(message) {
-  const toast = $("#toast");
-  if (!toast) return;
-
-  toast.innerHTML = icon("check", 20) + "<span></span>";
-  toast.querySelector("span").textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(showToast.timer);
-
-  showToast.timer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2600);
-}
-
-/* ---------- PRODUCT CARDS ---------- */
-
-function productCard(product, reason = "") {
-  const id = escapeHTML(product.id);
-  const liked = wishlist.some(
-    item => String(item.id) === String(product.id)
-  );
-
-  return `
-    <article class="product-card">
-
-      <div class="product-card-image" data-detail="${id}">
-
-        ${productImage(product)}
-
-        ${product.badge ? `
-          <span class="product-badge">
-            ${escapeHTML(product.badge)}
-          </span>
-        ` : ""}
-
-        <button
-          class="wishlist-action${liked ? " active" : ""}"
-          type="button"
-          data-wishlist="${id}"
-          aria-label="${liked ? "Remove from wishlist" : "Add to wishlist"}"
-          aria-pressed="${liked}"
-        >
-          ${icon("heart")}
-        </button>
-
-      </div>
-
-      <div class="product-info">
-
-        <span class="product-category">
-          ${escapeHTML(getCategory(product))}
-        </span>
-
-        <h3 data-detail="${id}">
-          ${escapeHTML(product.name || "Gift Product")}
-        </h3>
-
-        ${reason ? `<p class="ai-reason">${escapeHTML(reason)}</p>` : ""}
-
-        <p class="product-description">
-          ${escapeHTML(product.description || "A thoughtful gift for someone special.")}
-        </p>
-
-        <div class="product-price">
-          <strong>${money(getPrice(product))}</strong>
-
-          ${product.originalPrice ? `
-            <del>${money(product.originalPrice)}</del>
-          ` : ""}
-        </div>
-
-        <div class="product-actions">
-
-          <button
-            class="add-cart"
-            type="button"
-            data-add="${id}"
-          >
-            Add to Cart
-          </button>
-
-          <button
-            class="view-btn"
-            type="button"
-            data-detail="${id}"
-            aria-label="View product details"
-          >
-            ${icon("eye")}
-          </button>
-
-        </div>
-
-      </div>
-
-    </article>
-  `;
-}
-
-/* ---------- SEARCH + FILTER ---------- */
-
-function getFilteredProducts() {
-  const query = ($("#search")?.value || "").toLowerCase().trim();
-
-  return products.filter(product => {
-    const category = String(getCategory(product));
-
-    const categoryMatch =
-      selectedCategory === "All" ||
-      category.toLowerCase() === selectedCategory.toLowerCase();
-
-    const searchable = [
-      product.name,
-      getCategory(product),
-      product.description,
-      ...(Array.isArray(product.tags) ? product.tags : [])
-    ].join(" ").toLowerCase();
-
-    return categoryMatch && searchable.includes(query);
+function setupEvents(){
+  document.addEventListener("click",event=>{
+    const target=event.target.closest("button,[data-detail],[data-close-modal]");
+    if(!target)return;
+    if(target.dataset.add){addToCart(target.dataset.add);return}
+    if(target.dataset.wishlist){toggleWishlist(target.dataset.wishlist);return}
+    if(target.dataset.detail){openProduct(target.dataset.detail);return}
+    if(target.dataset.category){
+      selectedCategory=target.dataset.category;
+      renderCategories();renderProducts();return;
+    }
+    if(target.dataset.qty){changeQty(target.dataset.qty,target.dataset.change);return}
+    if(target.dataset.remove){
+      cart=cart.filter(x=>String(x.id)!==String(target.dataset.remove));
+      save(STORAGE.cart,cart);renderCart();return;
+    }
+    if(target.dataset.closeModal!==undefined){closeModal();return}
+    if(target.matches("[data-open-cart]")){openPanel("#cart-drawer");return}
+    if(target.matches("[data-open-wishlist]")){openPanel("#wishlist-drawer");return}
+    if(target.matches("[data-close-panel]")){closePanels();return}
+    if(target.matches("[data-menu-toggle]")){openPanel("#mobile-menu");return}
+    if(target.matches("[data-checkout]")){checkout();return}
+  });
+  $("#search")?.addEventListener("input",renderProducts);
+  $("#gift-form")?.addEventListener("submit",event=>{
+    event.preventDefault();
+    const query=$("#gift-query")?.value.trim();
+    if(query)findGifts(query);
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){closeModal();closePanels()}
   });
 }
-
-function renderProducts() {
-  const grid = $("#grid");
-  if (!grid) return;
-
-  const filtered = getFilteredProducts();
-
-  if (!filtered.length) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <h3>No gifts found</h3>
-        <p>Try another search or category.</p>
-      </div>
-    `;
-    return;
+async function init(){
+  cart=read(STORAGE.cart);
+  wishlist=read(STORAGE.wishlist);
+  setupEvents();
+  try{
+    const response=await fetch("./products.json");
+    if(!response.ok)throw new Error("Products file unavailable");
+    const data=await response.json();
+    products=Array.isArray(data)?data:(data.products||[]);
+  }catch(error){
+    console.error("GiftGuru products could not load:",error);
+    products=[];
   }
-
-  grid.innerHTML = filtered.map(product => productCard(product)).join("");
-}
-
-function renderCategories() {
-  const container = $("#cats");
-  if (!container) return;
-
-  const categories = [
-    "All",
-    ...new Set(
-      products
-        .map(getCategory)
-        .filter(Boolean)
-    )
-  ];
-
-  container.innerHTML = categories.map(category => `
-    <button
-      type="button"
-      class="category-btn ${category === selectedCategory ? "active" : ""}"
-      data-category="${escapeHTML(category)}"
-      aria-pressed="${category === selectedCategory}"
-    >
-      ${escapeHTML(category)}
-    </button>
-  `).join("");
-}
-
-/* ---------- CART ---------- */
-
-function addToCart(id) {
-  const product = byId(id);
-  if (!product) return;
-
-  const existing = cart.find(
-    item => String(item.id) === String(id)
-  );
-
-  if (existing) {
-    existing.quantity += 1;
-  } else {
-    cart.push({
-      id: product.id,
-      quantity: 1
-    });
-  }
-
-  saveStorage(STORAGE.cart, cart);
-  renderCart();
-  showToast("Gift added to your cart!");
-}
-
-function changeQuantity(id, amount) {
-  const item = cart.find(
-    item => String(item.id) === String(id)
-  );
-
-  if (!item) return;
-
-  item.quantity += amount;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(
-      product => String(product.id) !== String(id)
-    );
-  }
-
-  saveStorage(STORAGE.cart, cart);
-  renderCart();
-}
-
-function removeFromCart(id) {
-  cart = cart.filter(
-    item => String(item.id) !== String(id)
-  );
-
-  saveStorage(STORAGE.cart, cart);
-  renderCart();
-  showToast("Item removed from cart.");
-}
-
-function cartTotal() {
-  return cart.reduce((total, item) => {
-    const product = byId(item.id);
-    return total + (product ? getPrice(product) * item.quantity : 0);
-  }, 0);
-}
-
-function renderCart() {
-  const container = $("#cartItems");
-  if (!container) return;
-
-  cart = cart.filter(item => byId(item.id));
-
-  const count = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
-
-  $("#cartCount").textContent = count;
-  $("#cartTotal").textContent = money(cartTotal());
-
-  if (!cart.length) {
-    container.innerHTML = `
-      <div class="empty-state">
-        <h3>Your cart is empty</h3>
-        <p>Discover something special for someone you love.</p>
-      </div>
-    `;
-    saveStorage(STORAGE.cart, cart);
-    return;
-  }
-
-  container.innerHTML = cart.map(item => {
-    const product = byId(item.id);
-
-    return `
-      <div class="cart-item">
-
-        ${productImage(product)}
-
-        <div class="cart-item-info">
-
-          <h3>${escapeHTML(product.name)}</h3>
-
-          <p>${money(getPrice(product))}</p>
-
-          <div class="quantity-control">
-
-            <button type="button" data-minus="${item.id}">−</button>
-
-            <span>${item.quantity}</span>
-
-            <button type="button" data-plus="${item.id}">+</button>
-
-            <button type="button" data-remove="${item.id}">
-              Remove
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-    `;
-  }).join("");
-
-  saveStorage(STORAGE.cart, cart);
-}
-
-/* ---------- WISHLIST ---------- */
-
-function toggleWishlist(id) {
-  const product = byId(id);
-  if (!product) return;
-
-  const exists = wishlist.some(
-    item => String(item.id) === String(id)
-  );
-
-  if (exists) {
-    wishlist = wishlist.filter(
-      item => String(item.id) !== String(id)
-    );
-    showToast("Removed from wishlist.");
-  } else {
-    wishlist.push({ id: product.id });
-    showToast("Added to wishlist!");
-  }
-
-  saveStorage(STORAGE.wishlist, wishlist);
-  renderWishlist();
+  renderCategories();
   renderProducts();
-}
-
-function renderWishlist() {
-  const grid = $("#wishlistGrid");
-  if (!grid) return;
-
-  wishlist = wishlist.filter(item => byId(item.id));
-
-  $("#wishlistCount").textContent = wishlist.length;
-
-  if (!wishlist.length) {
-    grid.innerHTML = `
-      <div class="empty-state">
-        <h3>Your wishlist is empty ♡</h3>
-        <p>Save your favourite gifts here.</p>
-      </div>
-    `;
-    return;
-  }
-
-  grid.innerHTML = wishlist
-    .map(item => productCard(byId(item.id)))
-    .join("");
-}
-
-/* ---------- PRODUCT DETAILS ---------- */
-
-function openProduct(id) {
-  const product = byId(id);
-  if (!product) return;
-
-  activeProduct = product;
-
-  const imageContainer = $("#detailImage");
-
-  $("#productModal").classList.add("open");
-  $("#productModal").setAttribute("aria-hidden", "false");
-
-  imageContainer.innerHTML = productImage(product, "detail-product-image", true);
-
-  $("#detailName").textContent = product.name || "Gift Product";
-  $("#detailPrice").textContent = money(getPrice(product));
-
-  $("#detailDescription").textContent =
-    product.description || "A thoughtful gift for someone special.";
-
-}
-
-function closeProduct() {
-  $("#productModal")?.classList.remove("open");
-  $("#productModal")?.setAttribute("aria-hidden", "true");
-  activeProduct = null;
-}
-
-/* ---------- CART PANEL ---------- */
-
-function openCart() {
-  $("#cart")?.classList.add("open");
-  $("#cart")?.setAttribute("aria-hidden", "false");
-}
-
-function closeCart() {
-  $("#cart")?.classList.remove("open");
-  $("#cart")?.setAttribute("aria-hidden", "true");
-}
-
-/* ---------- CHECKOUT ---------- */
-
-function openCheckout() {
-  if (!cart.length) {
-    showToast("Your cart is empty!");
-    return;
-  }
-
-  $("#checkoutItems").innerHTML = cart.map(item => {
-    const product = byId(item.id);
-
-    return `
-      <p>
-        ${escapeHTML(product.name)}
-        × ${item.quantity}
-        — ${money(getPrice(product) * item.quantity)}
-      </p>
-    `;
-  }).join("");
-
-  $("#checkoutTotal").textContent = money(cartTotal());
-
-  $("#checkoutMessage").textContent = "";
-
-  closeCart();
-
-  $("#checkoutModal").classList.add("open");
-  $("#checkoutModal").setAttribute("aria-hidden", "false");
-}
-
-function closeCheckout() {
-  $("#checkoutModal")?.classList.remove("open");
-  $("#checkoutModal")?.setAttribute("aria-hidden", "true");
-}
-
-function placeOrder(event) {
-  event.preventDefault();
-
-  if (!cart.length) {
-    showToast("Your cart is empty!");
-    return;
-  }
-
-  const name = $("#customerName").value.trim();
-  const phone = $("#customerPhone").value.trim();
-  const city = $("#customerCity").value.trim();
-  const address = $("#customerAddress").value.trim();
-  const payment = $("#paymentMethod").value;
-
-  if (!name || !phone || !city || !address) {
-    $("#checkoutMessage").textContent =
-      "Please complete all required fields.";
-    return;
-  }
-
-  const order = {
-    orderId: "GG-" + Date.now(),
-    customer: name,
-    phone,
-    city,
-    address,
-    payment,
-    items: cart.map(item => ({
-      ...item,
-      name: byId(item.id)?.name
-    })),
-    total: cartTotal(),
-    date: new Date().toISOString()
-  };
-
-  const orders = readStorage(STORAGE.orders);
-  orders.push(order);
-  saveStorage(STORAGE.orders, orders);
-
-  cart = [];
-  saveStorage(STORAGE.cart, cart);
-
   renderCart();
-
-  $("#checkoutMessage").textContent =
-    "Thank you! Your demo order has been placed successfully. Order ID: " + order.orderId;
-
-  $("#checkoutForm").reset();
-
-  showToast("Demo order placed successfully!");
-
-  setTimeout(closeCheckout, 3500);
+  renderWishlist();
+  refreshIcons();
 }
-
-/* ---------- LOCAL AI GIFT FINDER ---------- */
-
-function localGiftSuggestions(query) {
-  const words = query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(word => word.length > 2);
-
-  const ranked = products.map(product => {
-    const searchable = [
-      product.name,
-      getCategory(product),
-      product.description,
-      ...(Array.isArray(product.tags) ? product.tags : [])
-    ].join(" ").toLowerCase();
-
-    const score = words.reduce((total, word) => {
-      return total + (searchable.includes(word) ? 1 : 0);
-    }, 0);
-
-    return { product, score };
-  });
-
-  return ranked
-    .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
-    .map(item => item.product);
-}
-
-async function findGift(query) {
-  const answer = $("#answer");
-  if (!answer) return;
-
-  answer.innerHTML = '<p class="think">Finding thoughtful gift ideas</p>';
-
-  let picks = [];
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: query })
-    });
-
-    if (!response.ok) throw new Error("AI " + response.status);
-
-    const data = await response.json();
-
-    picks = (data.picks || [])
-      .map(item => ({ product: byId(item.id), reason: item.reason }))
-      .filter(item => item.product);
-  } catch (error) {
-    console.warn("AI unavailable, using local matcher:", error);
-    picks = localGiftSuggestions(query).map(product => ({ product, reason: "" }));
-  }
-
-  if (!picks.length) {
-    answer.textContent =
-      "No exact match yet. Try adding a budget and an interest, like gym lover under 2500.";
-    return;
-  }
-
-  answer.innerHTML = `
-    <p class="ai-lead">GiftGuru picks for you</p>
-    <div class="grid ai-grid">
-      ${picks.map(item => productCard(item.product, item.reason)).join("")}
-    </div>
-  `;
-}
-
-/* ---------- EVENT LISTENERS ---------- */
-
-function setupEvents() {
-
-  $("#search")?.addEventListener("input", renderProducts);
-
-  $("#cats")?.addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-    if (!button) return;
-
-    selectedCategory = button.dataset.category;
-
-    renderCategories();
-    renderProducts();
-  });
-
-  $("#cartBtn")?.addEventListener("click", openCart);
-  $("#closeCart")?.addEventListener("click", closeCart);
-
-  $("#wishlistBtn")?.addEventListener("click", () => {
-    document.querySelector("#wishlist")?.scrollIntoView({
-      behavior: "smooth"
-    });
-  });
-
-  $("#closeProduct")?.addEventListener("click", closeProduct);
-  $("#closeCheckout")?.addEventListener("click", closeCheckout);
-
-  $("#checkoutBtn")?.addEventListener("click", openCheckout);
-
-  $("#checkoutForm")?.addEventListener("submit", placeOrder);
-
-  $("#detailAdd")?.addEventListener("click", () => {
-    if (!activeProduct) return;
-    addToCart(activeProduct.id);
-    closeProduct();
-  });
-
-  $("#detailWishlist")?.addEventListener("click", () => {
-    if (!activeProduct) return;
-    toggleWishlist(activeProduct.id);
-  });
-
-  $("#askForm")?.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const query = $("#askInput").value.trim();
-    if (!query) return;
-
-    findGift(query);
-  });
-
-  $("#examples")?.addEventListener("click", event => {
-    const button = event.target.closest("[data-prompt]");
-    if (!button) return;
-
-    $("#askInput").value = button.dataset.prompt;
-    findGift(button.dataset.prompt);
-  });
-
-  document.addEventListener("click", event => {
-
-    const addButton = event.target.closest("[data-add]");
-    if (addButton) {
-      addToCart(addButton.dataset.add);
-      return;
-    }
-
-    const aiAddButton = event.target.closest("[data-ai-add]");
-    if (aiAddButton) {
-      addToCart(aiAddButton.dataset.aiAdd);
-      return;
-    }
-
-    const wishlistButton = event.target.closest("[data-wishlist]");
-    if (wishlistButton) {
-      toggleWishlist(wishlistButton.dataset.wishlist);
-      return;
-    }
-
-    const detailButton = event.target.closest("[data-detail]");
-    if (detailButton) {
-      openProduct(detailButton.dataset.detail);
-      return;
-    }
-
-    const plusButton = event.target.closest("[data-plus]");
-    if (plusButton) {
-      changeQuantity(plusButton.dataset.plus, 1);
-      return;
-    }
-
-    const minusButton = event.target.closest("[data-minus]");
-    if (minusButton) {
-      changeQuantity(minusButton.dataset.minus, -1);
-      return;
-    }
-
-    const removeButton = event.target.closest("[data-remove]");
-    if (removeButton) {
-      removeFromCart(removeButton.dataset.remove);
-    }
-  });
-
-  $("#productModal")?.addEventListener("click", event => {
-    if (event.target.id === "productModal") closeProduct();
-  });
-
-  $("#checkoutModal")?.addEventListener("click", event => {
-    if (event.target.id === "checkoutModal") closeCheckout();
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeProduct();
-      closeCheckout();
-      closeCart();
-    }
-  });
-}
-
-/* ---------- LOAD PRODUCTS ---------- */
-
-async function loadProducts() {
-  const grid = $("#grid");
-
-  try {
-    const response = await fetch("./products.json");
-
-    if (!response.ok) {
-      throw new Error("Could not load products.json");
-    }
-
-    const data = await response.json();
-
-    products = Array.isArray(data)
-      ? data
-      : Array.isArray(data.products)
-        ? data.products
-        : [];
-
-    if (!products.length) {
-      throw new Error("No products found.");
-    }
-
-    cart = readStorage(STORAGE.cart);
-    wishlist = readStorage(STORAGE.wishlist);
-
-    renderCategories();
-    renderProducts();
-    renderCart();
-    renderWishlist();
-
-    setupEvents();
-
-  } catch (error) {
-    console.error("GiftGuru:", error);
-
-    if (grid) {
-      grid.innerHTML = `
-        <div class="empty-state">
-          <h3>Unable to load products</h3>
-          <p>Please check that products.json exists and contains valid product data.</p>
-        </div>
-      `;
-    }
-  }
-}
-
-loadProducts();
-
-document.addEventListener("DOMContentLoaded", () => {
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-});
-// MOBILE MENU, MOBILE SEARCH AND HEADER SEARCH
-const menuBtn = document.getElementById("mobileMenuBtn");
-const menuPanel = document.getElementById("mobileMenuPanel");
-const searchPanel = document.getElementById("mobileSearchPanel");
-
-function setMenu(open) {
-  if (!menuBtn || !menuPanel) return;
-  menuPanel.classList.toggle("open", open);
-  menuBtn.setAttribute("aria-expanded", String(open));
-  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  menuBtn.innerHTML = `<i data-lucide="${open ? "x" : "menu"}"></i>`;
-  if (window.lucide) lucide.createIcons();
-}
-
-function setSearchPanel(open) {
-  if (!searchPanel) return;
-  searchPanel.classList.toggle("open", open);
-  document.body.classList.toggle("no-scroll", open);
-  if (open) document.getElementById("mobileSearchInput")?.focus();
-}
-
-menuBtn?.addEventListener("click", () => setMenu(!menuPanel.classList.contains("open")));
-menuPanel?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
-document.getElementById("mobileSearchBtn")?.addEventListener("click", () => setSearchPanel(true));
-document.getElementById("closeMobileSearch")?.addEventListener("click", () => setSearchPanel(false));
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    setMenu(false);
-    setSearchPanel(false);
-  }
-});
-
-// Every search box feeds the shop search, so the product grid filters live.
-function applyShopSearch(value, scroll = false) {
-  const shopSearch = document.getElementById("search");
-  if (!shopSearch) return;
-  shopSearch.value = value;
-  shopSearch.dispatchEvent(new Event("input", { bubbles: true }));
-  if (scroll) document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
-}
-
-["headerSearch", "mobileMenuSearch", "mobileSearchInput"].forEach(id => {
-  const input = document.getElementById(id);
-  if (!input) return;
-
-  input.addEventListener("input", () => applyShopSearch(input.value.trim()));
-
-  input.addEventListener("keydown", event => {
-    if (event.key !== "Enter") return;
-    event.preventDefault();
-    applyShopSearch(input.value.trim(), true);
-    setMenu(false);
-    setSearchPanel(false);
-  });
-});
-
-// Popular searches go to the AI gift finder.
-document.querySelectorAll("[data-search]").forEach(button => {
-  button.addEventListener("click", () => {
-    const text = button.dataset.search;
-    const ask = document.getElementById("askInput");
-    setSearchPanel(false);
-    if (!ask) return;
-    ask.value = text;
-    findGift(text);
-    document.getElementById("ai-shopper")?.scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-// FOOTER SHOPPING CART LINK
-
-const footerCartLink = document.getElementById("footerCartLink");
-const cartBtn = document.getElementById("cartBtn");
-
-if (footerCartLink && cartBtn) {
-    footerCartLink.addEventListener("click", function (e) {
-        e.preventDefault();
-        cartBtn.click();
-    });
-}
-
-
-/* OCCASION TILES, FOOTER SHOP LINKS AND NEWSLETTER */
-document.querySelectorAll("[data-ai-prompt]").forEach(tile => {
-  tile.addEventListener("click", () => {
-    const text = tile.dataset.aiPrompt;
-    const input = document.getElementById("askInput");
-    if (!input) return;
-    input.value = text;
-    findGift(text);
-    document.getElementById("ai-shopper")?.scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-document.querySelectorAll("[data-filter]").forEach(link => {
-  link.addEventListener("click", event => {
-    event.preventDefault();
-    const chip = [...document.querySelectorAll("#cats button")]
-      .find(button => button.textContent.trim() === link.dataset.filter);
-    chip?.click();
-    document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-document.getElementById("newsletterForm")?.addEventListener("submit", event => {
-  event.preventDefault();
-  showToast("Thanks! This is a demo form, so no email was saved.");
-  event.target.reset();
-});
+document.addEventListener("DOMContentLoaded",init);
