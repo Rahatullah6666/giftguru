@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta name="description" content="Review your selected gifts in your GiftGuru shopping bag.">
+  <title>Shopping Cart | GiftGuru</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <div class="announcement">
+    Thoughtful gifts, delivered with care.
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="occasions.html">Occasions</a>
+      <a href="gift-finder.html">Gift Finder</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="wishlist.html" aria-label="Wishlist">Wishlist</a>
+      <a href="cart.html" aria-label="Shopping cart">Bag</a>
+      <a href="login.html">Sign in</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR SELECTION</span>
+          <h1>Your Shopping Bag</h1>
+        </div>
+        <p>Everything you've picked out, all in one place.</p>
+      </div>
+
+      <div class="cart-layout">
+
+        <section class="cart-items-section">
+          <div class="cart-header">
+            <h2>Shopping Bag</h2>
+            <span id="cart-count">0 Items</span>
+          </div>
+
+          <div id="cart-items">
+            <!-- Cart products will appear here -->
+          </div>
+
+          <div class="cart-empty">
+            <h3>Your bag is waiting for something lovely.</h3>
+            <p>You haven't added any gifts to your bag yet.</p>
+            <a href="shop.html" class="btn">Explore Gifts</a>
+          </div>
+
+          <a href="shop.html" class="text-link">
+            Continue Shopping
+          </a>
+        </section>
+
+        <aside class="cart-summary">
+          <h2>Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">Rs. 0</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span id="cart-delivery">Calculated at checkout</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Discount</span>
+            <span id="cart-discount">Rs. 0</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <strong id="cart-total">Rs. 0</strong>
+          </div>
+
+          <a href="checkout.html" class="btn">
+            Proceed to Checkout
+          </a>
+
+          <p>Secure checkout · Easy ordering</p>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer section">
+    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+    <p>Thoughtful gifts for meaningful moments.</p>
+
+    <div class="footer-links">
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQs</a>
+    </div>
+
+    <small>© 2026 GiftGuru. All rights reserved.</small>
+  </footer>
+
+</body>
+</html>
