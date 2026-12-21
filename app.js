@@ -334,8 +334,13 @@ function renderCart() {
     0
   );
 
-  $("#cartCount").textContent = count;
-  $("#cartTotal").textContent = money(cartTotal());
+    if ($("#cartCount")) {
+    $("#cartCount").textContent = count;
+  }
+
+  if ($("#cartTotal")) {
+    $("#cartTotal").textContent = money(cartTotal());
+  }
 
   if (!cart.length) {
     container.innerHTML = `
