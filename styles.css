@@ -1542,3 +1542,212 @@ button{cursor:pointer;border:0;background:none}
     font-size: 32px;
   }
 }
+.occasion-help-section {
+  padding-top: 0;
+}
+
+
+/* =====================================
+   AI GIFT FINDER PAGE
+===================================== */
+
+.finder-hero {
+  padding: 80px 22px;
+  text-align: center;
+  background: #e9eee3;
+}
+
+.finder-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--sage-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.finder-hero .eyebrow i {
+  width: 17px;
+  height: 17px;
+}
+
+.finder-hero h1 {
+  margin: 15px 0;
+  color: var(--dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 5vw, 62px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.finder-hero p {
+  max-width: 570px;
+  margin: auto;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.finder-box {
+  position: relative;
+  max-width: 760px;
+  margin: -35px auto 0;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 18px 55px rgba(34, 43, 30, .10);
+}
+
+.finder-box label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.finder-box textarea {
+  display: block;
+  width: 100%;
+  min-height: 125px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  outline: none;
+  background: var(--white);
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  transition: border-color .2s ease;
+}
+
+.finder-box textarea:focus {
+  border-color: var(--sage-dark);
+  box-shadow: 0 0 0 3px rgba(95, 111, 72, .10);
+}
+
+.finder-box .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 13px 23px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--dark);
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.finder-box .button:hover {
+  background: var(--sage-dark);
+  transform: translateY(-2px);
+}
+
+.finder-box .button i {
+  width: 17px;
+  height: 17px;
+}
+
+.finder-box > .eyebrow {
+  display: block;
+  margin-top: 25px;
+  color: var(--sage-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.finder-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.finder-examples button {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--white);
+  color: var(--sage-dark);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.finder-examples button:hover {
+  border-color: var(--sage-dark);
+  background: #e9eee3;
+}
+
+#answer {
+  max-width: 1100px;
+  margin: 40px auto 0;
+}
+
+#answer:empty {
+  display: none;
+}
+
+.ai-lead {
+  margin-bottom: 18px;
+  color: var(--dark);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Gift Finder responsive */
+@media (max-width: 600px) {
+  .finder-hero {
+    padding: 65px 20px;
+  }
+
+  .finder-hero h1 {
+    font-size: 37px;
+  }
+
+  .finder-hero p {
+    font-size: 13px;
+  }
+
+  .finder-box {
+    margin: -20px 15px 0;
+    padding: 22px;
+    border-radius: 19px;
+  }
+
+  .finder-box .button {
+    width: 100%;
+  }
+
+  .finder-examples {
+    gap: 8px;
+  }
+
+  .finder-examples button {
+    font-size: 11px;
+  }
+
+  #answer {
+    margin-top: 28px;
+  }
+}
