@@ -787,8 +787,6 @@ async function loadProducts() {
     renderCart();
     renderWishlist();
 
-    setupEvents();
-
   } catch (error) {
     console.error("GiftGuru:", error);
 
@@ -803,6 +801,7 @@ async function loadProducts() {
   }
 }
 
+setupEvents();
 loadProducts();
 
 document.addEventListener("DOMContentLoaded", () => {
