@@ -1266,3 +1266,120 @@ button{cursor:pointer;border:0;background:none}
     font-size: 30px;
   }
 }
+
+
+/* =====================================
+   CATEGORIES PAGE
+===================================== */
+
+.category-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.category-filters button {
+  padding: 10px 19px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.category-filters button:hover,
+.category-filters button.active,
+.category-filters button[aria-pressed="true"] {
+  border-color: var(--sage-dark);
+  background: var(--sage-dark);
+  color: var(--white);
+}
+
+.category-shop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 35px 0 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.category-shop-heading h2 {
+  margin: 0;
+  color: var(--dark);
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+}
+
+.category-shop-heading .text-link {
+  color: var(--sage-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.category-shop-heading .text-link:hover {
+  color: var(--brown);
+}
+
+#grid.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px 20px;
+}
+
+#grid.product-grid > p {
+  grid-column: 1 / -1;
+  padding: 35px 0;
+  color: var(--text);
+  text-align: center;
+}
+
+/* Categories responsive */
+@media (max-width: 900px) {
+  #grid.product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .category-filters {
+    gap: 8px;
+  }
+
+  .category-filters button {
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .category-shop-heading {
+    align-items: flex-start;
+  }
+
+  .category-shop-heading h2 {
+    font-size: 21px;
+  }
+
+  .category-shop-heading .text-link {
+    font-size: 11px;
+  }
+
+  #grid.product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .category-shop-heading {
+    flex-direction: column;
+  }
+}
