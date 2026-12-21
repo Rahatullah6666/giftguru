@@ -4,200 +4,200 @@
     "id": 1,
     "name": "Atomic Habits Book",
     "price": 1499,
-    "description": "An inspiring read for building better habits, improving daily routines and creating positive lifestyle changes.",
+    "description": "An inspiring book for building better habits, personal growth and improving daily routines. A thoughtful gift for readers, students and people who love self-improvement.",
     "emoji": "📚",
     "image": "images/products/atomic-habits-book.jpg",
     "cat": "Books",
-    "tags": ["book", "reading", "habits", "self improvement", "motivation"]
+    "tags": ["book", "reading", "habits", "self improvement", "motivation", "student", "father", "brother", "personal growth"]
   },
   {
     "id": 2,
     "name": "Bluetooth Speaker",
     "price": 2799,
-    "description": "Enjoy your favourite music anywhere with this stylish speaker. A thoughtful gift for every music lover.",
+    "description": "Enjoy favourite music anywhere with this stylish Bluetooth speaker. A great gift for music lovers, tech enthusiasts and people who enjoy entertainment.",
     "emoji": "🔊",
     "image": "images/products/bluetooth-speaker.jpg",
     "cat": "Tech",
-    "tags": ["speaker", "music", "bluetooth", "tech"]
+    "tags": ["speaker", "music", "bluetooth", "tech", "gadgets", "husband", "wife", "friend", "birthday"]
   },
   {
     "id": 3,
     "name": "Board Game Night Pack",
     "price": 2499,
-    "description": "Bring friends and family together with a fun game night. Perfect for creating memorable moments.",
+    "description": "Bring couples, friends and family together with a fun game night pack. Perfect for celebrations, family time and memorable evenings.",
     "emoji": "🎲",
     "image": "images/products/board-game-night-pack.jpg",
     "cat": "Home",
-    "tags": ["game", "board game", "family", "friends", "fun"]
+    "tags": ["game", "board game", "family", "friends", "fun", "couple", "wife", "husband", "entertainment", "birthday"]
   },
   {
     "id": 4,
     "name": "Ceramic Mug Set",
     "price": 1299,
-    "description": "Make every coffee or tea break special with an elegant ceramic mug set for everyday enjoyment.",
+    "description": "Make every coffee or tea break special with an elegant ceramic mug set. A lovely everyday gift for couples, parents, friends and tea lovers.",
     "emoji": "☕",
     "image": "images/products/ceramic-mug-set.jpg",
     "cat": "Home",
-    "tags": ["mug", "coffee", "tea", "ceramic", "home"]
+    "tags": ["mug", "coffee", "tea", "ceramic", "home", "couple", "wife", "husband", "mother", "father", "birthday", "anniversary"]
   },
   {
     "id": 5,
     "name": "Chocolate Gift Hamper",
     "price": 2499,
-    "description": "Share happiness with a delightful chocolate hamper. A sweet surprise for birthdays and special occasions.",
+    "description": "Share happiness with a delightful chocolate hamper. A sweet surprise for your wife, husband, mother, friends and loved ones on special occasions.",
     "emoji": "🍫",
     "image": "images/products/chocolate-gift-hamper.jpg",
     "cat": "Treats",
-    "tags": ["chocolate", "sweets", "gift", "food"]
+    "tags": ["chocolate", "sweets", "gift", "food", "wife", "husband", "mother", "friend", "romantic", "birthday", "anniversary", "sweet surprise"]
   },
   {
     "id": 6,
     "name": "Cricket Bat Grip Kit",
     "price": 999,
-    "description": "A practical cricket accessory for sports enthusiasts. A great little gift for someone who loves the game.",
+    "description": "A practical cricket accessory for sports enthusiasts. An affordable gift for fathers, brothers, friends and anyone who loves cricket.",
     "emoji": "🏏",
     "image": "images/products/cricket-bat-grip-kit.jpg",
     "cat": "Fitness",
-    "tags": ["cricket", "sports", "bat", "grip", "fitness"]
+    "tags": ["cricket", "sports", "bat", "grip", "fitness", "father", "brother", "husband", "friend", "cricket lover"]
   },
   {
     "id": 7,
     "name": "Dry Fruits Box",
     "price": 1999,
-    "description": "A thoughtful treat for family and friends. This dry fruits gift box is ideal for sharing on special occasions.",
+    "description": "A thoughtful dry fruits gift box for family and friends. A suitable choice for parents, festive celebrations and people who appreciate healthy treats.",
     "emoji": "🥜",
     "image": "images/products/dry-fruits-box.jpg",
     "cat": "Treats",
-    "tags": ["dry fruits", "almonds", "dates", "healthy", "food"]
+    "tags": ["dry fruits", "almonds", "dates", "healthy", "food", "father", "mother", "parents", "family", "premium", "festive", "healthy gift"]
   },
   {
     "id": 8,
     "name": "Everyday Backpack",
     "price": 2999,
-    "description": "A versatile everyday companion for school, work and travel. A stylish gift for people on the go.",
+    "description": "A versatile everyday backpack for school, work and travel. A practical and stylish gift for students, professionals and travellers.",
     "emoji": "🎒",
     "image": "images/products/everyday-backpack.jpg",
     "cat": "Fashion",
-    "tags": ["backpack", "bag", "travel", "school", "fashion"]
+    "tags": ["backpack", "bag", "travel", "school", "fashion", "student", "office", "husband", "brother", "friend", "traveller"]
   },
   {
     "id": 9,
     "name": "Fitness Water Bottle",
     "price": 1199,
-    "description": "Encourage healthy hydration with a practical water bottle. A useful gift for gym lovers and active lifestyles.",
+    "description": "Encourage healthy hydration with a practical water bottle. A useful gift for gym lovers, athletes, fitness enthusiasts and active people.",
     "emoji": "💧",
     "image": "images/products/fitness-water-bottle.jpg",
     "cat": "Fitness",
-    "tags": ["bottle", "water", "fitness", "gym", "sports"]
+    "tags": ["bottle", "water", "fitness", "gym", "sports", "health", "husband", "wife", "friend", "athlete", "workout"]
   },
   {
     "id": 10,
     "name": "Football",
     "price": 1999,
-    "description": "Celebrate the love of football with a sporty gift for practice, friendly matches and outdoor fun.",
+    "description": "Celebrate the love of football with a sporty gift for practice, friendly matches and outdoor fun. Great for football fans and sports lovers.",
     "emoji": "⚽",
     "image": "images/products/football.jpg",
     "cat": "Fitness",
-    "tags": ["football", "sports", "game", "fitness"]
+    "tags": ["football", "sports", "game", "fitness", "brother", "friend", "student", "football lover", "outdoor"]
   },
   {
     "id": 11,
     "name": "Leather Wallet",
     "price": 1799,
-    "description": "A timeless everyday accessory with a refined look. A thoughtful gift choice for someone special.",
+    "description": "A timeless leather wallet with a refined everyday look. A practical and thoughtful gift for fathers, husbands, brothers and men.",
     "emoji": "👛",
     "image": "images/products/leather-wallet.jpg",
     "cat": "Fashion",
-    "tags": ["wallet", "leather", "fashion", "men"]
+    "tags": ["wallet", "leather", "fashion", "men", "father", "husband", "brother", "dad", "practical", "everyday accessory", "birthday"]
   },
   {
     "id": 12,
     "name": "Notebook & Pen Set",
     "price": 999,
-    "description": "Inspire new ideas with a stylish stationery set. Perfect for students, writers and creative minds.",
+    "description": "Inspire new ideas with a stylish stationery set. An affordable gift for students, writers, teachers, office workers and creative minds.",
     "emoji": "🖊️",
     "image": "images/products/notebook-pen-set.jpg",
     "cat": "Books",
-    "tags": ["notebook", "pen", "writing", "stationery", "study"]
+    "tags": ["notebook", "pen", "writing", "stationery", "study", "student", "teacher", "office", "writer", "education", "affordable"]
   },
   {
     "id": 13,
     "name": "Perfume Gift Set",
     "price": 3499,
-    "description": "Make gifting feel extra special with an elegant fragrance gift set for memorable celebrations.",
+    "description": "Make gifting feel extra special with an elegant fragrance gift set. A beautiful choice for memorable birthdays, anniversaries and celebrations.",
     "emoji": "🌸",
     "image": "images/products/perfume-gift-set.jpg",
     "cat": "Fashion",
-    "tags": ["perfume", "fragrance", "gift", "beauty"]
+    "tags": ["perfume", "fragrance", "gift", "beauty", "wife", "husband", "mother", "women", "men", "romantic", "anniversary", "birthday", "elegant"]
   },
   {
     "id": 14,
     "name": "Phone Stand Charger",
     "price": 2299,
-    "description": "A practical tech accessory for a more convenient desk setup. A smart gift for everyday phone users.",
+    "description": "A practical tech accessory for a convenient desk setup. A smart gift for mobile users, office workers and technology enthusiasts.",
     "emoji": "📱",
     "image": "images/products/phone-stand-charger.jpg",
     "cat": "Tech",
-    "tags": ["phone", "charger", "mobile", "stand", "tech"]
+    "tags": ["phone", "charger", "mobile", "stand", "tech", "gadgets", "husband", "father", "office", "student", "technology"]
   },
   {
     "id": 15,
     "name": "Scented Candle Set",
     "price": 1499,
-    "description": "Create a cosy atmosphere with a beautiful candle set. A lovely gift for relaxing evenings and home decor.",
+    "description": "Create a cosy and relaxing atmosphere with a beautiful scented candle set. A thoughtful gift for wives, mothers and people who love home decor.",
     "emoji": "🕯️",
     "image": "images/products/scented-candle-set.jpg",
     "cat": "Home",
-    "tags": ["candle", "scented", "home", "relax", "decor"]
+    "tags": ["candle", "scented", "home", "relax", "decor", "wife", "mother", "women", "romantic", "couple", "anniversary", "birthday", "relaxation"]
   },
   {
     "id": 16,
     "name": "Smart Watch Band",
     "price": 1299,
-    "description": "Refresh a smartwatch with a stylish replacement band. A useful accessory for tech and fitness lovers.",
+    "description": "Refresh a smartwatch with a stylish replacement band. A useful accessory for smartwatch owners, tech lovers and fitness enthusiasts.",
     "emoji": "⌚",
     "image": "images/products/smart-watch-band.jpg",
     "cat": "Tech",
-    "tags": ["watch", "smartwatch", "band", "accessories", "tech"]
+    "tags": ["watch", "smartwatch", "band", "accessories", "tech", "fitness", "gym", "husband", "wife", "father", "gadgets"]
   },
   {
     "id": 17,
     "name": "Study Desk Lamp",
     "price": 2199,
-    "description": "Add a practical touch to any study space with a desk lamp designed for focused work and reading.",
+    "description": "Improve any study or work space with a practical desk lamp. A useful gift for students, readers, professionals and people who work at a desk.",
     "emoji": "💡",
     "image": "images/products/study-desk-lamp.jpg",
     "cat": "Home",
-    "tags": ["lamp", "study", "desk", "office", "home"]
+    "tags": ["lamp", "study", "desk", "office", "home", "student", "reader", "education", "work", "reading"]
   },
   {
     "id": 18,
     "name": "Sunglasses",
     "price": 1799,
-    "description": "Complete an everyday look with a fashionable pair of sunglasses. A stylish gift for someone special.",
+    "description": "Complete an everyday look with a fashionable pair of sunglasses. A stylish accessory for men, women and people who love fashion.",
     "emoji": "🕶️",
     "image": "images/products/sunglasses.jpg",
     "cat": "Fashion",
-    "tags": ["sunglasses", "fashion", "style", "accessories"]
+    "tags": ["sunglasses", "fashion", "style", "accessories", "wife", "husband", "women", "men", "friend", "summer", "birthday", "stylish"]
   },
   {
     "id": 19,
     "name": "Wireless Earbuds",
     "price": 3499,
-    "description": "Enjoy a convenient listening experience with wireless earbuds. A great tech gift for music lovers.",
+    "description": "Enjoy convenient wireless listening with these earbuds. A great tech gift for music lovers, commuters, students and gadget enthusiasts.",
     "emoji": "🎧",
     "image": "images/products/wireless-earbuds.jpg",
     "cat": "Tech",
-    "tags": ["earbuds", "wireless", "music", "bluetooth", "tech"]
+    "tags": ["earbuds", "wireless", "music", "bluetooth", "tech", "gadgets", "wife", "husband", "student", "friend", "music lover"]
   },
   {
     "id": 20,
     "name": "Yoga Mat",
     "price": 1999,
-    "description": "Support daily stretching, yoga and home workouts with a practical fitness essential for active living.",
+    "description": "Support daily stretching, yoga and home workouts with a practical fitness essential. A thoughtful gift for yoga lovers and people who enjoy wellness.",
     "emoji": "🧘",
     "image": "images/products/yoga-mat.jpg",
     "cat": "Fitness",
-    "tags": ["yoga", "fitness", "exercise", "workout", "health"]
+    "tags": ["yoga", "fitness", "exercise", "workout", "health", "wellness", "wife", "mother", "women", "gym", "yoga lover"]
   }
 ]
