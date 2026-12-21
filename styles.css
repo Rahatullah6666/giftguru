@@ -2101,3 +2101,200 @@ button{cursor:pointer;border:0;background:none}
     font-size: 20px;
   }
 }
+
+
+/* =====================================
+   CHECKOUT PAGE
+===================================== */
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 35px;
+  align-items: start;
+  margin-top: 35px;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.checkout-section,
+.checkout-summary {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+
+.checkout-section h2,
+.checkout-summary h2 {
+  color: var(--dark);
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  margin: 0 0 24px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.checkout-section label {
+  display: block;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 17px 0 8px;
+}
+
+.checkout-section input:not([type="radio"]):not([type="checkbox"]),
+.checkout-section select,
+.checkout-section textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--dark);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.checkout-section textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.checkout-section input:focus,
+.checkout-section select:focus,
+.checkout-section textarea:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(132, 147, 107, 0.12);
+}
+
+.checkout-section input[type="radio"],
+.checkout-section input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-right: 9px;
+  accent-color: var(--sage-dark);
+  vertical-align: middle;
+}
+
+.checkout-section label:has(input[type="radio"]),
+.checkout-section label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.checkout-section > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+.checkout-form > .btn {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--dark);
+  color: var(--white);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.checkout-form > .btn:hover {
+  background: var(--sage-dark);
+}
+
+.checkout-summary {
+  position: sticky;
+  top: 25px;
+}
+
+.checkout-summary h2 {
+  margin-bottom: 20px;
+}
+
+#checkout-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.checkout-summary .summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.checkout-summary .summary-row span:last-child {
+  color: var(--dark);
+  font-weight: 500;
+  text-align: right;
+}
+
+.checkout-summary .summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 22px;
+  color: var(--dark);
+  font-size: 17px;
+}
+
+.checkout-summary .summary-total strong {
+  color: var(--sage-dark);
+  font-size: 22px;
+}
+
+/* Checkout responsive */
+
+@media (max-width: 900px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .checkout-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout-section,
+  .checkout-summary {
+    padding: 20px;
+  }
+
+  .checkout-section h2,
+  .checkout-summary h2 {
+    font-size: 19px;
+  }
+
+  .checkout-form {
+    gap: 16px;
+  }
+
+  .checkout-section input:not([type="radio"]):not([type="checkbox"]),
+  .checkout-section select {
+    min-height: 46px;
+  }
+}
