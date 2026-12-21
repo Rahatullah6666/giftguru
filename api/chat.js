@@ -10,53 +10,67 @@ RULES:
 - Prioritize the recipient's interests and preferences.
 - Consider the occasion and gift purpose.
 - Understand English and Roman Urdu.
-- Do not fill recommendations with unrelated products.
-- Write each reason in one short, simple English sentence.
-- Return valid JSON only in this format:
-{"picks":[{"id":1,"reason":"A thoughtful gift for someone who loves reading."}]}`;
+- Avoid unrelated or overly specialized gifts unless requested.
+- Return valid JSON only:
+{"picks":[{"id":1,"reason":"A thoughtful gift choice."}]}`;
 
 const RECIPIENTS = {
   wife: {
     words: ["wife", "wifey", "biwi", "begum"],
     tags: ["wife", "women", "romantic", "couple", "beauty", "fragrance"],
-    avoid: ["father", "dad", "men"]
+    avoid: ["father", "dad", "men"],
+    categories: { Fashion: 3, Treats: 3, Home: 2, Tech: 1 }
   },
   husband: {
     words: ["husband", "hubby", "shohar", "miyan"],
     tags: ["husband", "men", "tech", "fashion", "gadgets"],
-    avoid: ["mother", "women"]
+    avoid: ["mother", "women"],
+    categories: { Tech: 3, Fashion: 3, Fitness: 2 }
   },
   father: {
     words: ["father", "dad", "daddy", "abu", "abbu", "papa", "walid"],
     tags: ["father", "dad", "men", "practical", "everyday"],
-    avoid: ["mother", "women"]
+    avoid: ["mother", "women"],
+    categories: { Tech: 3, Fashion: 3, Books: 3, Treats: 2 }
   },
   mother: {
     words: ["mother", "mom", "mommy", "ammi", "ami", "mama", "walida"],
     tags: ["mother", "women", "relax", "beauty", "home", "wellness"],
-    avoid: ["father", "dad", "men"]
+    avoid: ["father", "dad", "men"],
+    categories: { Home: 5, Treats: 5, Fashion: 3, Books: 2, Tech: 1, Fitness: -5 }
   },
   friend: {
     words: ["friend", "bestie", "dost", "yaar"],
     tags: ["friend", "friends", "fun", "music", "fashion"],
-    avoid: []
+    avoid: [],
+    categories: { Tech: 2, Fashion: 2, Treats: 2, Home: 2 }
   },
   brother: {
     words: ["brother", "bro", "bhai"],
     tags: ["brother", "men", "sports", "tech", "gaming"],
-    avoid: ["mother", "women"]
+    avoid: ["mother", "women"],
+    categories: { Tech: 4, Fitness: 3, Fashion: 2 }
   },
   sister: {
     words: ["sister", "sis", "behen"],
     tags: ["sister", "women", "fashion", "beauty"],
-    avoid: ["father", "dad", "men"]
+    avoid: ["father", "dad", "men"],
+    categories: { Fashion: 4, Home: 2, Treats: 2 }
   },
   student: {
     words: ["student", "students", "talib ilm"],
     tags: ["student", "study", "books", "stationery", "education"],
-    avoid: []
+    avoid: [],
+    categories: { Books: 5, Tech: 2, Home: 1 }
   }
 };
+
+function normalize(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
 
 function extractBudget(message) {
   const text = String(message).toLowerCase().replace(/,/g, "");
@@ -70,8 +84,7 @@ function extractBudget(message) {
     const match = text.match(pattern);
 
     if (match) {
-      const amount = Number(match[1]);
-      return amount * (match[2] ? 1000 : 1);
+      return Number(match[1]) * (match[2] ? 1000 : 1);
     }
   }
 
@@ -79,12 +92,14 @@ function extractBudget(message) {
 }
 
 function detectRecipient(message) {
-  const text = String(message).toLowerCase();
+  const text = normalize(message);
+  const words = text.split(" ");
 
   for (const [name, recipient] of Object.entries(RECIPIENTS)) {
-    if (recipient.words.some(word =>
-      new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text)
-    )) {
+    if (recipient.words.some(word => {
+      const normalizedWord = normalize(word);
+      return words.includes(normalizedWord);
+    })) {
       return { name, ...recipient };
     }
   }
@@ -92,30 +107,78 @@ function detectRecipient(message) {
   return null;
 }
 
-function scoreProduct(product, recipient) {
+function hasRequestedInterest(message) {
+  const text = normalize(message);
+
+  const interests = [
+    "yoga", "exercise", "fitness", "workout",
+    "sports", "gym", "running", "cricket",
+    "football", "gaming", "reading", "music"
+  ];
+
+  return interests.some(word => text.split(" ").includes(word));
+}
+
+function scoreProduct(product, recipient, message) {
   if (!recipient) return 0;
 
-  const tags = [
-    product.name,
-    product.category,
-    product.description,
-    ...(product.tags || [])
-  ].join(" ").toLowerCase();
+  const productTags = (product.tags || []).map(normalize);
+  const name = normalize(product.name);
+  const description = normalize(product.description);
+  const category = normalize(product.cat || product.category);
+
+  const searchable = [
+    name,
+    description,
+    ...productTags
+  ].join(" ");
 
   let score = 0;
 
   for (const tag of recipient.tags) {
-    if (tags.includes(tag.toLowerCase())) {
-      score += tag === recipient.name ? 12 : 5;
+    const normalizedTag = normalize(tag);
+
+    if (productTags.includes(normalizedTag)) {
+      score += normalizedTag === recipient.name ? 15 : 5;
     }
   }
 
   for (const tag of recipient.avoid) {
-    if ((product.tags || []).some(item =>
-      String(item).toLowerCase() === tag
-    )) {
-      score -= 8;
+    if (productTags.includes(normalize(tag))) {
+      score -= 12;
     }
+  }
+
+  const categoryScore = recipient.categories[
+    product.cat || product.category
+  ];
+
+  if (Number.isFinite(categoryScore)) {
+    score += categoryScore;
+  }
+
+  // Reduce specialized gifts unless the user asks for them.
+  const specialized = [
+    "yoga", "sports", "cricket", "football",
+    "gaming", "workout", "fitness"
+  ];
+
+  if (!hasRequestedInterest(message)) {
+    for (const word of specialized) {
+      if (name.includes(word) || productTags.includes(word)) {
+        score -= 7;
+      }
+    }
+  }
+
+  // Give a small preference to general-purpose gifts.
+  if (
+    name.includes("mug") ||
+    name.includes("chocolate") ||
+    name.includes("dry fruits") ||
+    name.includes("candle")
+  ) {
+    score += 2;
   }
 
   return score;
@@ -154,7 +217,7 @@ module.exports = async (req, res) => {
     const budget = extractBudget(message);
     const recipient = detectRecipient(message);
 
-    let eligibleProducts = PRODUCTS
+    const eligibleProducts = PRODUCTS
       .filter(product => {
         const price = Number(product.price);
 
@@ -163,8 +226,15 @@ module.exports = async (req, res) => {
       })
       .map(product => ({
         ...product,
-        recommendationScore: scoreProduct(product, recipient)
-      }));
+        recommendationScore: scoreProduct(
+          product,
+          recipient,
+          message
+        )
+      }))
+      .sort((a, b) =>
+        b.recommendationScore - a.recommendationScore
+      );
 
     if (!eligibleProducts.length) {
       return res.status(200).json({
@@ -172,10 +242,6 @@ module.exports = async (req, res) => {
         message: "No products are available within this budget."
       });
     }
-
-    eligibleProducts.sort((a, b) =>
-      b.recommendationScore - a.recommendationScore
-    );
 
     const catalog = eligibleProducts.map(product => ({
       id: product.id,
@@ -202,11 +268,12 @@ module.exports = async (req, res) => {
             parts: [{
               text:
                 SYSTEM +
-                "\n\nDetected recipient: " +
+                "\nDetected recipient: " +
                 (recipient ? recipient.name : "Not specified") +
                 "\nMaximum budget: " +
                 (budget === null ? "Not specified" : "Rs. " + budget) +
-                "\n\nProducts are ordered by recipient relevance. Prefer products near the top of this catalog.\n\nCatalog:\n" +
+                "\nSelect only genuinely relevant products. Do not choose products merely to fill three slots." +
+                "\nCatalog is ordered by recipient relevance:\n" +
                 JSON.stringify(catalog)
             }]
           },
@@ -251,32 +318,47 @@ module.exports = async (req, res) => {
       ])
     );
 
-    const seen = new Set();
+    const aiPicks = Array.isArray(parsed.picks)
+      ? parsed.picks
+      : [];
 
-    const picks = (Array.isArray(parsed.picks) ? parsed.picks : [])
-      .filter(item => {
-        const id = Number(item.id);
-        const product = eligibleMap.get(id);
+    const aiReasons = new Map();
 
-        if (!product || seen.has(id)) return false;
+    for (const item of aiPicks) {
+      const id = Number(item.id);
 
-        if (budget !== null && Number(product.price) > budget) {
-          return false;
-        }
+      if (eligibleMap.has(id) && !aiReasons.has(id)) {
+        aiReasons.set(
+          id,
+          String(item.reason || "A thoughtful gift choice.")
+            .trim()
+            .slice(0, 160)
+        );
+      }
+    }
 
-        seen.add(id);
-        return true;
-      })
-      .map(item => ({
-        id: Number(item.id),
-        reason: String(
-          item.reason || "A thoughtful gift choice."
-        ).trim().slice(0, 160),
-        score: eligibleMap.get(Number(item.id)).recommendationScore
-      }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
-      .map(({ id, reason }) => ({ id, reason }));
+    // Combine AI suggestions with recipient-ranked catalog products.
+    const candidates = eligibleProducts.map(product => {
+      const aiSelected = aiReasons.has(Number(product.id));
+
+      return {
+        id: Number(product.id),
+        score:
+          product.recommendationScore +
+          (aiSelected ? 2 : 0),
+        reason: aiReasons.get(Number(product.id)) ||
+          "A suitable gift option based on your requirements."
+      };
+    });
+
+    candidates.sort((a, b) => b.score - a.score);
+
+    const topCandidates = candidates.slice(0, 3);
+
+    const picks = topCandidates.map(item => ({
+      id: item.id,
+      reason: item.reason
+    }));
 
     return res.status(200).json({ picks });
 
