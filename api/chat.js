@@ -1,32 +1,44 @@
-const PRODUCTS = [
-  { id: 1, name: "Cricket Bat Grip Kit", price: 1200, tags: ["cricket", "sports", "men", "dad"] },
-  { id: 2, name: "Wireless Earbuds", price: 3500, tags: ["music", "tech", "gadgets"] },
-  { id: 3, name: "Leather Wallet", price: 1800, tags: ["dad", "men", "fashion", "daily"] },
-  { id: 4, name: "Study Desk Lamp", price: 1500, tags: ["study", "student", "home"] },
-  { id: 5, name: "Scented Candle Set", price: 900, tags: ["candles", "home", "mom", "women", "relax"] },
-  { id: 6, name: "Fitness Water Bottle", price: 800, tags: ["gym", "fitness", "sports"] },
-  { id: 7, name: "Atomic Habits (Book)", price: 1100, tags: ["books", "reading", "study"] },
-  { id: 8, name: "Smart Watch Band", price: 2500, tags: ["tech", "fitness", "gym", "watch"] },
-  { id: 9, name: "Chocolate Gift Hamper", price: 1400, tags: ["sweet", "mom", "women", "friends"] },
-  { id: 10, name: "Everyday Backpack", price: 2800, tags: ["student", "travel", "office"] }
-];
 
-const SYSTEM = `You are a gift shopping assistant for an online store.
-Pick up to 3 products ONLY from the catalog below that best fit the request.
-Respect any budget the user gives (prices are in Rs).
-The user may write English or Roman Urdu. Write each reason as one short, simple English sentence.
-Reply with JSON only, in this shape: {"picks":[{"id":1,"reason":"..."}]}`;
+const PRODUCTS = require("../products.json");
+
+const SYSTEM = `You are a gift shopping assistant for GiftGuru, an online gift store in Pakistan.
+
+Your task:
+- Recommend up to 3 products ONLY from the provided catalog.
+- Never invent products or product IDs.
+- Respect the user's budget in Pakistani Rupees (Rs).
+- Consider the recipient, occasion, interests and preferences.
+- The user may write in English or Roman Urdu.
+- Write each recommendation reason in one short, simple English sentence.
+- If no suitable product matches, return an empty picks array.
+- Return valid JSON only in this exact format:
+{"picks":[{"id":1,"reason":"A useful gift for someone who loves reading."}]}`;
 
 module.exports = async (req, res) => {
-  if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-
-  const message = String((req.body && req.body.message) || "").slice(0, 300);
-  if (!message) return res.status(400).json({ error: "Empty message" });
-
-  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "POST method required" });
+  }
 
   try {
-    const r = await fetch(
+    const message = String(
+      (req.body && req.body.message) || ""
+    ).trim().slice(0, 300);
+
+    if (!message) {
+      return res.status(400).json({ error: "Please enter your gift requirements." });
+    }
+
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(500).json({ error: "AI service is not configured." });
+    }
+
+    if (!Array.isArray(PRODUCTS) || PRODUCTS.length === 0) {
+      return res.status(500).json({ error: "Product catalog is unavailable." });
+    }
+
+    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+    const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: "POST",
@@ -36,28 +48,94 @@ module.exports = async (req, res) => {
         },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: SYSTEM + "\nCatalog: " + JSON.stringify(PRODUCTS) }]
+            parts: [
+              {
+                text:
+                  SYSTEM +
+                  "\n\nProduct catalog:\n" +
+                  JSON.stringify(
+                    PRODUCTS.map(product => ({
+                      id: product.id,
+                      name: product.name,
+                      price: product.price,
+                      category: product.cat,
+                      description: product.description,
+                      tags: product.tags
+                    }))
+                  )
+              }
+            ]
           },
-          contents: [{ role: "user", parts: [{ text: message }] }],
-          generationConfig: { responseMimeType: "application/json" }
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: message }]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.4
+          }
         })
       }
     );
 
-    if (!r.ok) return res.status(502).json({ error: "Gemini error " + r.status });
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Gemini API error:", response.status, errorText);
 
-    const data = await r.json();
-    const parts = (data.candidates && data.candidates[0] && data.candidates[0].content.parts) || [];
-    const parsed = JSON.parse(parts.map(p => p.text || "").join("") || "{}");
+      return res.status(502).json({
+        error: "AI service is temporarily unavailable."
+      });
+    }
 
-    const valid = new Set(PRODUCTS.map(p => p.id));
-    const picks = (parsed.picks || [])
-      .filter(x => valid.has(x.id))
+    const data = await response.json();
+
+    const generatedText =
+      data.candidates?.[0]?.content?.parts
+        ?.map(part => part.text || "")
+        .join("") || "";
+
+    if (!generatedText) {
+      return res.status(502).json({
+        error: "AI returned an empty response."
+      });
+    }
+
+    const parsed = JSON.parse(generatedText);
+
+    const productMap = new Map(
+      PRODUCTS.map(product => [Number(product.id), product])
+    );
+
+    const seen = new Set();
+
+    const picks = (Array.isArray(parsed.picks) ? parsed.picks : [])
+      .filter(item => {
+        const id = Number(item.id);
+
+        if (!productMap.has(id) || seen.has(id)) {
+          return false;
+        }
+
+        seen.add(id);
+        return true;
+      })
       .slice(0, 3)
-      .map(x => ({ id: x.id, reason: String(x.reason || "").slice(0, 160) }));
+      .map(item => ({
+        id: Number(item.id),
+        reason: String(item.reason || "A thoughtful gift choice.")
+          .trim()
+          .slice(0, 160)
+      }));
 
     return res.status(200).json({ picks });
-  } catch (e) {
-    return res.status(500).json({ error: "Server error" });
+
+  } catch (error) {
+    console.error("GiftGuru chat error:", error);
+
+    return res.status(500).json({
+      error: "Something went wrong. Please try again."
+    });
   }
 };
