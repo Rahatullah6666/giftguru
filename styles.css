@@ -295,3 +295,450 @@ button{cursor:pointer;border:0;background:none}
 .footer-links span{font-size:.85rem;color:rgba(255,255,255,.55)}
 .footer-bottom a{text-decoration:underline}
 .footer-logo{font-family:"Sora",sans-serif}
+
+
+/* =========================================================
+   GIFTGURU - MULTI PAGE STYLES
+   ========================================================= */
+
+/* ---------- shared page headings ---------- */
+.page-heading {
+  padding: 56px var(--pad) 32px;
+  text-align: center;
+}
+
+.page-heading .eyebrow,
+.eyebrow {
+  color: var(--sage-dark);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.page-heading h1 {
+  margin: 10px 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.page-heading > p:last-child {
+  color: var(--text);
+}
+
+/* ---------- shared forms ---------- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.account-content button,
+.contact-form-section button {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--sage-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- account ---------- */
+.account-page,
+.orders-page,
+.contact-page,
+.faq-page,
+.about-page {
+  min-height: 65vh;
+}
+
+.account-layout {
+  display: grid;
+  gap: 24px;
+  padding: 12px var(--pad) 64px;
+}
+
+.account-sidebar,
+.account-content {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+.account-sidebar h2,
+.account-content h2 {
+  margin-bottom: 18px;
+  font-size: 1.15rem;
+}
+
+.account-sidebar nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-sidebar nav a {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.account-sidebar nav a:hover,
+.account-sidebar nav a[aria-current="page"] {
+  color: var(--sage-dark);
+  font-weight: 700;
+}
+
+@media (min-width: 800px) {
+  .account-layout {
+    grid-template-columns: 260px 1fr;
+    align-items: start;
+  }
+}
+
+/* ---------- orders ---------- */
+.orders-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px var(--pad) 64px;
+}
+
+.orders-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.orders-header h2 {
+  font-size: 1.25rem;
+}
+
+.orders-header a,
+.empty-state a {
+  color: var(--sage-dark);
+  font-weight: 700;
+}
+
+.orders-list {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+/* ---------- about ---------- */
+.about-hero {
+  padding: 72px var(--pad);
+  text-align: center;
+  background: #f1ebdf;
+}
+
+.about-hero h1 {
+  max-width: 760px;
+  margin: 14px auto;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.12;
+}
+
+.about-hero > p:not(.eyebrow) {
+  max-width: 650px;
+  margin: 0 auto 22px;
+  color: var(--text);
+}
+
+.about-hero > a,
+.about-cta > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--sage-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+.about-mission {
+  padding: 64px var(--pad);
+  text-align: center;
+}
+
+.about-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-content h2,
+.about-values > h2,
+.about-cta h2 {
+  margin: 10px 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.about-content p:last-child,
+.about-cta p {
+  color: var(--text);
+}
+
+.about-values {
+  padding: 48px var(--pad);
+  background: #fff;
+  text-align: center;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.value-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.value-card h3 {
+  margin-bottom: 8px;
+}
+
+.value-card p {
+  color: var(--text);
+  font-size: .9rem;
+}
+
+@media (min-width: 700px) {
+  .values-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.about-cta {
+  padding: 56px var(--pad);
+  text-align: center;
+}
+
+/* ---------- contact ---------- */
+.contact-layout {
+  display: grid;
+  gap: 24px;
+  padding: 12px var(--pad) 64px;
+}
+
+.contact-info,
+.contact-form-section {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+.contact-info h2,
+.contact-form-section h2 {
+  margin-bottom: 12px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.contact-info > p {
+  color: var(--text);
+}
+
+.contact-detail {
+  margin-top: 24px;
+}
+
+.contact-detail h3 {
+  font-size: .95rem;
+}
+
+.contact-detail p {
+  color: var(--text);
+  font-size: .9rem;
+}
+
+@media (min-width: 800px) {
+  .contact-layout {
+    grid-template-columns: .8fr 1.2fr;
+    align-items: start;
+  }
+}
+
+/* ---------- FAQ page ---------- */
+.faq-content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 12px var(--pad) 40px;
+}
+
+.faq-category {
+  margin-bottom: 32px;
+}
+
+.faq-category h2 {
+  margin-bottom: 12px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+
+.faq-item summary {
+  padding: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  float: right;
+  color: var(--sage-dark);
+  font-size: 1.2rem;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  padding: 0 18px 18px;
+  color: var(--text);
+  font-size: .9rem;
+}
+
+.faq-contact {
+  padding: 40px var(--pad) 56px;
+  text-align: center;
+  background: #f1ebdf;
+}
+
+.faq-contact h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.7rem;
+}
+
+.faq-contact p {
+  margin: 8px 0 18px;
+  color: var(--text);
+}
+
+.faq-contact a {
+  color: var(--sage-dark);
+  font-weight: 700;
+}
+
+/* ---------- 404 page ---------- */
+.error-page {
+  display: grid;
+  place-items: center;
+  min-height: 65vh;
+  padding: 48px var(--pad);
+  text-align: center;
+}
+
+.error-content h1 {
+  margin: 8px 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(5rem, 18vw, 9rem);
+  line-height: 1;
+  color: var(--sage-dark);
+}
+
+.error-content h2 {
+  font-size: 1.6rem;
+}
+
+.error-content > p:not(.eyebrow) {
+  max-width: 480px;
+  margin: 10px auto 22px;
+  color: var(--text);
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.error-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--sage-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+.error-actions a:last-child {
+  background: #eee8dc;
+  color: var(--dark);
+}
+
+/* ---------- new page footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  padding: 24px var(--pad);
+  background: var(--dark);
+  color: rgba(255,255,255,.75);
+  font-size: .85rem;
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+/* ---------- responsive adjustments ---------- */
+@media (max-width: 799px) {
+  .page-heading {
+    padding-top: 40px;
+  }
+
+  .account-layout,
+  .contact-layout {
+    padding-bottom: 40px;
+  }
+}
