@@ -3829,3 +3829,139 @@ button{cursor:pointer;border:0;background:none}
   }
 }
 
+
+
+/* =================================
+   GIFTGURU MOBILE HEADER - REFINED
+================================= */
+
+@media (max-width: 900px) {
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    overflow: visible;
+  }
+
+  /* Logo */
+  .top > .brand {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Desktop navigation becomes horizontal scroll */
+  .top > .nav-links {
+    display: flex !important;
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 8px 0 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .top > .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top > .nav-links a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 10px 14px;
+    border-radius: 30px;
+    color: var(--dark);
+    background: transparent;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .top > .nav-links a:hover,
+  .top > .nav-links a:focus-visible,
+  .top > .nav-links a:active,
+  .top > .nav-links a.active {
+    background: var(--sage-dark);
+    color: var(--white);
+    outline: none;
+  }
+
+  /* Header actions */
+  .top .header-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .top .header-actions > a {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .top .desktop-search {
+    display: none !important;
+  }
+
+  .top .header-actions .mobile-icon-btn,
+  .top .header-actions .icon-btn,
+  .top .header-actions .cart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hide duplicate mobile menu */
+  .top > #mobileMenuPanel {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .top {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .top > .brand {
+    font-size: 19px;
+  }
+
+  .top .header-actions {
+    gap: 7px;
+  }
+
+  .top .header-actions > a {
+    font-size: 11px;
+  }
+
+  .top > .nav-links {
+    gap: 6px;
+  }
+
+  .top > .nav-links a {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .top .header-actions .cart-label {
+    display: none;
+  }
+}
