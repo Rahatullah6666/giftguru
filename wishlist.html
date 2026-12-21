@@ -3,30 +3,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Wishlist | GiftGuru</title>
+  <meta name="description" content="Your saved gifts, all in one place.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
-  <script src="app.js" defer></script>
-  <style>
-    .wishlist-hero{padding:65px 22px;text-align:center;background:#e9eee3}
-    .wishlist-hero h1{font:500 clamp(2.5rem,5vw,3.6rem) 'Playfair Display',serif;margin:12px 0}
-    .wishlist-hero p{color:#747b70}
-    .wishlist-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}
-    .wishlist-toolbar h2{font:500 1.8rem 'Playfair Display',serif}
-    .wishlist-toolbar span{color:#747b70;font-size:.85rem}
-    #wishlistGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-    .wishlist-empty-link{display:inline-flex;margin-top:20px;padding:12px 20px;border-radius:30px;background:#4d6240;color:white;font-weight:700}
-  </style>
 </head>
+
 <body>
-  <div class="announcement">Save the gifts you love and come back anytime</div>
+
+  <div class="announcement">
+    Thoughtful gifts, made memorable.
+  </div>
 
   <header class="site-header">
-    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
+    <a href="index.html" class="brand">GiftGuru<span>.</span></a>
+
     <nav class="desktop-nav">
       <a href="index.html">Home</a>
       <a href="shop.html">Shop</a>
@@ -34,54 +28,73 @@
       <a href="occasions.html">Occasions</a>
       <a href="gift-finder.html">Gift Finder</a>
     </nav>
+
     <div class="header-actions">
-      <a class="header-icon" href="wishlist.html" aria-label="Wishlist">
-        <i data-lucide="heart"></i>
+      <a href="wishlist.html" class="header-icon active" aria-label="Wishlist">
+        ♡
         <span class="count" id="wishlistCount">0</span>
       </a>
-      <a class="cart-trigger" href="cart.html">
-        <i data-lucide="shopping-bag"></i> Bag
+
+      <a href="cart.html" class="header-icon cart-trigger" aria-label="Shopping cart">
+        🛍
+        <span class="count" id="cartCount">0</span>
       </a>
-      <a class="account-link" href="login.html">Sign in</a>
+
+      <a href="login.html" class="account-link">Account</a>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="wishlist-hero">
-      <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
-      <h1>Gifts worth remembering.</h1>
-      <p>All the things you've loved, saved in one place.</p>
-    </section>
+  <section class="wishlist-hero">
+    <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+    <h1>Things You <em>Love.</em></h1>
+    <p>Keep your favourite gifts close and come back whenever you're ready.</p>
+  </section>
 
-    <section class="section">
-      <div class="wishlist-toolbar">
-        <h2>My Wishlist ♡</h2>
-        <span><span id="wishlistCount">0</span> saved gifts</span>
+  <main class="section">
+
+    <div class="wishlist-toolbar">
+      <h2>My Wishlist <span>♡</span></h2>
+
+      <span>
+        <span id="wishlistCountLabel">0</span> saved gifts
+      </span>
+    </div>
+
+    <div id="wishlistGrid" class="product-grid">
+
+      <div class="empty-state">
+        <h3>Your wishlist is waiting</h3>
+        <p>Explore our collection and save the gifts you love.</p>
+        <a href="shop.html" class="button button-dark wishlist-empty-link">
+          Explore Gifts
+        </a>
       </div>
 
-      <div id="wishlistGrid" aria-live="polite">
-        <div class="empty-state">
-          <h3>Your wishlist is empty ♡</h3>
-          <p>Save your favourite gifts and find them here.</p>
-          <a href="shop.html" class="wishlist-empty-link">Explore gifts</a>
-        </div>
-      </div>
+    </div>
 
-      <div style="text-align:center;margin-top:35px">
-        <a href="shop.html" class="text-link">Continue shopping →</a>
-      </div>
-    </section>
+    <div class="wishlist-continue">
+      <a href="shop.html" class="text-link">Continue Shopping →</a>
+    </div>
+
   </main>
 
-  <footer class="section site-footer">
-    <a class="brand" href="index.html">Gift<span>Guru.</span></a>
-    <p>Thoughtful gifts for meaningful moments.</p>
-    <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="faq.html">FAQs</a>
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div>
+        <a href="index.html" class="brand">GiftGuru<span>.</span></a>
+        <p>Thoughtful gifts for every special moment.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+      </div>
     </div>
-    <small>© 2026 GiftGuru. All rights reserved.</small>
   </footer>
+
+  <script src="app.js"></script>
+
 </body>
 </html>
