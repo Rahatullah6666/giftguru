@@ -253,7 +253,7 @@ function toggleWishlist(id) {
   saveStorage(STORAGE.wishlist, wishlist);
   renderWishlist();
   renderProducts();
-  showToast(exists ? "Removed from wishlist." : "Added to wishlist!");
+  showToast(exists ? "Removed from Wishlist" : "Added to Wishlist");
 }
 
 function renderWishlist() {
