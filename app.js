@@ -61,10 +61,20 @@ function getImage(product) {
 function showToast(message) {
   const toast = $("#toast");
   if (!toast) return;
-  toast.textContent = message;
+
+  toast.innerHTML = `
+    <span class="toast-icon">✓</span>
+    <span class="toast-message">${escapeHTML(message)}</span>
+  `;
+
+  toast.classList.remove("show");
+  void toast.offsetWidth;
   toast.classList.add("show");
+
   clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
 }
 
 function productImage(product, className = "", eager = false) {
