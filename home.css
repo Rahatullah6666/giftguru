@@ -103,3 +103,4 @@ main{min-width:0}.news>div,.news input{min-width:0}@media(max-width:640px){.news
 .wa{display:none}.nav button{font-weight:600}.dock button,.dock a{display:grid;justify-items:center;font-size:11px;color:#fff}.slider{margin-top:14px}@media(max-width:640px){.nav button{display:none}}
 .dock{align-items:center}@media(max-width:640px){.foot{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.foot>div:first-child{grid-column:1/-1}.foot a,.foot p{font-size:13px}.legal{justify-content:center;text-align:center}}.foot a.logo{display:flex;font-size:26px}
 .wa{display:grid;place-items:center;width:56px;height:56px;padding:0;border-radius:50%;right:16px;bottom:20px;box-shadow:0 8px 22px #0004}@media(max-width:640px){.wa{bottom:calc(92px + env(safe-area-inset-bottom))}}
+.opts{display:grid;gap:10px;margin-top:18px}.opts button{padding:14px 18px;text-align:left;font-size:15px}.dock a,.dock button{gap:2px}

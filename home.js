@@ -39,14 +39,12 @@ function fill(u){for(const k in u){const e=$('#d .order [name="'+k+'"]');if(e)e.
 function saveUser(e){e.preventDefault();try{localStorage.gg_user=JSON.stringify(Object.fromEntries(new FormData(e.target)));e.target.querySelector('.btn').textContent='Saved'}catch(x){e.target.querySelector('.btn').textContent='Could not save'}}
 function openHash(){const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=='DETAILS')e.open=true}
 onhashchange=openHash;openHash();
-function surprise(){const l=P.filter(p=>p.price<=max&&(!who||p.tags.includes(who)));if(l.length)show(l[Math.floor(Math.random()*l.length)].id)}
-function reminders(){view='';const r=get('gg_dates',[]),now=new Date();now.setHours(0,0,0,0);
-const rows=r.map((x,i)=>{const n=Math.round((new Date(x.d+'T00:00')-now)/864e5);return `<div class="line"><div><b class="rn"></b><p>${x.d} · ${n<0?'date passed':n==0?'today':n+' days left'}</p><button class="alt" onclick="ics(${i})">Add to phone calendar</button></div><button class="x" onclick="delDate(${i})" aria-label="Delete">✕</button></div>`}).join('');
-modal(`<h2>Gift reminders</h2><p class="note">Save birthdays and anniversaries. They stay in this browser; add one to your calendar to get an alert.</p><form class="order" onsubmit="addDate(event)"><input name="t" required maxlength="50" placeholder="e.g. Ammi's birthday" aria-label="Occasion"><input name="d" type="date" required aria-label="Date"><button class="btn full">Save date</button></form>${rows}`,'drawer');document.querySelectorAll('.rn').forEach((e,i)=>e.textContent=r[i].t)}
-function putDates(r){try{localStorage.gg_dates=JSON.stringify(r)}catch(e){}reminders()}
-function addDate(e){e.preventDefault();putDates([...get('gg_dates',[]),Object.fromEntries(new FormData(e.target))])}
-function delDate(i){putDates(get('gg_dates',[]).filter((x,j)=>j!=i))}
-function ics(i){const x=get('gg_dates',[])[i],s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GiftGuru//EN','BEGIN:VEVENT','UID:'+x.d+i+'@giftguru','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+x.d.replace(/-/g,''),'SUMMARY:'+x.t.replace(/[\\;,]/g,' '),'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:Gift reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='gift-reminder.ics';a.click()}
+function sheet(t,x){view='';modal(`<h2>${t}</h2><div class="opts">${x}</div>`,'drawer')}
+function categories(){sheet('Categories',['All',...new Set(P.map(p=>p.cat))].map(c=>`<button class="alt" onclick="$('#d').close();go('${c}')">${c}</button>`).join(''))}
+function budget(){sheet('Shop by budget',[1500,2500,3500,99999].map(n=>`<button class="alt" onclick="pickBudget(${n})">${n<99999?'Up to '+rs(n):'Any price'}</button>`).join(''))}
+function pickBudget(n){$('#d').close();go('All');max=n;draw()}
+function helpBox(){sheet('Help',[['faq','Common questions'],['returns','Returns'],['privacy','Privacy'],['contact','Contact us']].map(([i,t])=>`<button class="alt" onclick="goTo('${i}')">${t}</button>`).join(''))}
+function goTo(i){$('#d').close();const e=document.getElementById(i);if(e.tagName=='DETAILS')e.open=true;e.scrollIntoView()}
 function go(c){cat=c;who='';max=99999;$('#s').value='';draw();$('#shop').scrollIntoView()}
 function rail(){$('#rail').innerHTML=[2,19,13,5,8,15,4,18].map(i=>P.find(p=>p.id==i)).map(p=>`<article class="card"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pic(p)}</button><h3>${p.name}</h3><small>${p.cat}</small><div class="row"><b>${rs(p.price)}</b><button class="add" onclick="qty(${p.id},1)" aria-label="Add to cart">+</button></div></article>`).join('')}
 const sl=$('#sl');function dots(){const n=Math.round(sl.scrollLeft/sl.clientWidth);$('#dots').innerHTML=[0,1,2].map(i=>`<button class="${i==n?'on':''}" aria-label="Slide ${i+1}" onclick="sl.scrollTo({left:${i}*sl.clientWidth,behavior:'smooth'})"></button>`).join('')}
