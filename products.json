@@ -1,4 +1,3 @@
-
 [
   {
     "id": 1,
@@ -8,7 +7,18 @@
     "emoji": "📚",
     "image": "images/products/atomic-habits-book.jpg",
     "cat": "Books",
-    "tags": ["book", "reading", "habits", "self improvement", "motivation", "student", "father", "brother", "personal growth"]
+    "tags": [
+      "book",
+      "reading",
+      "habits",
+      "self improvement",
+      "motivation",
+      "student",
+      "father",
+      "brother",
+      "personal growth",
+      "parents"
+    ]
   },
   {
     "id": 2,
@@ -18,7 +28,17 @@
     "emoji": "🔊",
     "image": "images/products/bluetooth-speaker.jpg",
     "cat": "Tech",
-    "tags": ["speaker", "music", "bluetooth", "tech", "gadgets", "husband", "wife", "friend", "birthday"]
+    "tags": [
+      "speaker",
+      "music",
+      "bluetooth",
+      "tech",
+      "gadgets",
+      "husband",
+      "wife",
+      "friend",
+      "birthday"
+    ]
   },
   {
     "id": 3,
@@ -28,7 +48,18 @@
     "emoji": "🎲",
     "image": "images/products/board-game-night-pack.jpg",
     "cat": "Home",
-    "tags": ["game", "board game", "family", "friends", "fun", "couple", "wife", "husband", "entertainment", "birthday"]
+    "tags": [
+      "game",
+      "board game",
+      "family",
+      "friends",
+      "fun",
+      "couple",
+      "wife",
+      "husband",
+      "entertainment",
+      "birthday"
+    ]
   },
   {
     "id": 4,
@@ -38,7 +69,22 @@
     "emoji": "☕",
     "image": "images/products/ceramic-mug-set.jpg",
     "cat": "Home",
-    "tags": ["mug", "coffee", "tea", "ceramic", "home", "couple", "wife", "husband", "mother", "father", "birthday", "anniversary"]
+    "tags": [
+      "mug",
+      "coffee",
+      "tea",
+      "ceramic",
+      "home",
+      "couple",
+      "wife",
+      "husband",
+      "mother",
+      "father",
+      "birthday",
+      "anniversary",
+      "eid",
+      "parents"
+    ]
   },
   {
     "id": 5,
@@ -48,7 +94,22 @@
     "emoji": "🍫",
     "image": "images/products/chocolate-gift-hamper.jpg",
     "cat": "Treats",
-    "tags": ["chocolate", "sweets", "gift", "food", "wife", "husband", "mother", "friend", "romantic", "birthday", "anniversary", "sweet surprise"]
+    "tags": [
+      "chocolate",
+      "sweets",
+      "gift",
+      "food",
+      "wife",
+      "husband",
+      "mother",
+      "friend",
+      "romantic",
+      "birthday",
+      "anniversary",
+      "sweet surprise",
+      "eid",
+      "parents"
+    ]
   },
   {
     "id": 6,
@@ -58,7 +119,19 @@
     "emoji": "🏏",
     "image": "images/products/cricket-bat-grip-kit.jpg",
     "cat": "Fitness",
-    "tags": ["cricket", "sports", "bat", "grip", "fitness", "father", "brother", "husband", "friend", "cricket lover"]
+    "tags": [
+      "cricket",
+      "sports",
+      "bat",
+      "grip",
+      "fitness",
+      "father",
+      "brother",
+      "husband",
+      "friend",
+      "cricket lover",
+      "parents"
+    ]
   },
   {
     "id": 7,
@@ -68,7 +141,21 @@
     "emoji": "🥜",
     "image": "images/products/dry-fruits-box.jpg",
     "cat": "Treats",
-    "tags": ["dry fruits", "almonds", "dates", "healthy", "food", "father", "mother", "parents", "family", "premium", "festive", "healthy gift"]
+    "tags": [
+      "dry fruits",
+      "almonds",
+      "dates",
+      "healthy",
+      "food",
+      "father",
+      "mother",
+      "parents",
+      "family",
+      "premium",
+      "festive",
+      "healthy gift",
+      "eid"
+    ]
   },
   {
     "id": 8,
@@ -78,7 +165,19 @@
     "emoji": "🎒",
     "image": "images/products/everyday-backpack.jpg",
     "cat": "Fashion",
-    "tags": ["backpack", "bag", "travel", "school", "fashion", "student", "office", "husband", "brother", "friend", "traveller"]
+    "tags": [
+      "backpack",
+      "bag",
+      "travel",
+      "school",
+      "fashion",
+      "student",
+      "office",
+      "husband",
+      "brother",
+      "friend",
+      "traveller"
+    ]
   },
   {
     "id": 9,
@@ -88,7 +187,19 @@
     "emoji": "💧",
     "image": "images/products/fitness-water-bottle.jpg",
     "cat": "Fitness",
-    "tags": ["bottle", "water", "fitness", "gym", "sports", "health", "husband", "wife", "friend", "athlete", "workout"]
+    "tags": [
+      "bottle",
+      "water",
+      "fitness",
+      "gym",
+      "sports",
+      "health",
+      "husband",
+      "wife",
+      "friend",
+      "athlete",
+      "workout"
+    ]
   },
   {
     "id": 10,
@@ -98,7 +209,17 @@
     "emoji": "⚽",
     "image": "images/products/football.jpg",
     "cat": "Fitness",
-    "tags": ["football", "sports", "game", "fitness", "brother", "friend", "student", "football lover", "outdoor"]
+    "tags": [
+      "football",
+      "sports",
+      "game",
+      "fitness",
+      "brother",
+      "friend",
+      "student",
+      "football lover",
+      "outdoor"
+    ]
   },
   {
     "id": 11,
@@ -108,7 +229,21 @@
     "emoji": "👛",
     "image": "images/products/leather-wallet.jpg",
     "cat": "Fashion",
-    "tags": ["wallet", "leather", "fashion", "men", "father", "husband", "brother", "dad", "practical", "everyday accessory", "birthday"]
+    "tags": [
+      "wallet",
+      "leather",
+      "fashion",
+      "men",
+      "father",
+      "husband",
+      "brother",
+      "dad",
+      "practical",
+      "everyday accessory",
+      "birthday",
+      "eid",
+      "parents"
+    ]
   },
   {
     "id": 12,
@@ -118,7 +253,19 @@
     "emoji": "🖊️",
     "image": "images/products/notebook-pen-set.jpg",
     "cat": "Books",
-    "tags": ["notebook", "pen", "writing", "stationery", "study", "student", "teacher", "office", "writer", "education", "affordable"]
+    "tags": [
+      "notebook",
+      "pen",
+      "writing",
+      "stationery",
+      "study",
+      "student",
+      "teacher",
+      "office",
+      "writer",
+      "education",
+      "affordable"
+    ]
   },
   {
     "id": 13,
@@ -128,7 +275,23 @@
     "emoji": "🌸",
     "image": "images/products/perfume-gift-set.jpg",
     "cat": "Fashion",
-    "tags": ["perfume", "fragrance", "gift", "beauty", "wife", "husband", "mother", "women", "men", "romantic", "anniversary", "birthday", "elegant"]
+    "tags": [
+      "perfume",
+      "fragrance",
+      "gift",
+      "beauty",
+      "wife",
+      "husband",
+      "mother",
+      "women",
+      "men",
+      "romantic",
+      "anniversary",
+      "birthday",
+      "elegant",
+      "eid",
+      "parents"
+    ]
   },
   {
     "id": 14,
@@ -138,7 +301,20 @@
     "emoji": "📱",
     "image": "images/products/phone-stand-charger.jpg",
     "cat": "Tech",
-    "tags": ["phone", "charger", "mobile", "stand", "tech", "gadgets", "husband", "father", "office", "student", "technology"]
+    "tags": [
+      "phone",
+      "charger",
+      "mobile",
+      "stand",
+      "tech",
+      "gadgets",
+      "husband",
+      "father",
+      "office",
+      "student",
+      "technology",
+      "parents"
+    ]
   },
   {
     "id": 15,
@@ -148,7 +324,23 @@
     "emoji": "🕯️",
     "image": "images/products/scented-candle-set.jpg",
     "cat": "Home",
-    "tags": ["candle", "scented", "home", "relax", "decor", "wife", "mother", "women", "romantic", "couple", "anniversary", "birthday", "relaxation"]
+    "tags": [
+      "candle",
+      "scented",
+      "home",
+      "relax",
+      "decor",
+      "wife",
+      "mother",
+      "women",
+      "romantic",
+      "couple",
+      "anniversary",
+      "birthday",
+      "relaxation",
+      "eid",
+      "parents"
+    ]
   },
   {
     "id": 16,
@@ -158,7 +350,21 @@
     "emoji": "⌚",
     "image": "images/products/smart-watch-band.jpg",
     "cat": "Tech",
-    "tags": ["watch", "smartwatch", "band", "accessories", "tech", "fitness", "gym", "husband", "wife", "father", "gadgets"]
+    "tags": [
+      "watch",
+      "smartwatch",
+      "band",
+      "accessories",
+      "tech",
+      "fitness",
+      "gym",
+      "husband",
+      "wife",
+      "father",
+      "gadgets",
+      "eid",
+      "parents"
+    ]
   },
   {
     "id": 17,
@@ -168,7 +374,18 @@
     "emoji": "💡",
     "image": "images/products/study-desk-lamp.jpg",
     "cat": "Home",
-    "tags": ["lamp", "study", "desk", "office", "home", "student", "reader", "education", "work", "reading"]
+    "tags": [
+      "lamp",
+      "study",
+      "desk",
+      "office",
+      "home",
+      "student",
+      "reader",
+      "education",
+      "work",
+      "reading"
+    ]
   },
   {
     "id": 18,
@@ -178,7 +395,21 @@
     "emoji": "🕶️",
     "image": "images/products/sunglasses.jpg",
     "cat": "Fashion",
-    "tags": ["sunglasses", "fashion", "style", "accessories", "wife", "husband", "women", "men", "friend", "summer", "birthday", "stylish"]
+    "tags": [
+      "sunglasses",
+      "fashion",
+      "style",
+      "accessories",
+      "wife",
+      "husband",
+      "women",
+      "men",
+      "friend",
+      "summer",
+      "birthday",
+      "stylish",
+      "eid"
+    ]
   },
   {
     "id": 19,
@@ -188,7 +419,19 @@
     "emoji": "🎧",
     "image": "images/products/wireless-earbuds.jpg",
     "cat": "Tech",
-    "tags": ["earbuds", "wireless", "music", "bluetooth", "tech", "gadgets", "wife", "husband", "student", "friend", "music lover"]
+    "tags": [
+      "earbuds",
+      "wireless",
+      "music",
+      "bluetooth",
+      "tech",
+      "gadgets",
+      "wife",
+      "husband",
+      "student",
+      "friend",
+      "music lover"
+    ]
   },
   {
     "id": 20,
@@ -198,6 +441,19 @@
     "emoji": "🧘",
     "image": "images/products/yoga-mat.jpg",
     "cat": "Fitness",
-    "tags": ["yoga", "fitness", "exercise", "workout", "health", "wellness", "wife", "mother", "women", "gym", "yoga lover"]
+    "tags": [
+      "yoga",
+      "fitness",
+      "exercise",
+      "workout",
+      "health",
+      "wellness",
+      "wife",
+      "mother",
+      "women",
+      "gym",
+      "yoga lover",
+      "parents"
+    ]
   }
 ]

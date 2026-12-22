@@ -100,7 +100,10 @@ dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(460px,100%
 @media(max-width:640px){.wa{bottom:90px}}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.filters select{border:1px solid #d5d9ce;background:#fff;border-radius:30px;padding:9px 12px}.filters span{margin-left:auto;color:var(--mute);font-size:13px}.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:20;background:#fff;padding:8px 14px}
 main{min-width:0}.news>div,.news input{min-width:0}@media(max-width:640px){.news>div{flex-basis:100%;min-width:0}.bar{grid-template-columns:minmax(0,1fr) auto}.sbox{min-width:0}.acts{gap:14px}.foot>div{min-width:0;overflow-wrap:anywhere}.filters span{margin:0}}
-.wa{display:none}.nav button{font-weight:600}.dock button,.dock a{display:grid;justify-items:center;font-size:11px;color:#fff}.slider{margin-top:14px}@media(max-width:640px){.nav button{display:none}}
+.wa{display:none}.nav button{font-weight:600}.dock button,.dock a{display:grid;justify-items:center;font-size:11px;color:#fff}.slider{margin-top:14px}@media(max-width:640px){}
 .dock{align-items:center}@media(max-width:640px){.foot{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}.foot>div:first-child{grid-column:1/-1}.foot a,.foot p{font-size:13px}.legal{justify-content:center;text-align:center}}.foot a.logo{display:flex;font-size:26px}
 .wa{display:grid;place-items:center;width:56px;height:56px;padding:0;border-radius:50%;right:16px;bottom:20px;box-shadow:0 8px 22px #0004}@media(max-width:640px){.wa{bottom:calc(92px + env(safe-area-inset-bottom))}}
 .opts{display:grid;gap:10px;margin-top:18px}.opts button{padding:14px 18px;text-align:left;font-size:15px}.dock a,.dock button{gap:2px}
+.nav button{font-weight:500;flex:none}.banners button i{position:absolute;top:10px;right:12px;bottom:auto;font:normal 56px/1.2 system-ui}
+.slide{min-height:380px}
+@media(max-width:640px){.slide{min-height:230px;align-items:center}.slide:before{background:linear-gradient(90deg,#0c241be6 30%,#0c241b26)}.slide div{padding:20px;max-width:82%}.slide h1,.slide h2{font-size:27px}.slide p{font-size:12.5px;line-height:1.5;margin:8px 0 14px}.slide .btn{padding:8px 18px;font-size:13px}.dots{margin:10px}.banners button i{font-size:40px}.banners button:last-child:nth-child(odd){grid-column:1/-1}}
