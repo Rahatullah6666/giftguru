@@ -49,3 +49,6 @@ function go(c){cat=c;who='';max=99999;$('#s').value='';draw();$('#shop').scrollI
 function rail(){$('#rail').innerHTML=[2,19,13,5,8,15,4,18].map(i=>P.find(p=>p.id==i)).map(p=>`<article class="card"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pic(p)}</button><h3>${p.name}</h3><small>${p.cat}</small><div class="row"><b>${rs(p.price)}</b><button class="add" onclick="qty(${p.id},1)" aria-label="Add to cart">+</button></div></article>`).join('')}
 const sl=$('#sl');function dots(){const n=Math.round(sl.scrollLeft/sl.clientWidth);$('#dots').innerHTML=[0,1,2].map(i=>`<button class="${i==n?'on':''}" aria-label="Slide ${i+1}" onclick="sl.scrollTo({left:${i}*sl.clientWidth,behavior:'smooth'})"></button>`).join('')}
 sl.onscroll=dots;dots();rail();draw();
+function mark(sel,el){document.querySelectorAll(sel).forEach(x=>x.classList.toggle('active',x==el))}
+mark('.nav>*',$('.nav .all'));mark('.dock>*',$('.dock>a'));
+document.addEventListener('click',e=>{const n=e.target.closest('.nav>*'),d=e.target.closest('.dock>*');if(n)mark('.nav>*',n);if(d)mark('.dock>*',d)});

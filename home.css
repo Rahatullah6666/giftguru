@@ -107,3 +107,6 @@ main{min-width:0}.news>div,.news input{min-width:0}@media(max-width:640px){.news
 .nav button{font-weight:500;flex:none}.banners button i{position:absolute;top:10px;right:12px;bottom:auto;font:normal 56px/1.2 system-ui}
 .slide{min-height:380px}
 @media(max-width:640px){.slide{min-height:230px;align-items:center}.slide:before{background:linear-gradient(90deg,#0c241be6 30%,#0c241b26)}.slide div{padding:20px;max-width:82%}.slide h1,.slide h2{font-size:27px}.slide p{font-size:12.5px;line-height:1.5;margin:8px 0 14px}.slide .btn{padding:8px 18px;font-size:13px}.dots{margin:10px}.banners button i{font-size:40px}.banners button:last-child:nth-child(odd){grid-column:1/-1}}
+.nav>*{border-radius:10px;padding:7px 14px;transition:background .2s,color .2s}.nav{gap:8px}.nav .all{background:none;color:var(--ink)}
+.nav>.active,.nav>.active:hover{background:var(--g);color:#fff}
+.dock{padding:8px}.dock>*{min-width:72px;padding:7px 8px;border-radius:28px;color:#fff;transition:background .2s,color .2s}.dock>.active{background:#fff;color:var(--g)}
