@@ -172,7 +172,7 @@ function addToCart(id) {
 
   saveStorage(STORAGE.cart, cart);
   renderCart();
-  showToast("Gift added to your cart!");
+  showToast("Added to Cart");
 }
 
 function changeQuantity(id, amount) {
