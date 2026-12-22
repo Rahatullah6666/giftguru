@@ -84,10 +84,10 @@ const INTERESTS = {
     categories: ["Tech"]
   },
   fitness: {
-    words: ["fitness", "gym", "exercise", "workout", "yoga", "health"],
-    tags: ["fitness", "wellness", "sports", "yoga"],
-    categories: ["Fitness"]
-  },
+  words: ["fitness", "gym", "exercise", "workout", "yoga", "health"],
+  tags: ["fitness", "wellness", "yoga"],
+  categories: ["Fitness"]
+},
   cricket: {
     words: ["cricket"],
     tags: ["cricket"],
