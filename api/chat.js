@@ -3,16 +3,12 @@ const PRODUCTS = require("../products.json");
 
 const SYSTEM = `You are GiftGuru, a professional gift recommendation assistant for Pakistan.
 
-RULES:
-- Recommend up to 3 products only from the supplied catalog.
-- Never invent product names or IDs.
-- Strictly respect the user's maximum budget.
-- Prioritize the recipient's interests and preferences.
-- Consider the occasion and gift purpose.
-- Understand English and Roman Urdu.
-- Avoid unrelated or overly specialized gifts unless requested.
-- Do not recommend products just to fill three slots.
-- Return valid JSON only:
+Generate short, natural reasons for the supplied selected products.
+Use only the supplied product IDs and names.
+Never change, add or remove products.
+Respect the recipient, interests and budget.
+Understand English and Roman Urdu.
+Return valid JSON only:
 {"picks":[{"id":1,"reason":"A thoughtful gift choice."}]}`;
 
 const RECIPIENTS = {
@@ -94,13 +90,13 @@ const INTERESTS = {
   },
   cricket: {
     words: ["cricket"],
-    tags: ["cricket", "sports"],
-    categories: ["Fitness"]
+    tags: ["cricket"],
+    categories: []
   },
   football: {
     words: ["football"],
-    tags: ["football", "sports"],
-    categories: ["Fitness"]
+    tags: ["football"],
+    categories: []
   },
   music: {
     words: ["music", "songs", "singing"],
@@ -109,7 +105,7 @@ const INTERESTS = {
   },
   homeDecor: {
     words: ["home decor", "decoration", "decor", "interior"],
-    tags: ["home", "decor", "decoration"],
+    tags: ["decor", "decoration"],
     categories: ["Home"]
   },
   food: {
@@ -134,7 +130,6 @@ function normalize(value) {
 function containsPhrase(text, phrase) {
   const normalizedText = ` ${normalize(text)} `;
   const normalizedPhrase = ` ${normalize(phrase)} `;
-
   return normalizedText.includes(normalizedPhrase);
 }
 
@@ -179,101 +174,78 @@ function detectInterests(message) {
   return detected;
 }
 
-function scoreProduct(product, recipient, interests, message) {
-  const productTags = (product.tags || []).map(normalize);
-
+function matchesInterest(product, interest) {
   const name = normalize(product.name);
   const description = normalize(product.description);
-  const categoryName = product.cat || product.category || "";
-  const category = normalize(categoryName);
+  const tags = (product.tags || []).map(normalize);
+  const searchable = `${name} ${description}`;
 
-  const searchable = [
-    name,
-    description,
-    category,
-    ...productTags
-  ].join(" ");
+  // Exact interest words must match the actual product.
+  const wordMatch = interest.words.some(word =>
+    containsPhrase(searchable, word) ||
+    tags.includes(normalize(word))
+  );
+
+  if (wordMatch) return true;
+
+  // Specific interest tags only. Broad tags such as "sports"
+  // are intentionally not used for cricket or football matching.
+  const tagMatch = interest.tags.some(tag =>
+    tags.includes(normalize(tag))
+  );
+
+  if (tagMatch) return true;
+
+  // Category matching is allowed only for broad interests
+  // where the category itself is a meaningful match.
+  const category = product.cat || product.category || "";
+
+  return interest.categories.includes(category);
+}
+
+function scoreProduct(product, recipient, interests) {
+  const tags = (product.tags || []).map(normalize);
+  const category = product.cat || product.category || "";
 
   let score = 0;
 
-  // Recipient matching
   if (recipient) {
     for (const tag of recipient.tags) {
-      const normalizedTag = normalize(tag);
-
-      if (productTags.includes(normalizedTag)) {
-        score += normalizedTag === recipient.name ? 15 : 5;
+      if (tags.includes(normalize(tag))) {
+        score += normalize(tag) === recipient.name ? 15 : 5;
       }
     }
 
     for (const tag of recipient.avoid) {
-      if (productTags.includes(normalize(tag))) {
-        score -= 12;
-      }
+      if (tags.includes(normalize(tag))) score -= 12;
     }
 
-    const categoryScore = recipient.categories[categoryName];
+    const categoryScore = recipient.categories[category];
 
     if (Number.isFinite(categoryScore)) {
       score += categoryScore;
     }
   }
 
-  // User interest matching
   for (const interest of interests) {
-    let matched = false;
-
-    for (const word of interest.words) {
-      if (containsPhrase(searchable, word)) {
-        matched = true;
-        break;
-      }
+    if (matchesInterest(product, interest)) {
+      score += 30;
     }
-
-    if (!matched) {
-      matched = interest.tags.some(tag =>
-        productTags.includes(normalize(tag))
-      );
-    }
-
-    if (!matched && interest.categories.includes(categoryName)) {
-      matched = true;
-    }
-
-    if (matched) {
-      score += 18;
-    }
-  }
-
-  // Reduce specialized products when no related interest is mentioned.
-  const specialized = [
-    "yoga", "sports", "cricket", "football",
-    "gaming", "workout", "fitness"
-  ];
-
-  const requestedSpecialized = interests.some(interest =>
-    ["fitness", "cricket", "football", "gaming"].includes(interest.name)
-  );
-
-  if (!requestedSpecialized) {
-    for (const word of specialized) {
-      if (containsPhrase(searchable, word)) {
-        score -= 7;
-      }
-    }
-  }
-
-  // Small preference for general-purpose gifts.
-  if (
-    name.includes("mug") ||
-    name.includes("chocolate") ||
-    name.includes("dry fruits") ||
-    name.includes("candle")
-  ) {
-    score += 2;
   }
 
   return score;
+}
+
+function fallbackReason(product, recipient, interests) {
+  if (interests.length) {
+    return `${product.name} matches the requested interest and is within your budget.`;
+  }
+
+  if (recipient) {
+    return `A thoughtful gift option for your ${recipient.name}.`;
+  }
+
+  return "A suitable gift option based on your requirements.";
 }
 
 module.exports = async (req, res) => {
@@ -294,12 +266,6 @@ module.exports = async (req, res) => {
       });
     }
 
-    if (!process.env.GEMINI_API_KEY) {
-      return res.status(500).json({
-        error: "AI service is not configured."
-      });
-    }
-
     if (!Array.isArray(PRODUCTS) || !PRODUCTS.length) {
       return res.status(500).json({
         error: "Product catalog is unavailable."
@@ -310,20 +276,28 @@ module.exports = async (req, res) => {
     const recipient = detectRecipient(message);
     const interests = detectInterests(message);
 
-    const eligibleProducts = PRODUCTS
-      .filter(product => {
-        const price = Number(product.price);
+    let eligibleProducts = PRODUCTS.filter(product => {
+      const price = Number(product.price);
 
-        return Number.isFinite(price) &&
-          (budget === null || price <= budget);
-      })
+      return Number.isFinite(price) &&
+        (budget === null || price <= budget);
+    });
+
+    // If the user mentions interests, keep only products
+    // that genuinely match at least one detected interest.
+    if (interests.length) {
+      eligibleProducts = eligibleProducts.filter(product =>
+        interests.some(interest => matchesInterest(product, interest))
+      );
+    }
+
+    eligibleProducts = eligibleProducts
       .map(product => ({
         ...product,
         recommendationScore: scoreProduct(
           product,
           recipient,
-          interests,
-          message
+          interests
         )
       }))
       .sort((a, b) =>
@@ -333,132 +307,118 @@ module.exports = async (req, res) => {
     if (!eligibleProducts.length) {
       return res.status(200).json({
         picks: [],
-        message: "No products are available within this budget."
+        message: "No relevant products are available within this budget."
       });
     }
 
-    const catalog = eligibleProducts.map(product => ({
+    // Select products deterministically from the catalog.
+    const selectedProducts = eligibleProducts.slice(0, 3);
+
+    const fallbackPicks = selectedProducts.map(product => ({
       id: product.id,
-      name: product.name,
-      price: product.price,
-      category: product.cat || product.category || "",
-      description: product.description || "",
-      tags: product.tags || []
+      reason: fallbackReason(product, recipient, interests)
     }));
 
-    const model =
-      process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{
-              text:
-                SYSTEM +
-                "\nDetected recipient: " +
-                (recipient ? recipient.name : "Not specified") +
-                "\nDetected interests: " +
-                (interests.length
-                  ? interests.map(item => item.name).join(", ")
-                  : "Not specified") +
-                "\nMaximum budget: " +
-                (budget === null ? "Not specified" : "Rs. " + budget) +
-                "\nPrioritize products matching both recipient and interests." +
-                "\nDo not select products merely because they are in the same broad category." +
-                "\nCatalog ordered by relevance:\n" +
-                JSON.stringify(catalog)
-            }]
-          },
-          contents: [{
-            role: "user",
-            parts: [{ text: message }]
-          }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.2
-          }
-        })
-      }
-    );
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Gemini API error:", response.status, errorText);
-
-      return res.status(502).json({
-        error: "AI service is temporarily unavailable."
+    // Gemini is optional: it improves the wording of reasons,
+    // but it cannot change the selected products.
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(200).json({
+        picks: fallbackPicks
       });
     }
 
-    const data = await response.json();
+    try {
+      const model =
+        process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
-    const generatedText =
-      data.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || "")
-        .join("") || "";
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": process.env.GEMINI_API_KEY
+          },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: SYSTEM }]
+            },
+            contents: [{
+              role: "user",
+              parts: [{
+                text:
+                  "User request: " + message +
+                  "\nRecipient: " + (recipient?.name || "Not specified") +
+                  "\nInterests: " +
+                  (interests.map(item => item.name).join(", ") || "Not specified") +
+                  "\nSelected products:\n" +
+                  JSON.stringify(selectedProducts.map(product => ({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    description: product.description
+                  })))
+              }]
+            }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              temperature: 0.2
+            }
+          })
+        }
+      );
 
-    if (!generatedText) {
-      throw new Error("Gemini returned an empty response.");
-    }
-
-    const parsed = JSON.parse(generatedText);
-
-    const eligibleMap = new Map(
-      eligibleProducts.map(product => [
-        Number(product.id),
-        product
-      ])
-    );
-
-    const aiPicks = Array.isArray(parsed.picks)
-      ? parsed.picks
-      : [];
-
-    const aiReasons = new Map();
-
-    for (const item of aiPicks) {
-      const id = Number(item.id);
-
-      if (eligibleMap.has(id) && !aiReasons.has(id)) {
-        aiReasons.set(
-          id,
-          String(item.reason || "A thoughtful gift choice.")
-            .trim()
-            .slice(0, 160)
-        );
+      if (!response.ok) {
+        throw new Error(`Gemini API error: ${response.status}`);
       }
+
+      const data = await response.json();
+
+      const generatedText =
+        data.candidates?.[0]?.content?.parts
+          ?.map(part => part.text || "")
+          .join("") || "";
+
+      const parsed = JSON.parse(generatedText);
+
+      const selectedIds = new Set(
+        selectedProducts.map(product => Number(product.id))
+      );
+
+      const reasons = new Map();
+
+      if (Array.isArray(parsed.picks)) {
+        for (const item of parsed.picks) {
+          const id = Number(item.id);
+
+          if (
+            selectedIds.has(id) &&
+            !reasons.has(id) &&
+            typeof item.reason === "string"
+          ) {
+            reasons.set(
+              id,
+              item.reason.trim().slice(0, 160)
+            );
+          }
+        }
+      }
+
+      const picks = selectedProducts.map(product => ({
+        id: product.id,
+        reason: reasons.get(Number(product.id)) ||
+          fallbackReason(product, recipient, interests)
+      }));
+
+      return res.status(200).json({ picks });
+
+    } catch (aiError) {
+      console.error("GiftGuru AI reason error:", aiError);
+
+      return res.status(200).json({
+        picks: fallbackPicks
+      });
     }
-
-    // Combine AI selections with interest-based catalog ranking.
-    const candidates = eligibleProducts.map(product => {
-      const id = Number(product.id);
-      const aiSelected = aiReasons.has(id);
-
-      return {
-        id,
-        score:
-          product.recommendationScore +
-          (aiSelected ? 2 : 0),
-        reason: aiReasons.get(id) ||
-          "A suitable gift option based on your requirements."
-      };
-    });
-
-    candidates.sort((a, b) => b.score - a.score);
-
-    const picks = candidates.slice(0, 3).map(item => ({
-      id: item.id,
-      reason: item.reason
-    }));
-
-    return res.status(200).json({ picks });
 
   } catch (error) {
     console.error("GiftGuru chat error:", error);
