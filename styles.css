@@ -146,10 +146,64 @@ button{cursor:pointer;border:0;background:none}
 .product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .product-card:hover .product-image img{transform:scale(1.05)}
 .product-badge{position:absolute;top:10px;left:10px;z-index:2;padding:4px 10px;border-radius:999px;background:var(--gold);color:#2b1c00;font-size:.68rem;font-weight:700}
-.wishlist-action{display:inline-grid;place-items:center;color:var(--dark);transition:color .2s}
-.wishlist-action:hover,.wishlist-action.active{color:var(--brown)}
-.wishlist-action.active svg{fill:currentColor}
-.product-card-image .wishlist-action{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.wishlist-action {
+  display: inline-grid;
+  place-items: center;
+  color: #554b46;
+  transition: all .25s ease;
+}
+
+.wishlist-action:hover {
+  color: #e34d68;
+  transform: scale(1.1);
+}
+
+.wishlist-action.active {
+  color: #e33f60;
+}
+
+.wishlist-action.active svg {
+  fill: currentColor;
+  animation: heartPop .3s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(.5); }
+  70% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.product-card-image .wishlist-action {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #f3e2e5;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .96);
+  color: #554b46;
+  box-shadow: 0 5px 16px rgba(40, 20, 25, .12);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.product-card-image .wishlist-action:hover {
+  background: #fff0f3;
+  color: #e34d68;
+  transform: scale(1.08);
+}
+
+.product-card-image .wishlist-action.active {
+  background: #ffe5eb;
+  color: #e33f60;
+  border-color: #f5a3b3;
+}
+
 .product-info{display:flex;flex-direction:column;flex:1;gap:4px;padding:12px}
 .product-category{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-dark)}
 .product-info h3{font-size:.95rem;line-height:1.3;font-weight:600;cursor:pointer}
@@ -177,7 +231,35 @@ button{cursor:pointer;border:0;background:none}
 .price{font-size:1.3rem;font-weight:700;color:var(--sage-dark)}
 .detail-description{font-size:.92rem;color:var(--text)}
 .detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.detail-actions .wishlist-action{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:var(--cream);font-weight:600}
+.detail-actions .wishlist-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid #e9ddd5;
+  border-radius: 999px;
+  background: #fffaf5;
+  color: #554b46;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.detail-actions .wishlist-action:hover {
+  background: #fff0f3;
+  border-color: #f5a3b3;
+  color: #e34d68;
+}
+
+.detail-actions .wishlist-action.active {
+  background: #ffe5eb;
+  border-color: #f5a3b3;
+  color: #e33f60;
+}
+
 @media(min-width:700px){.product-modal{grid-template-columns:1fr 1fr;align-items:center;padding:28px}}
 
 .checkout-modal{width:min(100%,520px)}
