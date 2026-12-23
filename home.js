@@ -54,3 +54,4 @@ sl.onscroll=dots;dots();rail();draw();
 function mark(sel,el){document.querySelectorAll(sel).forEach(x=>x.classList.toggle('active',x==el))}
 mark('.nav>*',$('.nav .all'));mark('.dock>*',$('.dock>a'));
 document.addEventListener('click',e=>{const n=e.target.closest('.nav>*'),d=e.target.closest('.dock>*');if(n)mark('.nav>*',n);if(d)mark('.dock>*',d)});
+$('#d').addEventListener('click',e=>{const d=$('#d');if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
