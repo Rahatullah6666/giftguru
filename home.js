@@ -20,7 +20,7 @@ function openList(t){view=t;const c=t=='cart',l=P.filter(p=>c?cart[p.id]:wish.in
 const rows=l.map(p=>`<div class="line"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pimg(p)}</button><div><b>${p.name}</b><p>${rs(p.price)}</p>${c?`<div class="step"><button onclick="qty(${p.id},-1)" aria-label="Less">−</button>${cart[p.id]}<button onclick="qty(${p.id},1)" aria-label="More">+</button></div>`:`<button class="alt" onclick="qty(${p.id},1)">Add to cart</button>`}</div><button class="x" onclick="${c?`qty(${p.id},-${cart[p.id]})`:`like(${p.id})`}" aria-label="Remove">✕</button></div>`).join('');
 const bar=c&&l.length?`<div class="sum"><p>${sum>3000?'You get free delivery.':'Free delivery on orders above Rs. 3,000.'}</p><progress max="3000" value="${sum}"></progress><h3><span>Subtotal</span><span>${rs(sum)}</span></h3><button class="btn full" onclick="checkout()">Checkout</button></div>`:'';
 modal(`<h2>${c?'Your cart':'Your wishlist'}</h2>${rows||'<div class="empty">Nothing here yet.<br><button class="btn" onclick="$(\'#d\').close();go(\'All\')">Browse gifts</button></div>'}${bar}`,'drawer')}
-function modal(h,k){const d=$('#d');d.className=k;d.innerHTML='<form method="dialog" class="close"><button aria-label="Close">✕</button></form>'+h;if(!d.open)d.showModal()}
+function modal(h,k){const d=$('#d');d.className=k;d.style.transform=d.style.transition='';d.innerHTML='<i class="grab"></i><form method="dialog" class="close"><button aria-label="Close">✕</button></form>'+h;if(!d.open)d.showModal()}
 function tag(t){go('All');$('#s').value=t;draw();$('#shop').scrollIntoView()}
 function pick(w){who=w;cat='All';max=99999;draw();$('#shop').scrollIntoView()}
 $('#fp').onchange=e=>{max=+e.target.value;draw()};$('#fw').onchange=e=>{who=e.target.value;draw()};
@@ -39,7 +39,7 @@ function fill(u){for(const k in u){const e=$('#d .order [name="'+k+'"]');if(e)e.
 function saveUser(e){e.preventDefault();try{localStorage.gg_user=JSON.stringify(Object.fromEntries(new FormData(e.target)));e.target.querySelector('.btn').textContent='Saved'}catch(x){e.target.querySelector('.btn').textContent='Could not save'}}
 function openHash(){const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=='DETAILS')e.open=true}
 onhashchange=openHash;openHash();
-function sheet(t,s,x){view='';modal(`<i class="grab"></i><h2>${t}</h2><p class="sub">${s}</p>${x}`,'drawer menu')}
+function sheet(t,s,x){view='';modal(`<h2>${t}</h2><p class="sub">${s}</p>${x}`,'drawer menu')}
 const count=f=>P.filter(f).length+' gifts';
 function categories(){const E={Tech:'🎧',Fashion:'👜',Home:'🕯️',Books:'📚',Treats:'🍫',Fitness:'🧘'},all=[...new Set(P.map(p=>p.cat))];
 sheet('Categories','What are you looking for?',`<div class="tiles">${all.map(x=>`<button onclick="$('#d').close();go('${x}')"><i>${E[x]||'🎁'}</i><b>${x}</b><small>${count(p=>p.cat==x)}</small></button>`).join('')}</div><button class="btn full" onclick="$('#d').close();go('All')">View all ${P.length} gifts</button>`)}
@@ -55,3 +55,8 @@ function mark(sel,el){document.querySelectorAll(sel).forEach(x=>x.classList.togg
 mark('.nav>*',$('.nav .all'));mark('.dock>*',$('.dock>a'));
 document.addEventListener('click',e=>{const n=e.target.closest('.nav>*'),d=e.target.closest('.dock>*');if(n)mark('.nav>*',n);if(d)mark('.dock>*',d)});
 $('#d').addEventListener('click',e=>{const d=$('#d');if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+(()=>{const d=$('#d');let y=null,dy=0;
+d.addEventListener('touchstart',e=>{y=innerWidth<=640&&d.scrollTop<=0&&e.touches.length==1&&!e.target.closest('input,textarea,select')?e.touches[0].clientY:null;dy=0},{passive:true});
+d.addEventListener('touchmove',e=>{if(y===null)return;const m=e.touches[0].clientY-y;if(m<=0&&!dy){y=null;return}dy=Math.max(0,m);e.preventDefault();d.style.transition='none';d.style.transform=`translateY(${dy}px)`},{passive:false});
+const end=()=>{if(y===null)return;y=null;d.style.transition='transform .2s';if(dy>90){d.style.transform='translateY(100%)';setTimeout(()=>{d.close();d.style.transform=d.style.transition=''},200)}else d.style.transform=''};
+d.addEventListener('touchend',end);d.addEventListener('touchcancel',end)})();
