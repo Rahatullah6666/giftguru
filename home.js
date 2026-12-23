@@ -60,3 +60,11 @@ d.addEventListener('touchstart',e=>{y=innerWidth<=640&&d.scrollTop<=0&&e.touches
 d.addEventListener('touchmove',e=>{if(y===null)return;const m=e.touches[0].clientY-y;if(m<=0&&!dy){y=null;return}dy=Math.max(0,m);e.preventDefault();d.style.transition='none';d.style.transform=`translateY(${dy}px)`},{passive:false});
 const end=()=>{if(y===null)return;y=null;d.style.transition='transform .2s';if(dy>90){d.style.transform='translateY(100%)';setTimeout(()=>{d.close();d.style.transform=d.style.transition=''},200)}else d.style.transform=''};
 d.addEventListener('touchend',end);d.addEventListener('touchcancel',end)})();
+(()=>{if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const seen=new Set(),key=el=>el.parentElement.className+el.textContent;
+const io=new IntersectionObserver(list=>{let i=0;list.forEach(x=>{const el=x.target,first=!el.dataset.r;el.dataset.r=1;
+if(!x.isIntersecting)return;const k=key(el);if(first&&seen.has(k))return;seen.add(k);
+const from=x.boundingClientRect.top<innerHeight/2?-45:45;
+el.animate([{opacity:0,transform:`translateY(${from}px) scale(.96)`},{opacity:1,transform:'none'}],{duration:600,delay:Math.min(i++,3)*80,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})},{threshold:0,rootMargin:`-${$('header').offsetHeight}px 0px -70px 0px`});
+const watched=new WeakSet(),scan=()=>document.querySelectorAll('.perks,main>h2,.card,.banners button,.faqs details,.news,.foot>div').forEach(el=>{if(!watched.has(el)){watched.add(el);io.observe(el)}});
+scan();['#grid','#rail'].forEach(s=>new MutationObserver(scan).observe($(s),{childList:true}))})();
