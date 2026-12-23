@@ -122,3 +122,14 @@ dialog.menu{background:var(--bg);padding:22px}.menu h2{margin:0;font-size:28px;c
 @media(max-width:640px){dialog.menu{height:fit-content;padding-bottom:calc(26px + env(safe-area-inset-bottom))}}
 @media(max-width:640px){dialog .grab{display:block;width:48px;height:5px;border-radius:5px;background:#c9cec1;margin:-10px auto 8px}dialog{overscroll-behavior:contain}}
 dialog[open]::backdrop{animation:dim .35s ease}@keyframes dim{from{opacity:0}}@media(prefers-reduced-motion:reduce){dialog[open]::backdrop{animation:none}}.slide{overflow:hidden}
+#fp{display:none}.fbtn{padding:9px 20px;font-size:13px}.vbtn{display:none}
+.grid .pic,.rail .pic{aspect-ratio:4/5}.add{width:auto;height:36px;border-radius:30px;padding:0 13px;font-size:15px;font-weight:600}.add:after{content:" Add";font-size:12.5px}
+.chk{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--g)}.chk small{color:var(--mute)}.ff h4{margin:18px 0 4px;text-transform:uppercase;letter-spacing:.5px}.ff .full{position:sticky;bottom:0}
+@media(max-width:640px){.vbtn{display:inline-block}.grid.one{grid-template-columns:1fr}
+.slide{min-height:205px}.slide:before{background:linear-gradient(90deg,#0c241bcc 30%,#0c241b00)}
+.acts button[aria-label=Account],.acts button:last-child{display:none}
+.dock{left:0;right:0;bottom:0;border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -6px 24px #143d2e1f;padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+.dock>*{min-width:62px;color:#66706a;position:relative;border-radius:20px}.dock>.active{background:var(--g);color:#fff}
+.dock b{position:absolute;top:2px;right:8px;background:#e4574a;color:#fff;border-radius:20px;min-width:18px;font-size:10px;line-height:18px}}
+dialog h2{margin-top:0}.heart:not(.on){color:#b9c1b5}
+@media(max-width:640px){.dock>button,.dock>a{color:#66706a}.dock>.active{color:#fff}}
