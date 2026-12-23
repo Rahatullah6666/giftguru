@@ -39,11 +39,13 @@ function fill(u){for(const k in u){const e=$('#d .order [name="'+k+'"]');if(e)e.
 function saveUser(e){e.preventDefault();try{localStorage.gg_user=JSON.stringify(Object.fromEntries(new FormData(e.target)));e.target.querySelector('.btn').textContent='Saved'}catch(x){e.target.querySelector('.btn').textContent='Could not save'}}
 function openHash(){const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=='DETAILS')e.open=true}
 onhashchange=openHash;openHash();
-function sheet(t,x){view='';modal(`<h2>${t}</h2><div class="opts">${x}</div>`,'drawer')}
-function categories(){sheet('Categories',['All',...new Set(P.map(p=>p.cat))].map(c=>`<button class="alt" onclick="$('#d').close();go('${c}')">${c}</button>`).join(''))}
-function budget(){sheet('Shop by budget',[1500,2500,3500,99999].map(n=>`<button class="alt" onclick="pickBudget(${n})">${n<99999?'Up to '+rs(n):'Any price'}</button>`).join(''))}
+function sheet(t,s,x){view='';modal(`<i class="grab"></i><h2>${t}</h2><p class="sub">${s}</p>${x}`,'drawer menu')}
+const count=f=>P.filter(f).length+' gifts';
+function categories(){const E={Tech:'🎧',Fashion:'👜',Home:'🕯️',Books:'📚',Treats:'🍫',Fitness:'🧘'},all=[...new Set(P.map(p=>p.cat))];
+sheet('Categories','What are you looking for?',`<div class="tiles">${all.map(x=>`<button onclick="$('#d').close();go('${x}')"><i>${E[x]||'🎁'}</i><b>${x}</b><small>${count(p=>p.cat==x)}</small></button>`).join('')}</div><button class="btn full" onclick="$('#d').close();go('All')">View all ${P.length} gifts</button>`)}
+function budget(){sheet('Your budget','Pick a price range and see matching gifts.',`<div class="tiles two">${[1500,2500,3500,99999].map(n=>`<button onclick="pickBudget(${n})"><small>${n<99999?'Up to':'No limit'}</small><b>${n<99999?rs(n):'Any price'}</b><small>${count(p=>p.price<=n)}</small></button>`).join('')}</div>`)}
 function pickBudget(n){$('#d').close();go('All');max=n;draw()}
-function helpBox(){sheet('Help',[['faq','Common questions'],['returns','Returns'],['privacy','Privacy'],['contact','Contact us']].map(([i,t])=>`<button class="alt" onclick="goTo('${i}')">${t}</button>`).join(''))}
+function helpBox(){sheet('Help centre','How can we help you?',`<div class="list">${[['faq','💬','Common questions','Delivery, payment and wrapping'],['returns','↩️','Returns','Returns and exchanges'],['privacy','🔒','Privacy','How your details are kept'],['contact','📞','Contact us','WhatsApp and email']].map(([i,e,t,s])=>`<button onclick="goTo('${i}')"><i>${e}</i><span><b>${t}</b><small>${s}</small></span><em>›</em></button>`).join('')}</div><a class="btn full chat" href="https://wa.me/923417764028" target="_blank" rel="noopener">Chat on WhatsApp</a>`)}
 function goTo(i){$('#d').close();const e=document.getElementById(i);if(e.tagName=='DETAILS')e.open=true;e.scrollIntoView()}
 function go(c){cat=c;who='';max=99999;$('#s').value='';draw();$('#shop').scrollIntoView()}
 function rail(){$('#rail').innerHTML=[2,19,13,5,8,15,4,18].map(i=>P.find(p=>p.id==i)).map(p=>`<article class="card"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pic(p)}</button><h3>${p.name}</h3><small>${p.cat}</small><div class="row"><b>${rs(p.price)}</b><button class="add" onclick="qty(${p.id},1)" aria-label="Add to cart">+</button></div></article>`).join('')}
