@@ -20,7 +20,7 @@ function openList(t){view=t;const c=t=='cart',l=P.filter(p=>c?cart[p.id]:wish.in
 const rows=l.map(p=>`<div class="line"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pimg(p)}</button><div><b>${p.name}</b><p>${rs(p.price)}</p>${c?`<div class="step"><button onclick="qty(${p.id},-1)" aria-label="Less">−</button>${cart[p.id]}<button onclick="qty(${p.id},1)" aria-label="More">+</button></div>`:`<button class="alt" onclick="qty(${p.id},1)">Add to cart</button>`}</div><button class="x" onclick="${c?`qty(${p.id},-${cart[p.id]})`:`like(${p.id})`}" aria-label="Remove">✕</button></div>`).join('');
 const bar=c&&l.length?`<div class="sum"><p>${sum>3000?'You get free delivery.':'Free delivery on orders above Rs. 3,000.'}</p><progress max="3000" value="${sum}"></progress><h3><span>Subtotal</span><span>${rs(sum)}</span></h3><button class="btn full" onclick="checkout()">Checkout</button></div>`:'';
 modal(`<h2>${c?'Your cart':'Your wishlist'}</h2>${rows||'<div class="empty">Nothing here yet.<br><button class="btn" onclick="$(\'#d\').close();go(\'All\')">Browse gifts</button></div>'}${bar}`,'drawer')}
-function modal(h,k){const d=$('#d');d.className=k;d.style.transform=d.style.transition='';d.innerHTML='<i class="grab"></i><form method="dialog" class="close"><button aria-label="Close">✕</button></form>'+h;if(!d.open)d.showModal()}
+function modal(h,k){const d=$('#d');const fresh=!d.open||d.className!==k;d.className=k;d.style.transform=d.style.transition='';d.innerHTML='<i class="grab"></i><form method="dialog" class="close"><button aria-label="Close">✕</button></form>'+h;if(!d.open)d.showModal();if(fresh)rise(d)}
 function tag(t){go('All');$('#s').value=t;draw();$('#shop').scrollIntoView()}
 function pick(w){who=w;cat='All';max=99999;draw();$('#shop').scrollIntoView()}
 $('#fp').onchange=e=>{max=+e.target.value;draw()};$('#fw').onchange=e=>{who=e.target.value;draw()};
@@ -68,3 +68,8 @@ const from=x.boundingClientRect.top<innerHeight/2?-45:45;
 el.animate([{opacity:0,transform:`translateY(${from}px) scale(.96)`},{opacity:1,transform:'none'}],{duration:600,delay:Math.min(i++,3)*80,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})},{threshold:0,rootMargin:`-${$('header').offsetHeight}px 0px -70px 0px`});
 const watched=new WeakSet(),scan=()=>document.querySelectorAll('.perks,main>h2,.card,.banners button,.faqs details,.news,.foot>div').forEach(el=>{if(!watched.has(el)){watched.add(el);io.observe(el)}});
 scan();['#grid','#rail'].forEach(s=>new MutationObserver(scan).observe($(s),{childList:true}))})();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ease='cubic-bezier(.2,.8,.2,1)';
+function pop(el,from,delay=0,time=500){el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:time,delay,easing:ease,fill:'backwards'})}
+function rise(d){if(calm)return;const side=d.className.includes('drawer')&&innerWidth>640;pop(d,side?'translateX(80px)':'translateY(90px)',0,420);
+d.querySelectorAll('h2,.sub,.tiles button,.list button,.line,.pv>*,.order>*,.rel button,.menu .full,.sum,.empty').forEach((el,i)=>pop(el,'translateY(28px) scale(.96)',100+Math.min(i,9)*55))}
+if(!calm&&'IntersectionObserver'in window){const so=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;const s=x.target,img=s.querySelector('img');if(img)pop(img,'scale(1.15)',0,900);s.querySelectorAll('div>*').forEach((el,i)=>pop(el,'translateY(30px)',120+i*110,600))}),{threshold:.6});document.querySelectorAll('.slide').forEach(s=>so.observe(s))}

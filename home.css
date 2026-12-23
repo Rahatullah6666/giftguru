@@ -117,7 +117,8 @@ dialog.menu{background:var(--bg);padding:22px}.menu h2{margin:0;font-size:28px;c
 .list{background:#fff;border-radius:20px;border:1px solid #e4e7de;overflow:hidden}.list button{display:flex;align-items:center;gap:14px;width:100%;padding:14px;text-align:left;border-bottom:1px solid #eef0ea}.list button:last-child{border:0}
 .list i{font:20px/1 system-ui;width:44px;height:44px;border-radius:14px;background:var(--tint);display:grid;place-items:center}.list span{flex:1;display:grid}.list small{color:var(--mute);font-size:12px}.list em{font:normal 24px system-ui;color:var(--mute)}
 .menu .full{margin-top:16px;text-align:center}.menu .chat{background:#1f8f4e}
-@media(max-width:640px){dialog.menu{border-radius:30px 30px 0 0;animation:up .25s ease}.grab{display:block;width:44px;height:5px;border-radius:5px;background:#c9cec1;margin:-10px auto 6px}}
+@media(max-width:640px){dialog.menu{border-radius:30px 30px 0 0;}.grab{display:block;width:44px;height:5px;border-radius:5px;background:#c9cec1;margin:-10px auto 6px}}
 @keyframes up{from{transform:translateY(40px);opacity:0}}@media(prefers-reduced-motion:reduce){dialog.menu{animation:none!important}}
 @media(max-width:640px){dialog.menu{height:fit-content;padding-bottom:calc(26px + env(safe-area-inset-bottom))}}
 @media(max-width:640px){dialog .grab{display:block;width:48px;height:5px;border-radius:5px;background:#c9cec1;margin:-10px auto 8px}dialog{overscroll-behavior:contain}}
+dialog[open]::backdrop{animation:dim .35s ease}@keyframes dim{from{opacity:0}}@media(prefers-reduced-motion:reduce){dialog[open]::backdrop{animation:none}}.slide{overflow:hidden}
