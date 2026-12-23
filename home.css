@@ -164,3 +164,8 @@ dialog .line .step{display:inline-flex;align-items:center;gap:0;border:0;border-
 .line .step button{width:34px;height:34px;border-radius:50%;background:#fff;font-size:19px;box-shadow:0 2px 6px #0001;margin:0 8px;transition:transform .1s,background .2s}
 .line .step button:first-child{margin-left:0}.line .step button:last-child{margin-right:0}
 .line .step button:active,.qt button:active{background:var(--g);color:#fff;transform:scale(.92)}
+.rail .row b{white-space:nowrap}
+@media(max-width:640px){.rail{gap:10px}.rail .card{flex-basis:43%}.rail .row{flex-direction:column;align-items:stretch;margin:auto 0 0}.rail .row b{margin:0 4px}.rail .add{width:100%}}
+.about{margin-top:14px;padding:16px;background:#f7f8f3;border-radius:18px}.about h4{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--g);margin-bottom:6px}.about p{font-size:14px;line-height:1.7;color:#465049}.about p+h4{margin-top:14px}
+.for{display:flex;flex-wrap:wrap;gap:6px}.for span{background:#fff;border:1px solid #e1e5da;border-radius:30px;padding:4px 12px;font-size:12px;font-weight:600}
+.info{list-style:none;margin-top:16px;border:1px solid #e8eae3;border-radius:18px;padding:4px 14px}.info li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:13px;font-weight:600;border-bottom:1px solid #eef0ea}.info li:last-child{border:0}.info i{font:18px system-ui}
