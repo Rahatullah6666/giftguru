@@ -18,7 +18,9 @@
       "brother",
       "personal growth",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "Black"
   },
   {
     "id": 2,
@@ -38,7 +40,9 @@
       "wife",
       "friend",
       "birthday"
-    ]
+    ],
+    "stock": true,
+    "color": "White"
   },
   {
     "id": 3,
@@ -59,7 +63,9 @@
       "husband",
       "entertainment",
       "birthday"
-    ]
+    ],
+    "stock": true,
+    "color": "Brown"
   },
   {
     "id": 4,
@@ -84,7 +90,9 @@
       "anniversary",
       "eid",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "Blue"
   },
   {
     "id": 5,
@@ -109,7 +117,9 @@
       "sweet surprise",
       "eid",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "Green"
   },
   {
     "id": 6,
@@ -131,7 +141,9 @@
       "friend",
       "cricket lover",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "Pink"
   },
   {
     "id": 7,
@@ -155,7 +167,9 @@
       "festive",
       "healthy gift",
       "eid"
-    ]
+    ],
+    "stock": true,
+    "color": "Black"
   },
   {
     "id": 8,
@@ -177,7 +191,9 @@
       "brother",
       "friend",
       "traveller"
-    ]
+    ],
+    "stock": true,
+    "color": "White"
   },
   {
     "id": 9,
@@ -199,7 +215,9 @@
       "friend",
       "athlete",
       "workout"
-    ]
+    ],
+    "stock": true,
+    "color": "Brown"
   },
   {
     "id": 10,
@@ -219,7 +237,9 @@
       "student",
       "football lover",
       "outdoor"
-    ]
+    ],
+    "stock": true,
+    "color": "Blue"
   },
   {
     "id": 11,
@@ -243,7 +263,9 @@
       "birthday",
       "eid",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "Green"
   },
   {
     "id": 12,
@@ -265,7 +287,9 @@
       "writer",
       "education",
       "affordable"
-    ]
+    ],
+    "stock": true,
+    "color": "Pink"
   },
   {
     "id": 13,
@@ -291,7 +315,9 @@
       "elegant",
       "eid",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "Black"
   },
   {
     "id": 14,
@@ -314,7 +340,9 @@
       "student",
       "technology",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "White"
   },
   {
     "id": 15,
@@ -340,7 +368,9 @@
       "relaxation",
       "eid",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "Brown"
   },
   {
     "id": 16,
@@ -364,7 +394,9 @@
       "gadgets",
       "eid",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "Blue"
   },
   {
     "id": 17,
@@ -385,7 +417,9 @@
       "education",
       "work",
       "reading"
-    ]
+    ],
+    "stock": true,
+    "color": "Green"
   },
   {
     "id": 18,
@@ -409,7 +443,9 @@
       "birthday",
       "stylish",
       "eid"
-    ]
+    ],
+    "stock": true,
+    "color": "Pink"
   },
   {
     "id": 19,
@@ -431,7 +467,9 @@
       "student",
       "friend",
       "music lover"
-    ]
+    ],
+    "stock": true,
+    "color": "Black"
   },
   {
     "id": 20,
@@ -454,6 +492,8 @@
       "gym",
       "yoga lover",
       "parents"
-    ]
+    ],
+    "stock": true,
+    "color": "White"
   }
 ]
