@@ -169,3 +169,6 @@ dialog .line .step{display:inline-flex;align-items:center;gap:0;border:0;border-
 .about{margin-top:14px;padding:16px;background:#f7f8f3;border-radius:18px}.about h4{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--g);margin-bottom:6px}.about p{font-size:14px;line-height:1.7;color:#465049}.about p+h4{margin-top:14px}
 .for{display:flex;flex-wrap:wrap;gap:6px}.for span{background:#fff;border:1px solid #e1e5da;border-radius:30px;padding:4px 12px;font-size:12px;font-weight:600}
 .info{list-style:none;margin-top:16px;border:1px solid #e8eae3;border-radius:18px;padding:4px 14px}.info li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:13px;font-weight:600;border-bottom:1px solid #eef0ea}.info li:last-child{border:0}.info i{font:18px system-ui}
+.card{transition:scale .2s ease-out,box-shadow .2s}
+@media(max-width:640px){.rail{scroll-snap-type:x mandatory;padding:14px 25% 18px;margin-inline:-16px;gap:6px}.rail .card{flex-basis:100%;scroll-snap-align:center}}
+.row{flex-wrap:wrap}.row b{white-space:nowrap}

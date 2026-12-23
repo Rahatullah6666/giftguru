@@ -112,3 +112,13 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sbox,.dock'))$('#su
 function step(n){const i=$('#n');i.value=Math.min(20,Math.max(1,+i.value+n))}
 
 function forWho(p){const L={wife:'Wife',husband:'Husband',mother:'Mother',father:'Father',friend:'Friend',brother:'Brother',student:'Students',birthday:'Birthday',anniversary:'Anniversary',eid:'Eid'},l=(p.tags||[]).filter(t=>L[t]);return l.length?`<h4>Perfect for</h4><div class="for">${l.map(t=>`<span>${L[t]}</span>`).join('')}</div>`:''}
+const addOnce0=addOnce;addOnce=(id,n)=>{addOnce0(id,n);sync()};
+(()=>{const r=$('#rail');new MutationObserver(sync).observe(r,{childList:true});sync();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let wait=false;const set=(el,d)=>el.style.scale=(1.03-Math.min(d,1)*.14).toFixed(3);
+function focusCards(){wait=false;const b=r.getBoundingClientRect(),mid=b.left+b.width/2,small=innerWidth<=640;
+r.querySelectorAll('.card').forEach(el=>{const c=el.getBoundingClientRect();if(small)set(el,Math.abs(c.left+c.width/2-mid)/(c.width));else el.style.scale=''});
+document.querySelectorAll('#grid .card').forEach(el=>{const c=el.getBoundingClientRect(),d=Math.abs(c.top+c.height/2-innerHeight/2);set(el,Math.max(0,d-c.height*.3)/(innerHeight*.4))})}
+const ask=()=>{if(!wait){wait=true;requestAnimationFrame(focusCards)}};
+addEventListener('scroll',ask,{passive:true});r.addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+['#grid','#rail'].forEach(s=>new MutationObserver(ask).observe($(s),{childList:true}));ask()})();
