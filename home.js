@@ -25,12 +25,12 @@ function modal(h,k){const d=$('#d');const fresh=!d.open||d.className!==k;d.class
 function tag(t){go('All');$('#s').value=t;draw();$('#shop').scrollIntoView()}
 function pick(w){who=w;cat='All';max=99999;draw();$('#shop').scrollIntoView()}
 $('#fp').onchange=e=>{max=+e.target.value;draw()};$('#fw').onchange=e=>{who=e.target.value;draw()};
-$('#s').oninput=()=>{cat='All';who='';max=99999;draw();suggest()};$('#sort').onchange=draw;
+$('#s').oninput=()=>{F={r:[],c:[],k:[],s:false,m:0};cat='All';who='';max=99999;draw();suggest()};$('#sort').onchange=draw;
 const SYN={ghari:'watch',kitab:'book',kitaab:'book',khushbu:'perfume',itar:'perfume',attar:'perfume',batwa:'wallet',basta:'backpack',bag:'backpack',chasma:'sunglasses',ainak:'sunglasses',mombatti:'candle',meetha:'chocolate',bottal:'bottle',headphone:'earbuds',headphones:'earbuds',ammi:'mother',abbu:'father',dost:'friend',biwi:'wife',shohar:'husband'};
 const SKIP='for the a ke ka ki liye gift gifts under below tak se kam rs rupees'.split(' ');
 function near(a,b){const m=a.length>6?2:a.length>3?1:0;if(Math.abs(a.length-b.length)>m)return false;let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let d=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(t+1,r[j-1]+1,d+(a[i-1]!=b[j-1]));d=t}}return r[b.length]<=m}
-function parse(q){let lim=Infinity;q=q.replace(/,/g,'').replace(/\d{3,}/,n=>{lim=+n;return ''});return{lim,w:q.split(/[^a-z]+/).filter(x=>x&&!SKIP.includes(x)).map(x=>SYN[x]||x)}}
-const hit=(t,x)=>t.toLowerCase().split(/[^a-z]+/).some(v=>v==x||v==x+'s'||x==v+'s'||(x.length>2&&v.startsWith(x))||near(x,v));
+function parse(q){let lim=Infinity;q=q.replace(/,/g,'').replace(/\d{3,}/,n=>{lim=+n;return ''});return{lim,w:q.split(/[^a-z]+/).filter(x=>x&&!SKIP.includes(x)&&!(x.length>1&&'gifts'.startsWith(x))).map(x=>SYN[x]||x)}}
+const hit=(t,x)=>t.toLowerCase().split(/[^a-z]+/).some(v=>v==x||v==x+'s'||x==v+'s'||v.startsWith(x)||near(x,v));
 function found(p,q){const s=parse(q);return p.price<=s.lim&&s.w.every(x=>hit(p.name+' '+p.cat+' '+p.tags.join(' '),x))}
 function score(p,q){return parse(q).w.filter(x=>hit(p.name,x)).length}
 function checkout(){view='';modal(`<h2>Delivery details</h2><form class="order" onsubmit="send(event)"><input name="n" required placeholder="Full name" aria-label="Full name"><input name="p" type="tel" required pattern="[0-9+ -]{10,15}" placeholder="Phone number" aria-label="Phone number"><input name="c" required placeholder="City" aria-label="City"><textarea name="a" required rows="3" placeholder="Full address" aria-label="Address"></textarea><p class="note">Payment: cash on delivery. Delivery is free above Rs. 3,000; for smaller orders we confirm the charge on WhatsApp.</p><button class="btn full">Send order on WhatsApp</button></form>`,'drawer');fill(get('gg_user',{}))}
@@ -101,7 +101,7 @@ $('#sort').addEventListener('change',e=>e.target.blur());
 ["tag('father')","tag('brother')","tag('fitness')"].forEach((a,i)=>{const b=[...document.querySelectorAll('.banners button')].slice(-3)[i],p=P.find(x=>x.name.toLowerCase().includes(['wallet','board','yoga'][i]));if(!b||!p)return;b.classList.add('pb');const m=document.createElement('img');m.src=p.image;m.alt=p.name;m.loading='lazy';m.onerror=()=>m.remove();b.prepend(m);b.querySelector('i')?.remove()});
 fetch('products.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{if(!Array.isArray(list)||!list.length)return;const old=Object.fromEntries(P.map(p=>[p.id,p]));
 const all=list.map(p=>{const o=old[p.id]||{};return{emoji:'🎁',description:'',stock:true,...o,...p,tags:'stock' in p?p.tags||[]:[...new Set([...(o.tags||[]),...(p.tags||[])])]}});P.splice(0,P.length,...all);draw();rail()}).catch(()=>{});
-function suggest(){const q=$('#s').value.toLowerCase().trim(),box=$('#sug');if(q.length<2){box.hidden=true;return}
+function suggest(){const q=$('#s').value.toLowerCase().trim(),box=$('#sug');if(!q){box.hidden=true;return}
 const l=P.filter(p=>found(p,q)||p.name.toLowerCase().split(' ').some(w=>w.startsWith(q))).sort((a,b)=>score(b,q)-score(a,q));
 box.innerHTML=l.length?l.slice(0,5).map(p=>`<button onclick="pickSug(${p.id})">${pimg(p)}<span><b>${p.name}</b><small>${p.cat}</small></span><em>${rs(p.price)}</em></button>`).join('')+`<button class="all" onclick="results()">See all ${l.length} results</button>`:'<p>No products found. Try another word.</p>';box.hidden=false}
 function pickSug(id){$('#sug').hidden=true;$('#s').blur();show(id)}
