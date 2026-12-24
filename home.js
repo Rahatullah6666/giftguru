@@ -203,3 +203,6 @@ const p=P.find(x=>x.name.toLowerCase().includes('speaker'))||P[0];$('.slide div'
 $('.slide h1').innerHTML='Thoughtful<br>gift edit';$('.slide div p').textContent='Free wrapping on every gift';$('.slide .btn').innerHTML='Shop now →';$('.slide .tagx').textContent='New collection';
 const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\').scrollIntoView()">See all</button>';
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
+/* every panel: back button, centred title; filters get "Reset all" on top */
+const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v13</span>');
