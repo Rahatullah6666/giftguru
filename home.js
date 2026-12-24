@@ -65,14 +65,6 @@ d.addEventListener('touchstart',e=>{y=innerWidth<=640&&d.scrollTop<=0&&e.touches
 d.addEventListener('touchmove',e=>{if(y===null)return;const m=e.touches[0].clientY-y;if(m<=0&&!dy){y=null;return}dy=Math.max(0,m);e.preventDefault();d.style.transition='none';d.style.transform=`translateY(${dy}px)`},{passive:false});
 const end=()=>{if(y===null)return;y=null;d.style.transition='transform .2s';if(dy>90){d.style.transform='translateY(100%)';setTimeout(()=>{d.close();d.style.transform=d.style.transition=''},200)}else d.style.transform=''};
 d.addEventListener('touchend',end);d.addEventListener('touchcancel',end)})();
-(()=>{if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const seen=new Set(),key=el=>el.parentElement.className+el.textContent;
-const io=new IntersectionObserver(list=>{let i=0;list.forEach(x=>{const el=x.target,first=!el.dataset.r;el.dataset.r=1;
-if(!x.isIntersecting)return;const k=key(el);if(first&&seen.has(k))return;seen.add(k);
-if(x.boundingClientRect.top<innerHeight/2)return;
-el.animate([{opacity:.35,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i++,2)*45,easing:'ease-out',fill:'backwards'})})},{threshold:0,rootMargin:`0px 0px -70px 0px`});
-const watched=new WeakSet(),scan=()=>document.querySelectorAll('.perks,main>h2,.card,.banners button,.faqs details,.news,.foot>div').forEach(el=>{if(!watched.has(el)){watched.add(el);io.observe(el)}});
-scan();['#grid','#rail'].forEach(s=>new MutationObserver(scan).observe($(s),{childList:true}))})();
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,ease='cubic-bezier(.2,.8,.2,1)';
 function pop(el,from,delay=0,time=500){el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:time,delay,easing:ease,fill:'backwards'})}
 function rise(d){if(calm)return;const side=d.className.includes('drawer')&&innerWidth>640;pop(d,side?'translateX(80px)':'translateY(90px)',0,420);
@@ -114,14 +106,7 @@ function step(n){const i=$('#n');i.value=Math.min(20,Math.max(1,+i.value+n))}
 function forWho(p){const L={wife:'Wife',husband:'Husband',mother:'Mother',father:'Father',friend:'Friend',brother:'Brother',student:'Students',birthday:'Birthday',anniversary:'Anniversary',eid:'Eid'},l=(p.tags||[]).filter(t=>L[t]);return l.length?`<h4>Perfect for</h4><div class="for">${l.map(t=>`<span>${L[t]}</span>`).join('')}</div>`:''}
 const addOnce0=addOnce;addOnce=(id,n)=>{addOnce0(id,n);sync()};
 (()=>{const r=$('#rail');new MutationObserver(sync).observe(r,{childList:true});sync();
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-let wait=false;const set=(el,d)=>el.style.scale=(1.03-Math.min(d,1)*.14).toFixed(3);
-function focusCards(){wait=false;const b=r.getBoundingClientRect(),mid=b.left+b.width/2,small=innerWidth<=640;
-r.querySelectorAll('.card').forEach(el=>{const c=el.getBoundingClientRect();if(small)set(el,Math.abs(c.left+c.width/2-mid)/(c.width));else el.style.scale=''});
-document.querySelectorAll('#grid .card').forEach(el=>{const c=el.getBoundingClientRect(),d=Math.abs(c.top+c.height/2-innerHeight/2);set(el,Math.max(0,d-c.height*.3)/(innerHeight*.4))})}
-const ask=()=>{if(!wait){wait=true;requestAnimationFrame(focusCards)}};
-addEventListener('scroll',ask,{passive:true});r.addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
-['#grid','#rail'].forEach(s=>new MutationObserver(ask).observe($(s),{childList:true}));ask()})();
+})();
 (()=>{const E={Tech:'🎧',Fashion:'👜',Home:'🕯️',Books:'📚',Treats:'🍫',Fitness:'🧘'};
 const u=get('gg_user',{}),h=new Date().getHours(),hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
 const g=document.createElement('div');g.className='greet';g.innerHTML='<i></i><p><small></small><b>Find the perfect gift</b></p>';
@@ -129,7 +114,7 @@ g.querySelector('i').textContent=(u.f||'G')[0].toUpperCase();g.querySelector('sm
 $('.sbox').insertAdjacentHTML('beforeend','<button class="sf" onclick="filters()" aria-label="Filters"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h9m4 0h3M4 16h3m4 0h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button>');
 document.querySelectorAll('.slide>div').forEach(d=>d.insertAdjacentHTML('afterbegin','<span class="tagx">Gift collection</span>'));
 const c=document.createElement('div');c.className='rounds';$('#dots').after(c);
-window.rounds=()=>{c.innerHTML='<button class="allc" onclick="go(\'All\');$(\'#shop\').scrollIntoView()"><i>▦</i>All</button>'+[...new Set(P.map(p=>p.cat))].map(x=>{const p=P.find(y=>y.cat==x);return `<button onclick="go('${x}')"><i><span>${E[x]||'🎁'}</span><img src="${p.image}" alt="" onerror="this.remove()"></i>${x}</button>`}).join('')};rounds();
+const CAT={Tech:3394650,Home:6683024,Fashion:15763948};window.rounds=()=>{c.innerHTML='<button class="allc" onclick="go(\'All\');$(\'#shop\').scrollIntoView()"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg></i>All</button>'+[...new Set(P.map(p=>p.cat))].map(x=>{const p=P.find(y=>y.cat==x);return `<button onclick="go('${x}')"><i><span>${E[x]||'🎁'}</span><img src="${CAT[x]?`https://images.pexels.com/photos/${CAT[x]}/pexels-photo-${CAT[x]}.jpeg?auto=compress&cs=tinysrgb&w=240`:p.image}" data-own="${p.image}" alt="" onerror="if(this.dataset.own){this.src=this.dataset.own;delete this.dataset.own}else this.remove()"></i>${x}</button>`}).join('')};rounds();
 new MutationObserver(rounds).observe($('#rail'),{childList:true})})();
 /* filter: pills, two-sided price slider, live result count */
 const passF0=passF;passF=p=>passF0(p)&&(!F.l||p.price>=F.l);
@@ -205,4 +190,9 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v13</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v14</span>');
+/* category circles: four-dot "All" icon and the best photo of each category */
+const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
+const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
+function roundPics(){const box=$('.rounds'),a=box.querySelector('.allc i');if(a&&!a.querySelector('svg'))a.innerHTML=FOUR;box.querySelectorAll('button:not(.allc)').forEach(btn=>{const cat=btn.textContent.replace(/[^A-Za-z& ]/g,'').trim(),p=P.find(p=>p.cat==cat&&p.name.toLowerCase().includes(BEST[cat]))||P.find(p=>p.cat==cat),m=btn.querySelector('img'),src=p&&(p.local||p.image);if(m&&src&&m.getAttribute('src')!=src)m.src=src})}
+new MutationObserver(roundPics).observe($('.rounds'),{childList:true});roundPics();

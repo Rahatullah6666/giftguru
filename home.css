@@ -242,3 +242,15 @@ dialog .line,.box,.tiles button,.list,.about,.info,.tot,.qt,.acc form,.rel butto
 .tot,.sw,.pills,.acc form{padding:14px}.qt{padding:10px 14px}.line .x,.opt,.fp span{background:#ffffffb8}.fp input:checked+span{background:var(--g)}
 .apply,.sum{background:transparent}.apply{backdrop-filter:blur(10px)}
 dialog .btn{box-shadow:0 10px 24px #143d2e40}
+/* smaller cart badge, shorter promo banners */
+.gb b,.gp b{min-width:15px;height:15px;line-height:15px;padding:0 3px;font-size:9px;font-weight:700;border:0;text-align:center}.gb b{top:-2px;right:-2px;box-shadow:0 0 0 2px #fff}
+@media(max-width:640px){.app .slide{min-height:184px}.app .slide div{padding:12px 16px;max-width:72%}.app .slide h1,.app .slide h2{font-size:20px}.app .tagx{margin-bottom:6px;padding:2px 10px;font-size:10px}.app .slide div p{font-size:11px;margin:4px 0 8px}.app .slide .btn{padding:6px 16px;font-size:12px}.app .peek{padding:6px 10px}
+.banners button{min-height:118px!important;border-radius:18px}.banners span{padding:10px 12px!important}.banners b{font-size:14px!important}.banners u{display:none}.banners button i{font-size:28px!important}}
+/* v14 */
+.card{scale:none!important}
+.greet .gb b{position:absolute;top:-2px;right:-2px;box-sizing:content-box;min-width:11px;height:17px;padding:0 3px;border:2px solid #fff;border-radius:20px;background:var(--g);color:#fff;font:700 10px/17px Sora,sans-serif!important;letter-spacing:0;text-align:center}
+.gp b{font:700 10px/16px Sora,sans-serif;min-width:16px;border:1.5px solid #fff}
+@media(max-width:640px){
+.app .slide{min-height:176px}.app .slide div{padding:12px 14px;max-width:72%}.app .slide h1,.app .slide h2{font-size:19px}.app .slide div p{font-size:11px;margin:4px 0 8px}.app .slide .btn{padding:6px 15px;font-size:12px}.app .tagx{margin-bottom:6px;padding:2px 9px;font-size:10px}.app .peek{right:8px;bottom:8px;padding:5px 9px;border-radius:12px}.app .peek b{font-size:10px}.app .peek span{font-size:12px}
+.banners button{min-height:124px}.banners span{padding:10px 12px}.banners b{font-size:14px}.banners u{margin-top:3px;font-size:11px}.banners button i{font-size:30px}
+.app .rounds i{width:68px;height:68px}}
