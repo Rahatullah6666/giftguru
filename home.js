@@ -191,3 +191,9 @@ const review0=review;review=e=>{review0(e);const n=subtotal(),pay=$('#d .box.pay
 pay.insertAdjacentHTML('beforebegin',`<div class="box"><h4>Delivery method</h4><div class="opt"><i>🚚</i><span><b>Standard delivery</b><small>${n>3000?'Free':'Charge confirmed on WhatsApp'}</small></span></div></div>`);
 const btn=$('#d .btn.full');btn.textContent='Order on WhatsApp →';btn.classList.remove('full');const w=document.createElement('div');w.className='paybar';w.innerHTML=`<span>${n>3000?'Total':'Before delivery'}<b>${rs(n)}</b></span>`;btn.before(w);w.append(btn)};
 draw();
+/* demo photos from Pexels (free stock); your own file is used if one fails */
+const STOCK={'ceramic mug':6312177,'wallet':15763948,'perfume':8167164};
+function stock(){let n=0;P.forEach(p=>{if(p.local!==undefined)return;const k=Object.keys(STOCK).find(k=>p.name.toLowerCase().includes(k));if(k){p.local=p.image;p.image=`https://images.pexels.com/photos/${STOCK[k]}/pexels-photo-${STOCK[k]}.jpeg?auto=compress&cs=tinysrgb&w=1000`;n++}});return n}
+document.addEventListener('error',e=>{const m=e.target;if(m.tagName!='IMG')return;const p=P.find(p=>p.local&&p.image==m.getAttribute('src'));if(p){e.stopImmediatePropagation();m.onerror=()=>m.remove();m.src=p.local}},true);
+const draw2=draw;draw=()=>{const n=stock();draw2();if(n&&typeof rail=='function')rail()};draw();
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Demo website: sample photos, orders are not active yet.</span>');
