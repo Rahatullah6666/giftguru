@@ -122,3 +122,12 @@ document.querySelectorAll('#grid .card').forEach(el=>{const c=el.getBoundingClie
 const ask=()=>{if(!wait){wait=true;requestAnimationFrame(focusCards)}};
 addEventListener('scroll',ask,{passive:true});r.addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 ['#grid','#rail'].forEach(s=>new MutationObserver(ask).observe($(s),{childList:true}));ask()})();
+(()=>{const E={Tech:'🎧',Fashion:'👜',Home:'🕯️',Books:'📚',Treats:'🍫',Fitness:'🧘'};
+const u=get('gg_user',{}),h=new Date().getHours(),hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+const g=document.createElement('div');g.className='greet';g.innerHTML='<i></i><p><small></small><b>Find the perfect gift</b></p>';
+g.querySelector('i').textContent=(u.f||'G')[0].toUpperCase();g.querySelector('small').textContent=hi+(u.f?', '+u.f:'');$('main').prepend(g);
+$('.sbox').insertAdjacentHTML('beforeend','<button class="sf" onclick="filters()" aria-label="Filters"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h9m4 0h3M4 16h3m4 0h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button>');
+document.querySelectorAll('.slide>div').forEach(d=>d.insertAdjacentHTML('afterbegin','<span class="tagx">Gift collection</span>'));
+const c=document.createElement('div');c.className='rounds';$('#dots').after(c);
+window.rounds=()=>{c.innerHTML='<button class="allc" onclick="go(\'All\');$(\'#shop\').scrollIntoView()"><i>▦</i>All</button>'+[...new Set(P.map(p=>p.cat))].map(x=>{const p=P.find(y=>y.cat==x);return `<button onclick="go('${x}')"><i><span>${E[x]||'🎁'}</span><img src="${p.image}" alt="" onerror="this.remove()"></i>${x}</button>`}).join('')};rounds();
+new MutationObserver(rounds).observe($('#rail'),{childList:true})})();
