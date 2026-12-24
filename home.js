@@ -153,3 +153,41 @@ checkout=()=>{view='';modal(`<h2>Checkout</h2>${steps(0)}<form class="order" ons
 function review(e){e.preventDefault();order=Object.fromEntries(new FormData(e.target));const n=subtotal();
 modal(`<h2>Checkout</h2>${steps(1)}<div class="box"><h4>Deliver to <button class="lnk" onclick="checkout()">Change</button></h4><p id="to"></p></div><div class="box"><h4>Your items</h4>${P.filter(p=>cart[p.id]).map(p=>`<p class="it"><span>${cart[p.id]} × ${p.name}</span><b>${rs(p.price*cart[p.id])}</b></p>`).join('')}</div><div class="box pay"><h4>Payment</h4><p>💵 Cash on delivery</p></div>${totals(n)}<button class="btn full" onclick="place()">Send order on WhatsApp</button><p class="note" id="sent"></p>`,'drawer checkout');$('#to').textContent=[order.n,order.p,order.a,order.c].join(', ')}
 function place(){const l=P.filter(p=>cart[p.id]);if(!l.length)return;const m=['New order',...l.map(p=>`${cart[p.id]} x ${p.name} = ${rs(p.price*cart[p.id])}`),'Subtotal: '+rs(subtotal()),'Name: '+order.n,'Phone: '+order.p,'City: '+order.c,'Address: '+order.a,'Payment: Cash on delivery'].join('\n');window.open('https://wa.me/923417764028?text='+encodeURIComponent(m),'_blank');$('#sent').textContent='WhatsApp opened. Press send there to place your order.'}
+/* glass bar: highlight the tapped item */
+const lit=el=>document.querySelectorAll('.gp>*').forEach(x=>x.classList.toggle('on',x==el));
+$('.gp').addEventListener('click',e=>{const t=e.target.closest('.gp>*');if(t)lit(t)});
+$('#d').addEventListener('close',()=>lit($('.gp>a')));
+/* hearts on Top picks cards too */
+function railHearts(){document.querySelectorAll('#rail .card').forEach(c=>{const id=+c.querySelector('[data-add]').dataset.add;let b=c.querySelector('.heart');if(!b){b=document.createElement('button');b.className='heart';b.setAttribute('aria-label','Wishlist');b.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>';b.onclick=()=>like(id);c.append(b)}b.classList.toggle('on',wish.includes(id))})}
+const draw1=draw;draw=()=>{draw1();railHearts()};new MutationObserver(railHearts).observe($('#rail'),{childList:true});draw();
+/* wishlist as a photo grid with category tabs */
+let wtab='All';const HS='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>';
+const openList1=openList;openList=t=>{if(t!='wish'){openList1(t);return}view='wish';const all=P.filter(p=>wish.includes(p.id)),cats=['All',...new Set(all.map(p=>p.cat))];if(!cats.includes(wtab))wtab='All';const l=all.filter(p=>wtab=='All'||p.cat==wtab);
+modal(`<h2>Wishlist</h2><div class="wt">${cats.map(c=>`<button class="${c==wtab?'on':''}" onclick="wtab='${c}';openList('wish')">${c}</button>`).join('')}<span>${all.length} saved</span></div>${l.length?`<div class="grid wg">${l.map(p=>`<article class="card"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pic(p)}</button><small>${p.cat}</small><button class="heart on" onclick="like(${p.id})" aria-label="Remove">${HS}</button><h3>${p.name}</h3><div class="row"><b>${rs(p.price)}</b><button class="add" data-add="${p.id}" onclick="addOnce(${p.id})">+</button></div></article>`).join('')}</div>`:'<div class="empty">Tap a heart to save a gift here.</div>'}`,'drawer wishpage');sync()};
+/* first-visit welcome screens */
+(()=>{let seen;try{seen=localStorage.gg_seen}catch(e){}if(seen)return;
+const S=[['Gifts that<br>feel personal.','Thoughtful picks for every person and budget.',1229180],['Wrapped<br>for free.','Your present arrives ready to hand over.',10336057],['Pay when<br>it arrives.','Cash on delivery, order on WhatsApp.',4920957]];let i=0;
+const w=document.createElement('div');w.className='welcome';document.body.append(w);document.body.style.overflow='hidden';
+const done=()=>{w.remove();document.body.style.overflow='';try{localStorage.gg_seen=1}catch(e){}};
+const paint=()=>{const [t,s,id]=S[i];w.innerHTML=`<img src="https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" onerror="this.remove()"><div><p class="bars">${S.map((x,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</p><h2>${t}</h2><p>${s}</p><p class="acts2"><button class="nx">${i<2?'Next':'Start shopping'} →</button><button class="sk">Skip</button></p></div>`;w.querySelector('.nx').onclick=()=>{if(++i<S.length)paint();else done()};w.querySelector('.sk').onclick=done};paint()})();
+/* HD gift photos (Pexels); fall back to the previous photo if one fails */
+const HD=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1920`;
+function hd(img,id){const old=img.getAttribute('src');img.onerror=()=>{img.onerror=null;img.src=old};img.src=HD(id)}
+document.querySelectorAll('.slide>img').forEach((m,i)=>hd(m,[31496295,19791015,5486845][i]));
+const wel=document.querySelector('.welcome');if(wel){const set=()=>{const m=wel.querySelector('img'),k=[...wel.querySelectorAll('.bars i')].findIndex(x=>x.classList.contains('on'));if(m&&!m.dataset.hd){m.dataset.hd=1;hd(m,[5486829,29873592,29873585][k])}};set();new MutationObserver(set).observe(wel,{childList:true})}
+/* greeting row: bell and cart */
+const ico=d=>`<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${d}"/></svg>`;
+$('.greet').insertAdjacentHTML('beforeend',`<div class="gb"><button onclick="updates()" aria-label="Store updates">${ico('M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4')}</button><button onclick="openList('cart')" aria-label="Cart">${ico('M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01')}<b data-c>0</b></button></div>`);
+function updates(){sheet('Updates','Good to know before you order.',`<div class="box">🚚 Free delivery above Rs. 3,000</div><div class="box">🎁 Free gift wrapping</div><div class="box">💵 Cash on delivery</div><button class="btn full" onclick="track()">Track order (demo)</button>`)}
+function track(){view='';modal(`<h2>Track order</h2><p class="demo">Demo only. Live tracking is not connected. Ask us on WhatsApp about your order.</p><ol class="tl">${['Order sent on WhatsApp','Confirmed by us','Packed and wrapped','Out for delivery','Delivered'].map(t=>`<li>${t}</li>`).join('')}</ol><a class="btn full chat" href="https://wa.me/923417764028" target="_blank" rel="noopener">Ask on WhatsApp</a>`,'drawer menu')}
+const help=document.querySelectorAll('.foot>div')[2];if(help)help.insertAdjacentHTML('beforeend','<button onclick="track()">Track order (demo)</button>');
+/* price histogram in filters */
+const live0=live;live=()=>{live0();const d=$('#d .dual');if(!d)return;let h=$('#d .hist');const [lo,hi]=prices(),N=20,n=Array(N).fill(0),step=(hi-lo)/N;P.forEach(p=>n[Math.min(N-1,Math.floor((p.price-lo)/step))]++);if(!h){d.insertAdjacentHTML('beforebegin','<div class="hist" aria-hidden="true"></div>');h=$('#d .hist')}
+const [a,b]=[...d.querySelectorAll('input')].map(x=>+x.value).sort((x,y)=>x-y),top=Math.max(...n);h.innerHTML=n.map((c,i)=>`<i class="${lo+step*(i+1)>a&&lo+step*i<=b?'on':''}" style="height:${8+c/top*44}px"></i>`).join('')};
+/* cart shows the category */
+const openList2=openList;openList=t=>{openList2(t);if(t=='cart')document.querySelectorAll('#d .line').forEach(l=>{const b=l.querySelector('div>b'),p=P.find(x=>x.name==b.textContent);if(p)b.insertAdjacentHTML('beforebegin',`<small>${p.cat}</small>`)});sync()};
+/* checkout review: delivery and payment cards, total beside the button */
+const review0=review;review=e=>{review0(e);const n=subtotal(),pay=$('#d .box.pay');pay.innerHTML='<h4>Payment method</h4><div class="opt"><i>💵</i><span><b>Cash on delivery</b><small>Pay when it arrives</small></span></div>';
+pay.insertAdjacentHTML('beforebegin',`<div class="box"><h4>Delivery method</h4><div class="opt"><i>🚚</i><span><b>Standard delivery</b><small>${n>3000?'Free':'Charge confirmed on WhatsApp'}</small></span></div></div>`);
+const btn=$('#d .btn.full');btn.textContent='Order on WhatsApp →';btn.classList.remove('full');const w=document.createElement('div');w.className='paybar';w.innerHTML=`<span>${n>3000?'Total':'Before delivery'}<b>${rs(n)}</b></span>`;btn.before(w);w.append(btn)};
+draw();
