@@ -192,8 +192,14 @@ pay.insertAdjacentHTML('beforebegin',`<div class="box"><h4>Delivery method</h4><
 const btn=$('#d .btn.full');btn.textContent='Order on WhatsApp →';btn.classList.remove('full');const w=document.createElement('div');w.className='paybar';w.innerHTML=`<span>${n>3000?'Total':'Before delivery'}<b>${rs(n)}</b></span>`;btn.before(w);w.append(btn)};
 draw();
 /* demo photos from Pexels (free stock); your own file is used if one fails */
-const STOCK={'ceramic mug':6312177,'wallet':15763948,'perfume':8167164};
+const STOCK={'candle':6683024,'ceramic mug':6312177,'wallet':15763948,'perfume':8167164};
 function stock(){let n=0;P.forEach(p=>{if(p.local!==undefined)return;const k=Object.keys(STOCK).find(k=>p.name.toLowerCase().includes(k));if(k){p.local=p.image;p.image=`https://images.pexels.com/photos/${STOCK[k]}/pexels-photo-${STOCK[k]}.jpeg?auto=compress&cs=tinysrgb&w=1000`;n++}});return n}
 document.addEventListener('error',e=>{const m=e.target;if(m.tagName!='IMG')return;const p=P.find(p=>p.local&&p.image==m.getAttribute('src'));if(p){e.stopImmediatePropagation();m.onerror=()=>m.remove();m.src=p.local}},true);
 const draw2=draw;draw=()=>{const n=stock();draw2();if(n&&typeof rail=='function')rail()};draw();
 document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Demo website: sample photos, orders are not active yet.</span>');
+/* phone home screen, laid out like the reference */
+if(innerWidth<=640){document.body.classList.add('app');$('.bar').prepend($('.greet'));
+const p=P.find(x=>x.name.toLowerCase().includes('speaker'))||P[0];$('.slide div').insertAdjacentHTML('afterend',`<button class="peek" onclick="show(${p.id})"><b>${p.name}</b><span>${rs(p.price)}</span></button>`);
+$('.slide h1').innerHTML='Thoughtful<br>gift edit';$('.slide div p').textContent='Free wrapping on every gift';$('.slide .btn').innerHTML='Shop now →';$('.slide .tagx').textContent='New collection';
+const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\').scrollIntoView()">See all</button>';
+$('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}

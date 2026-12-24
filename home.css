@@ -221,3 +221,14 @@ h1,h2,h3,.logo,.greet b,.greet i,.banners b,.tiles b,.tiles.two b,.none h3{font-
 .line small{display:block;color:var(--mute);font-size:11px}
 .opt{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--g);border-radius:16px;padding:12px}.opt i{font:24px system-ui}.opt span{display:grid}.opt small{color:var(--mute)}
 .paybar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.paybar span{display:grid;font-size:12px;color:var(--mute)}.paybar b{font-size:22px;color:var(--ink)}
+.peek{display:none}
+@media(max-width:640px){
+body.app{background:#fff}.app header{background:#fff;border:0;box-shadow:none}.app header .logo,.app .navline{display:none}.app .bar{display:block;padding:0}.app .greet{margin:4px 0 14px}.app .greet i{width:48px;height:48px;background:#f3ecdc;font:700 15px Sora,sans-serif}.app .greet b{font-size:18px;font-weight:600}
+.app .sbox .search{padding-block:16px;border-radius:40px}
+.app .slider{margin-top:14px;border-radius:22px}.app .slide{min-height:236px}.app .slide div{padding:16px;max-width:75%}.app .slide h1,.app .slide h2{font-size:25px;line-height:1.15}.app .slide div p{font-size:12px;margin:6px 0 14px}.app .slide .btn{padding:10px 20px}.app .tagx{margin-bottom:14px}
+.app .peek{display:grid;text-align:left;position:absolute;z-index:2;right:10px;bottom:12px;max-width:38%;padding:8px 12px;border-radius:16px;color:#fff;background:#ffffff26;border:1px solid #ffffff4d;backdrop-filter:blur(12px)}.peek b{font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.peek span{font-weight:700;font-size:14px}
+.app .dots button{border-radius:3px;height:8px;width:8px}.app .dots .on{width:34px}
+.app .rounds{justify-content:flex-start;gap:12px;margin-inline:-16px;padding-inline:16px}.app .rounds button{font-weight:500;color:var(--mute)}.app .rounds i{width:70px;height:70px}
+.app h2#top{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin:16px 0 4px}.app h2#top button{font:500 13px Sora,sans-serif;color:var(--mute)}
+.app .rail{margin-inline:-16px;padding:8px 16px 14px;gap:14px;scroll-snap-type:x proximity;scroll-padding-inline:16px}.app .rail .card{flex:0 0 46%;scroll-snap-align:start;scale:none!important}.app .rail .card .pic{aspect-ratio:7/10}.app .rail .card:hover{box-shadow:none}
+.app .perks{margin-top:8px}}
