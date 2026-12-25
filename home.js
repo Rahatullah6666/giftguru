@@ -177,7 +177,7 @@ pay.insertAdjacentHTML('beforebegin',`<div class="box"><h4>Delivery method</h4><
 const btn=$('#d .btn.full');btn.textContent='Order on WhatsApp →';btn.classList.remove('full');const w=document.createElement('div');w.className='paybar';w.innerHTML=`<span>${n>3000?'Total':'Before delivery'}<b>${rs(n)}</b></span>`;btn.before(w);w.append(btn)};
 draw();
 /* demo photos from Pexels (free stock); your own file is used if one fails */
-const STOCK={'candle':6683024,'ceramic mug':6312177,'wallet':15763948,'perfume':8167164};
+const STOCK={};
 function stock(){let n=0;P.forEach(p=>{if(p.local!==undefined)return;const k=Object.keys(STOCK).find(k=>p.name.toLowerCase().includes(k));if(k){p.local=p.image;p.image=`https://images.pexels.com/photos/${STOCK[k]}/pexels-photo-${STOCK[k]}.jpeg?auto=compress&cs=tinysrgb&w=1000`;n++}});return n}
 document.addEventListener('error',e=>{const m=e.target;if(m.tagName!='IMG')return;const p=P.find(p=>p.local&&p.image==m.getAttribute('src'));if(p){e.stopImmediatePropagation();m.onerror=()=>m.remove();m.src=p.local}},true);
 const draw2=draw;draw=()=>{const n=stock();draw2();if(n&&typeof rail=='function')rail()};draw();
@@ -190,7 +190,7 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v15</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v17</span>');
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
