@@ -190,9 +190,12 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v14</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v15</span>');
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
 function roundPics(){const box=$('.rounds'),a=box.querySelector('.allc i');if(a&&!a.querySelector('svg'))a.innerHTML=FOUR;box.querySelectorAll('button:not(.allc)').forEach(btn=>{const cat=btn.textContent.replace(/[^A-Za-z& ]/g,'').trim(),p=P.find(p=>p.cat==cat&&p.name.toLowerCase().includes(BEST[cat]))||P.find(p=>p.cat==cat),m=btn.querySelector('img'),src=p&&(p.local||p.image);if(m&&src&&m.getAttribute('src')!=src)m.src=src})}
 new MutationObserver(roundPics).observe($('.rounds'),{childList:true});roundPics();
+/* wishlist search bar, as in the reference */
+const openList3=openList;openList=t=>{openList3(t);if(t!='wish')return;const bar=document.createElement('div');bar.className='ws';bar.innerHTML=`<input type="search" placeholder="Search saved gifts" aria-label="Search saved gifts"><button onclick="filters()" aria-label="Filters">${$('.sbox .sf').innerHTML}</button>`;$('#d .wt').before(bar);
+bar.querySelector('input').oninput=e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#d .wg .card').forEach(c=>c.hidden=!c.querySelector('h3').textContent.toLowerCase().includes(q))}};

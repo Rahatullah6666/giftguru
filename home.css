@@ -254,3 +254,9 @@ dialog .btn{box-shadow:0 10px 24px #143d2e40}
 .app .slide{min-height:176px}.app .slide div{padding:12px 14px;max-width:72%}.app .slide h1,.app .slide h2{font-size:19px}.app .slide div p{font-size:11px;margin:4px 0 8px}.app .slide .btn{padding:6px 15px;font-size:12px}.app .tagx{margin-bottom:6px;padding:2px 9px;font-size:10px}.app .peek{right:8px;bottom:8px;padding:5px 9px;border-radius:12px}.app .peek b{font-size:10px}.app .peek span{font-size:12px}
 .banners button{min-height:124px}.banners span{padding:10px 12px}.banners b{font-size:14px}.banners u{margin-top:3px;font-size:11px}.banners button i{font-size:30px}
 .app .rounds i{width:68px;height:68px}}
+/* v15 */
+.gp b{top:1px;right:calc(50% - 21px);box-sizing:content-box;min-width:11px;height:16px;padding:0 3px;border:2px solid #fff;font:700 10px/16px Sora,sans-serif;text-align:center}
+.gp>.on:first-child path{fill:var(--g)}
+.ws{display:flex;gap:8px;align-items:center;background:#f1f2ed;border-radius:40px;padding:5px}.ws input{flex:1;min-width:0;border:0;background:none;padding:10px 14px;font-size:16px;outline:0}.ws button{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}
+dialog .wg .card[hidden]{display:none}
+@media(max-width:640px){.wa{width:48px;height:48px;right:14px}.wa svg{width:26px;height:26px}}
