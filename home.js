@@ -190,7 +190,7 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v19</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v20</span>');
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
@@ -207,3 +207,8 @@ document.head.insertAdjacentHTML('beforeend','<style>.logo .mark{width:40px;heig
 if($('.greet i'))$('.greet i').innerHTML='<img class="mark" src="'+LOGO+'" alt="GiftGuru">';
 const homeBtn=$('.gp>a');if(homeBtn)homeBtn.querySelector('svg').outerHTML='<img class="hm" src="'+LOGO+'" alt="">';
 document.head.insertAdjacentHTML('beforeend','<style>.gp .hm{width:26px;height:26px;border-radius:8px}</style>');
+/* cart icon with two wheels, used everywhere */
+const CART='<path d="M2.5 3.5h2.6l2.4 11.3h10.8l2.2-8.1H6"/><circle cx="9.3" cy="19.6" r="1.8"/><circle cx="16.8" cy="19.6" r="1.8"/>';
+document.querySelectorAll('[onclick="openList(\'cart\')"]>svg').forEach(s=>{s.innerHTML=CART;s.setAttribute('stroke-linejoin','round');s.setAttribute('stroke-linecap','round')});
+/* WhatsApp button steps aside while scrolling down, so it does not cover "+" */
+let lastY=scrollY;addEventListener('scroll',()=>{const w=$('.wa'),down=scrollY>lastY&&scrollY>300;if(Math.abs(scrollY-lastY)>6){w.classList.toggle('away',down);lastY=scrollY}},{passive:true});

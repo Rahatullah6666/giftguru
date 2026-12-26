@@ -260,3 +260,6 @@ dialog .btn{box-shadow:0 10px 24px #143d2e40}
 .ws{display:flex;gap:8px;align-items:center;background:#f1f2ed;border-radius:40px;padding:5px}.ws input{flex:1;min-width:0;border:0;background:none;padding:10px 14px;font-size:16px;outline:0}.ws button{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}
 dialog .wg .card[hidden]{display:none}
 @media(max-width:640px){.wa{width:48px;height:48px;right:14px}.wa svg{width:26px;height:26px}}
+/* v20: filter button is a true circle */
+@media(max-width:640px){.sbox .sf{top:50%;bottom:auto;right:6px;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;transform:translateY(-50%)}}
+.wa{transition:translate .25s,opacity .25s}.wa.away{translate:90px 0;opacity:0;pointer-events:none}
