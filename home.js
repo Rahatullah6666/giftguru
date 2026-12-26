@@ -190,7 +190,7 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v21</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v22</span>');
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
@@ -230,3 +230,25 @@ $('#grid').insertAdjacentHTML('afterend',`<button class="more" onclick="showAll(
 $('#top button').onclick=()=>{go('All');showAll();$('#shop').scrollIntoView()}}
 function showAll(){$('#grid').classList.remove('lim');$('.more')?.remove()}
 function pickBudget2(n){go('All');max=n;draw();showAll();$('#shop').scrollIntoView()}
+/* v22: separate pages, sliding bar circle, real notifications and order page */
+function openPage(h){view='';const d=$('#d');if(d.open)d.close();modal(h,'drawer');d.classList.add('page','sub');d.scrollTop=0}
+const row=(e,t,s,a)=>`<button class="nrow" onclick="${a}"><i>${e}</i><span><b>${t}</b><small>${s}</small></span><em>›</em></button>`;
+const lastOrder=()=>get('gg_order',null);
+updates=()=>{const n=Object.values(cart).reduce((a,b)=>a+b,0),sum=subtotal(),o=lastOrder();
+openPage(`<h2>Notifications</h2><h4 class="lbl">For you</h4>${o?row('📦','Your order message is ready',o.date+' · '+rs(o.total),'track()'):''}${n?row('🛒',n+' item'+(n>1?'s':'')+' waiting in your cart',sum>3000?'You get free delivery':'Add '+rs(3001-sum)+' more for free delivery',"openList('cart')"):''}${wish.length?row('💚',wish.length+' saved gift'+(wish.length>1?'s':''),'Open your wishlist',"openList('wish')"):''}${!o&&!n&&!wish.length?'<p class="note">Nothing new yet. Save or add a gift and it shows here.</p>':''}<h4 class="lbl">Store updates</h4>${row('🌙','Eid gift ideas','See gifts tagged for Eid',"$('#d').close();tag('eid');showAll()")}${row('🎁','Free gift wrapping','On every gift',"goTo('q-delivery')")}${row('💵','Cash on delivery','Pay when it arrives',"goTo('q-pay')")}`)};
+const place0=place;place=()=>{const l=P.filter(p=>cart[p.id]);if(l.length)try{localStorage.gg_order=JSON.stringify({date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),total:subtotal(),items:l.map(p=>({n:p.name,q:cart[p.id],id:p.id}))})}catch(e){}place0()};
+track=()=>{const o=lastOrder();if(!o){openPage(`<h2>Track order</h2><div class="empty"><i class="big">📦</i><h3>No order yet</h3><p>Your latest order from this phone appears here.</p><button class="btn" onclick="$('#d').close()">Start shopping</button></div>`);return}
+const steps=[['Order message prepared',o.date],['Confirmed by GiftGuru','We reply on WhatsApp'],['Packed and gift wrapped',''],['Out for delivery',''],['Delivered','Pay cash on delivery']];
+openPage(`<h2>Track order</h2><div class="hero-o"><span>Demo tracking</span><h3>Waiting for confirmation</h3><p>Ordered ${o.date}</p><progress max="5" value="1"></progress></div><div class="box"><h4>Items <b>${rs(o.total)}</b></h4>${o.items.map(x=>{const p=P.find(p=>p.id==x.id);return `<div class="oi">${p?pimg(p):''}<span><b>${x.n}</b><small>Qty ${x.q}</small></span></div>`}).join('')}</div><div class="box"><h4>Delivery status</h4><ol class="tl">${steps.map((s,i)=>`<li class="${i?'':'done'}">${s[0]}<small>${s[1]}</small></li>`).join('')}</ol></div><p class="note">Live tracking is not connected yet. Press send in WhatsApp to place the order, and ask us there for updates.</p><a class="btn full chat" href="https://wa.me/923417764028" target="_blank" rel="noopener">Ask on WhatsApp</a>`)};
+function finder(){openPage(`<h2>Gift finder</h2><h4 class="lbl">Who is it for?</h4><div class="chipgrid">${[['wife','👩','Wife'],['husband','👨','Husband'],['mother','🌷','Mum'],['father','👔','Dad'],['friend','🤝','Friend'],['brother','🎮','Brother']].map(([k,e,t])=>`<button onclick="$('#d').close();pick('${k}');showAll()"><i>${e}</i>${t}</button>`).join('')}</div><h4 class="lbl">Occasion</h4><div class="chipgrid">${[['birthday','🎂','Birthday'],['anniversary','💞','Anniversary'],['eid','🌙','Eid']].map(([k,e,t])=>`<button onclick="$('#d').close();tag('${k}');showAll()"><i>${e}</i>${t}</button>`).join('')}</div><h4 class="lbl">Budget</h4><div class="chipgrid">${[1500,2500,3500].map(n=>`<button onclick="$('#d').close();pickBudget2(${n})">Under <b>${rs(n)}</b></button>`).join('')}</div>`)}
+function helpPage(id){openPage(`<h2>Help & info</h2>${[...document.querySelectorAll('main>.faqs')].map((f,i)=>`<h4 class="lbl">${i?'About and contact':'Common questions'}</h4>${f.innerHTML}`).join('')}`);const t=id&&$('#d [id="'+id+'"]');if(t){t.open=true;t.scrollIntoView({block:'center'})}}
+if(document.body.classList.contains('app')){
+goTo=id=>helpPage(id);
+document.querySelector('.budget')?.remove();$('#deals')?.classList.add('gone');$('.banners').classList.add('gone');
+$('#rail').insertAdjacentHTML('afterend',`<button class="finder" onclick="finder()"><i>🎁</i><span><b>Not sure what to give?</b><small>Find by person, occasion or budget</small></span><em>→</em></button>`);
+$('.perks').innerHTML=['🚚 Free above Rs. 3,000','🎁 Free wrapping','💵 Cash on delivery'].map(t=>`<span>${t}</span>`).join('');$('#rail').before($('.perks'));$('.perks').before($('#top'));$('#top').after($('#rail'));$('#rail').after($('.finder'),$('.perks'));
+($('.more')||$('#grid')).insertAdjacentHTML('afterend',`<button class="finder" onclick="helpPage()"><i>💬</i><span><b>Help & info</b><small>Questions, returns, privacy and contact</small></span><em>→</em></button>`);
+/* sliding white circle */
+const gp=$('.gp'),ind=document.createElement('u');ind.className='ind';gp.prepend(ind);const slide=()=>{const o=gp.querySelector(':scope>.on');if(o){ind.style.width=o.offsetWidth+'px';ind.style.translate=(o.offsetLeft-gp.clientLeft-5)+'px 0'}};
+new MutationObserver(slide).observe(gp,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',slide);slide();
+$('#d').addEventListener('close',()=>{if(!$('#d').open)lit(B0())});function B0(){return $('.gp>a')}}
