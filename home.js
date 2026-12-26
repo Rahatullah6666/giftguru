@@ -190,7 +190,7 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v18</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v19</span>');
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
@@ -203,3 +203,7 @@ bar.querySelector('input').oninput=e=>{const q=e.target.value.toLowerCase().trim
 const LOGO="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2228%22%20fill%3D%22%23143d2e%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9c57d%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M70%2045C65%2038%2058%2035%2050%2035C37%2035%2028%2045%2028%2058S37%2081%2050%2081S72%2072%2072%2059H54%22%20stroke-width%3D%228.5%22/%3E%3Cpath%20d%3D%22M50%2027C43%2012%2030%2013%2031%2021S43%2028%2050%2027C57%2012%2070%2013%2069%2021S57%2028%2050%2027Z%22%20stroke-width%3D%224.5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2227%22%20r%3D%224.5%22%20fill%3D%22%23fff3d6%22/%3E%3C/svg%3E";const av=$('.greet i');if(av&&!get('gg_user',{}).f)av.innerHTML='<img class="mark" src="'+LOGO+'" alt="GiftGuru">';
 document.querySelector('.welcome>div')?.insertAdjacentHTML('afterbegin','<img class="mark big" src="'+LOGO+'" alt="GiftGuru">');
 document.head.insertAdjacentHTML('beforeend','<style>.logo .mark{width:40px;height:40px}.greet i .mark{width:48px;height:48px;border-radius:50%}.greet i{overflow:hidden}.welcome .mark.big{width:64px;height:64px;margin-bottom:18px}</style>');
+/* logo always visible on phones: greeting circle and Home button */
+if($('.greet i'))$('.greet i').innerHTML='<img class="mark" src="'+LOGO+'" alt="GiftGuru">';
+const homeBtn=$('.gp>a');if(homeBtn)homeBtn.querySelector('svg').outerHTML='<img class="hm" src="'+LOGO+'" alt="">';
+document.head.insertAdjacentHTML('beforeend','<style>.gp .hm{width:26px;height:26px;border-radius:8px}</style>');
