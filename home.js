@@ -190,7 +190,7 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v20</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v21</span>');
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
@@ -212,3 +212,21 @@ const CART='<path d="M2.5 3.5h2.6l2.4 11.3h10.8l2.2-8.1H6"/><circle cx="9.3" cy=
 document.querySelectorAll('[onclick="openList(\'cart\')"]>svg').forEach(s=>{s.innerHTML=CART;s.setAttribute('stroke-linejoin','round');s.setAttribute('stroke-linecap','round')});
 /* WhatsApp button steps aside while scrolling down, so it does not cover "+" */
 let lastY=scrollY;addEventListener('scroll',()=>{const w=$('.wa'),down=scrollY>lastY&&scrollY>300;if(Math.abs(scrollY-lastY)>6){w.classList.toggle('away',down);lastY=scrollY}},{passive:true});
+/* v21: Cart, Saved and Profile open as pages above the bottom bar, so the active circle stays visible */
+if(document.body.classList.contains('app')){const d=$('#d'),real=d.showModal.bind(d),B=[...document.querySelectorAll('.gp>*')];let tab=0;
+d.showModal=()=>{if(tab)d.show();else real()};
+const asPage=(i,fn)=>{tab=i;if(d.open)d.close();fn();d.classList.add('page');d.scrollTop=0;tab=0;lit(B[i])};
+const ol=openList;openList=t=>{if(d.open&&d.classList.contains('page')&&view==t){const y=d.scrollTop;tab=t=='cart'?1:2;ol(t);d.classList.add('page');tab=0;d.scrollTop=y}else asPage(t=='cart'?1:2,()=>ol(t))};
+const ac=account;account=m=>asPage(3,()=>ac(m));
+const md=modal;modal=(h,k)=>{if(!tab&&d.open&&d.classList.contains('page')&&k!='drawer checkout'&&!h.startsWith('<h2>Checkout')){d.close()}md(h,k)};
+d.addEventListener('close',()=>{if(d.open&&d.classList.contains('page')){const i=view=='cart'?1:view=='wish'?2:3;lit(B[i])}});
+B[0].addEventListener('click',e=>{e.preventDefault();d.close();scrollTo({top:0,behavior:'smooth'})});
+$('.gs').addEventListener('click',()=>{d.close();lit(B[0])})}
+/* simpler home: budget chips, then Top picks, All gifts, collections */
+if(document.body.classList.contains('app')){
+$('.rounds').insertAdjacentHTML('afterend','<div class="budget">'+[1500,2500,3500].map(n=>`<button onclick="pickBudget2(${n})">Under <b>${rs(n)}</b></button>`).join('')+'</div>');
+$('#grid').after($('#deals'),$('.banners'),$('.perks'));$('#grid').classList.add('lim');
+$('#grid').insertAdjacentHTML('afterend',`<button class="more" onclick="showAll()">Show all ${P.length} gifts</button>`);
+$('#top button').onclick=()=>{go('All');showAll();$('#shop').scrollIntoView()}}
+function showAll(){$('#grid').classList.remove('lim');$('.more')?.remove()}
+function pickBudget2(n){go('All');max=n;draw();showAll();$('#shop').scrollIntoView()}
