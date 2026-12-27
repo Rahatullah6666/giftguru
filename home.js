@@ -190,7 +190,7 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v22</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v23</span>');
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
@@ -252,3 +252,11 @@ $('.perks').innerHTML=['🚚 Free above Rs. 3,000','🎁 Free wrapping','💵 Ca
 const gp=$('.gp'),ind=document.createElement('u');ind.className='ind';gp.prepend(ind);const slide=()=>{const o=gp.querySelector(':scope>.on');if(o){ind.style.width=o.offsetWidth+'px';ind.style.translate=(o.offsetLeft-gp.clientLeft-5)+'px 0'}};
 new MutationObserver(slide).observe(gp,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',slide);slide();
 $('#d').addEventListener('close',()=>{if(!$('#d').open)lit(B0())});function B0(){return $('.gp>a')}}
+/* v23: update cart and wishlist in place, without redrawing the whole page */
+let quiet=false;const rise0=rise;rise=d=>{if(!quiet)rise0(d)};
+const openListFull=openList;openList=t=>{const d=$('#d'),same=d.open&&view==t&&!d.querySelector('form.order');
+if(same&&t=='cart'){const rows=[...d.querySelectorAll('.line')],ids=rows.map(r=>{const b=r.querySelector('div>b'),p=b&&P.find(x=>x.name==b.textContent);return p&&p.id});
+if(rows.length&&rows.length==P.filter(p=>cart[p.id]).length&&ids.every(id=>cart[id])){rows.forEach((r,i)=>{const id=ids[i],s=r.querySelector('.step');s.childNodes.forEach(n=>{if(n.nodeType==3)n.textContent=cart[id]});r.querySelector('.x').setAttribute('onclick',`qty(${id},-${cart[id]})`)});
+const sum=d.querySelector('.sum'),n=subtotal();if(sum)sum.innerHTML=totals(n)+'<button class="btn full" onclick="checkout()">Checkout →</button>';return}}
+if(same&&t=='wish'){const shown=d.querySelectorAll('.wg .card').length,want=P.filter(p=>wish.includes(p.id)&&(wtab=='All'||p.cat==wtab)).length;if(shown&&shown==want){sync();return}}
+const y=d.scrollTop;quiet=same;openListFull(t);quiet=false;if(same)d.scrollTop=y};
