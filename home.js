@@ -1,35 +1,253 @@
-var F={r:[],c:[],k:[],s:false,m:0};
-const P=[{"id": 1, "name": "Atomic Habits Book", "price": 1499, "description": "An inspiring book for building better habits, personal growth and improving daily routines. A thoughtful gift for readers, students and people who love self-improvement.", "emoji": "📚", "image": "images/products/atomic-habits-book.jpg", "cat": "Books", "tags": ["book", "reading", "habits", "self improvement", "motivation", "student", "father", "brother", "personal growth", "parents"], "stock": true, "color": "Black"}, {"id": 2, "name": "Bluetooth Speaker", "price": 2799, "description": "Enjoy favourite music anywhere with this stylish Bluetooth speaker. A great gift for music lovers, tech enthusiasts and people who enjoy entertainment.", "emoji": "🔊", "image": "images/products/bluetooth-speaker.jpg", "cat": "Tech", "tags": ["speaker", "music", "bluetooth", "tech", "gadgets", "husband", "wife", "friend", "birthday"], "stock": true, "color": "White"}, {"id": 3, "name": "Board Game Night Pack", "price": 2499, "description": "Bring couples, friends and family together with a fun game night pack. Perfect for celebrations, family time and memorable evenings.", "emoji": "🎲", "image": "images/products/board-game-night-pack.jpg", "cat": "Home", "tags": ["game", "board game", "family", "friends", "fun", "couple", "wife", "husband", "entertainment", "birthday"], "stock": true, "color": "Brown"}, {"id": 4, "name": "Ceramic Mug Set", "price": 1299, "description": "Make every coffee or tea break special with an elegant ceramic mug set. A lovely everyday gift for couples, parents, friends and tea lovers.", "emoji": "☕", "image": "images/products/ceramic-mug-set.jpg", "cat": "Home", "tags": ["mug", "coffee", "tea", "ceramic", "home", "couple", "wife", "husband", "mother", "father", "birthday", "anniversary", "eid", "parents"], "stock": true, "color": "Blue"}, {"id": 5, "name": "Chocolate Gift Hamper", "price": 2499, "description": "Share happiness with a delightful chocolate hamper. A sweet surprise for your wife, husband, mother, friends and loved ones on special occasions.", "emoji": "🍫", "image": "images/products/chocolate-gift-hamper.jpg", "cat": "Treats", "tags": ["chocolate", "sweets", "gift", "food", "wife", "husband", "mother", "friend", "romantic", "birthday", "anniversary", "sweet surprise", "eid", "parents"], "stock": true, "color": "Green"}, {"id": 6, "name": "Cricket Bat Grip Kit", "price": 999, "description": "A practical cricket accessory for sports enthusiasts. An affordable gift for fathers, brothers, friends and anyone who loves cricket.", "emoji": "🏏", "image": "images/products/cricket-bat-grip-kit.jpg", "cat": "Fitness", "tags": ["cricket", "sports", "bat", "grip", "fitness", "father", "brother", "husband", "friend", "cricket lover", "parents"], "stock": true, "color": "Pink"}, {"id": 7, "name": "Dry Fruits Box", "price": 1999, "description": "A thoughtful dry fruits gift box for family and friends. A suitable choice for parents, festive celebrations and people who appreciate healthy treats.", "emoji": "🥜", "image": "images/products/dry-fruits-box.jpg", "cat": "Treats", "tags": ["dry fruits", "almonds", "dates", "healthy", "food", "father", "mother", "parents", "family", "premium", "festive", "healthy gift", "eid"], "stock": true, "color": "Black"}, {"id": 8, "name": "Everyday Backpack", "price": 2999, "description": "A versatile everyday backpack for school, work and travel. A practical and stylish gift for students, professionals and travellers.", "emoji": "🎒", "image": "images/products/everyday-backpack.jpg", "cat": "Fashion", "tags": ["backpack", "bag", "travel", "school", "fashion", "student", "office", "husband", "brother", "friend", "traveller"], "stock": true, "color": "White"}, {"id": 9, "name": "Fitness Water Bottle", "price": 1199, "description": "Encourage healthy hydration with a practical water bottle. A useful gift for gym lovers, athletes, fitness enthusiasts and active people.", "emoji": "💧", "image": "images/products/fitness-water-bottle.jpg", "cat": "Fitness", "tags": ["bottle", "water", "fitness", "gym", "sports", "health", "husband", "wife", "friend", "athlete", "workout"], "stock": true, "color": "Brown"}, {"id": 10, "name": "Football", "price": 1999, "description": "Celebrate the love of football with a sporty gift for practice, friendly matches and outdoor fun. Great for football fans and sports lovers.", "emoji": "⚽", "image": "images/products/football.jpg", "cat": "Fitness", "tags": ["football", "sports", "game", "fitness", "brother", "friend", "student", "football lover", "outdoor"], "stock": true, "color": "Blue"}, {"id": 11, "name": "Leather Wallet", "price": 1799, "description": "A timeless leather wallet with a refined everyday look. A practical and thoughtful gift for fathers, husbands, brothers and men.", "emoji": "👛", "image": "images/products/leather-wallet.jpg", "cat": "Fashion", "tags": ["wallet", "leather", "fashion", "men", "father", "husband", "brother", "dad", "practical", "everyday accessory", "birthday", "eid", "parents"], "stock": true, "color": "Green"}, {"id": 12, "name": "Notebook & Pen Set", "price": 999, "description": "Inspire new ideas with a stylish stationery set. An affordable gift for students, writers, teachers, office workers and creative minds.", "emoji": "🖊️", "image": "images/products/notebook-pen-set.jpg", "cat": "Books", "tags": ["notebook", "pen", "writing", "stationery", "study", "student", "teacher", "office", "writer", "education", "affordable"], "stock": true, "color": "Pink"}, {"id": 13, "name": "Perfume Gift Set", "price": 3499, "description": "Make gifting feel extra special with an elegant fragrance gift set. A beautiful choice for memorable birthdays, anniversaries and celebrations.", "emoji": "🌸", "image": "images/products/perfume-gift-set.jpg", "cat": "Fashion", "tags": ["perfume", "fragrance", "gift", "beauty", "wife", "husband", "mother", "women", "men", "romantic", "anniversary", "birthday", "elegant", "eid", "parents"], "stock": true, "color": "Black"}, {"id": 14, "name": "Phone Stand Charger", "price": 2299, "description": "A practical tech accessory for a convenient desk setup. A smart gift for mobile users, office workers and technology enthusiasts.", "emoji": "📱", "image": "images/products/phone-stand-charger.jpg", "cat": "Tech", "tags": ["phone", "charger", "mobile", "stand", "tech", "gadgets", "husband", "father", "office", "student", "technology", "parents"], "stock": true, "color": "White"}, {"id": 15, "name": "Scented Candle Set", "price": 1499, "description": "Create a cosy and relaxing atmosphere with a beautiful scented candle set. A thoughtful gift for wives, mothers and people who love home decor.", "emoji": "🕯️", "image": "images/products/scented-candle-set.jpg", "cat": "Home", "tags": ["candle", "scented", "home", "relax", "decor", "wife", "mother", "women", "romantic", "couple", "anniversary", "birthday", "relaxation", "eid", "parents"], "stock": true, "color": "Brown"}, {"id": 16, "name": "Smart Watch Band", "price": 1299, "description": "Refresh a smartwatch with a stylish replacement band. A useful accessory for smartwatch owners, tech lovers and fitness enthusiasts.", "emoji": "⌚", "image": "images/products/smart-watch-band.jpg", "cat": "Tech", "tags": ["watch", "smartwatch", "band", "accessories", "tech", "fitness", "gym", "husband", "wife", "father", "gadgets", "eid", "parents"], "stock": true, "color": "Blue"}, {"id": 17, "name": "Study Desk Lamp", "price": 2199, "description": "Improve any study or work space with a practical desk lamp. A useful gift for students, readers, professionals and people who work at a desk.", "emoji": "💡", "image": "images/products/study-desk-lamp.jpg", "cat": "Home", "tags": ["lamp", "study", "desk", "office", "home", "student", "reader", "education", "work", "reading"], "stock": true, "color": "Green"}, {"id": 18, "name": "Sunglasses", "price": 1799, "description": "Complete an everyday look with a fashionable pair of sunglasses. A stylish accessory for men, women and people who love fashion.", "emoji": "🕶️", "image": "images/products/sunglasses.jpg", "cat": "Fashion", "tags": ["sunglasses", "fashion", "style", "accessories", "wife", "husband", "women", "men", "friend", "summer", "birthday", "stylish", "eid"], "stock": true, "color": "Pink"}, {"id": 19, "name": "Wireless Earbuds", "price": 3499, "description": "Enjoy convenient wireless listening with these earbuds. A great tech gift for music lovers, commuters, students and gadget enthusiasts.", "emoji": "🎧", "image": "images/products/wireless-earbuds.jpg", "cat": "Tech", "tags": ["earbuds", "wireless", "music", "bluetooth", "tech", "gadgets", "wife", "husband", "student", "friend", "music lover"], "stock": true, "color": "Black"}, {"id": 20, "name": "Yoga Mat", "price": 1999, "description": "Support daily stretching, yoga and home workouts with a practical fitness essential. A thoughtful gift for yoga lovers and people who enjoy wellness.", "emoji": "🧘", "image": "images/products/yoga-mat.jpg", "cat": "Fitness", "tags": ["yoga", "fitness", "exercise", "workout", "health", "wellness", "wife", "mother", "women", "gym", "yoga lover", "parents"], "stock": true, "color": "White"}],$=q=>document.querySelector(q),rs=n=>'Rs. '+n.toLocaleString('en-PK'),get=(k,v)=>{try{return JSON.parse(localStorage[k])||v}catch(e){return v}};
-let cart=get('gg_cart',{}),wish=get('gg_wish',[]),cat='All',who='',max=99999,view='';
-const pic=p=>`<span class="pic"><span style="grid-area:1/1">${p.emoji}</span><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()"></span>`;
-function draw(){const q=$('#s').value.toLowerCase().trim(),o=+$('#sort').value;
-let l=P.filter(p=>(cat=='All'||p.cat==cat)&&(!who||p.tags.includes(who))&&p.price<=max&&found(p,q)&&passF(p));
-if(q&&!o)l.sort((a,b)=>score(b,q)-score(a,q));
-if(o)l.sort((a,b)=>(a.price-b.price)*o);
-$('#chips').innerHTML=['All',...new Set(P.map(p=>p.cat))].map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${c}';draw()">${c}</button>`).join('');
-$('#title').textContent=who?'Gifts for your '+who:'All gifts';
-$('#fp').value=max;$('#fw').value=who;$('#count').textContent=l.length+' products';$('#hc').textContent=l.length+' products';
-$('#grid').innerHTML=l.map(p=>`<article class="card"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pic(p)}</button><button class="heart ${wish.includes(p.id)?'on':''}" onclick="like(${p.id})" aria-label="Wishlist"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button><h3>${p.name}</h3><small>${p.cat}</small><div class="row"><b>${rs(p.price)}</b><button class="add" data-add="${p.id}" onclick="addOnce(${p.id})">+</button></div></article>`).join('')||`<div class="none"><i>🔍</i><h3>No matching gifts</h3><p>Try a different word, check the spelling or clear your filters.</p><button class="btn" onclick="go('All')">Show all gifts</button><div>${[...new Set(P.map(p=>p.cat))].slice(0,4).map(x=>`<button class="alt" onclick="go('${x}')">${x}</button>`).join('')}</div></div>`;
-document.querySelectorAll('[data-c]').forEach(e=>e.textContent=Object.values(cart).reduce((a,b)=>a+b,0));
-document.querySelectorAll('[data-w]').forEach(e=>e.textContent=wish.length)}
-function save(){
+/* ==========================================
+   GIFTGURU - CORE PRODUCT & CART SYSTEM
+========================================== */
+
+var F = {
+  r: [],
+  c: [],
+  k: [],
+  s: false,
+  m: 0
+};
+
+/* Keep your existing P array of 20 products above this section */
+
+const $ = q => document.querySelector(q);
+
+const rs = n => {
+  const price = Number(n) || 0;
+  return 'Rs. ' + price.toLocaleString('en-PK');
+};
+
+/* Safe localStorage reader */
+const get = (key, fallback) => {
   try {
-    localStorage.gg_cart = JSON.stringify(cart);
-    localStorage.gg_wish = JSON.stringify(wish);
-  } catch(e) {
-    console.error('Save error:', e);
+    const value = localStorage.getItem(key);
+
+    if (value === null) return fallback;
+
+    const parsed = JSON.parse(value);
+
+    return parsed ?? fallback;
+  } catch (error) {
+    console.error('Storage read error:', key, error);
+    return fallback;
+  }
+};
+
+/* Validate stored cart */
+const savedCart = get('gg_cart', {});
+
+let cart = {};
+
+if (savedCart && typeof savedCart === 'object' && !Array.isArray(savedCart)) {
+  Object.entries(savedCart).forEach(([id, quantity]) => {
+    const product = P.find(p => p.id === Number(id));
+    const qty = Math.floor(Number(quantity));
+
+    if (product && Number.isFinite(qty) && qty > 0) {
+      cart[id] = Math.min(20, qty);
+    }
+  });
+}
+
+/* Validate stored wishlist */
+const savedWish = get('gg_wish', []);
+
+let wish = Array.isArray(savedWish)
+  ? [...new Set(savedWish.map(Number).filter(id =>
+      P.some(p => p.id === id)
+    ))]
+  : [];
+
+let cat = 'All';
+let who = '';
+let max = 99999;
+let view = '';
+
+/* Product image */
+const pic = p => `
+  <span class="pic">
+    <span style="grid-area:1/1">${p.emoji || '🎁'}</span>
+    <img
+      src="${p.image || ''}"
+      alt="${p.name}"
+      loading="lazy"
+      onerror="this.remove()"
+    >
+  </span>
+`;
+
+/* Product rendering */
+function draw() {
+  const search = $('#s');
+  const sort = $('#sort');
+  const grid = $('#grid');
+
+  if (!search || !sort || !grid) return;
+
+  const q = search.value.toLowerCase().trim();
+  const order = Number(sort.value) || 0;
+
+  let products = P.filter(p =>
+    (cat === 'All' || p.cat === cat) &&
+    (!who || (Array.isArray(p.tags) && p.tags.includes(who))) &&
+    Number(p.price) <= max &&
+    found(p, q) &&
+    passF(p)
+  );
+
+  /* Search relevance */
+  if (q && !order) {
+    products.sort((a, b) => score(b, q) - score(a, q));
+  }
+
+  /* Price sorting */
+  if (order) {
+    products.sort((a, b) =>
+      (Number(a.price) - Number(b.price)) * order
+    );
+  }
+
+  /* Category chips */
+  const chips = $('#chips');
+
+  if (chips) {
+    chips.innerHTML = ['All', ...new Set(P.map(p => p.cat))]
+      .map(c => `
+        <button
+          class="chip ${c === cat ? 'on' : ''}"
+          onclick="cat='${c}';draw()"
+        >${c}</button>
+      `).join('');
+  }
+
+  /* Page headings */
+  const title = $('#title');
+  if (title) {
+    title.textContent = who
+      ? 'Gifts for your ' + who
+      : 'All gifts';
+  }
+
+  const fp = $('#fp');
+  if (fp) fp.value = max;
+
+  const fw = $('#fw');
+  if (fw) fw.value = who;
+
+  const count = $('#count');
+  if (count) count.textContent = products.length + ' products';
+
+  const hc = $('#hc');
+  if (hc) hc.textContent = products.length + ' products';
+
+  /* Product cards */
+  grid.innerHTML = products.map(p => `
+    <article class="card">
+
+      <button
+        onclick="show(${p.id})"
+        aria-label="View ${p.name}"
+      >
+        ${pic(p)}
+      </button>
+
+      <button
+        class="heart ${wish.includes(p.id) ? 'on' : ''}"
+        onclick="like(${p.id})"
+        aria-label="Wishlist"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="19"
+          height="19"
+          aria-hidden="true"
+        >
+          <path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>
+        </svg>
+      </button>
+
+      <h3>${p.name}</h3>
+      <small>${p.cat}</small>
+
+      <div class="row">
+        <b>${rs(p.price)}</b>
+        <button
+          class="add"
+          data-add="${p.id}"
+          onclick="addOnce(${p.id})"
+          aria-label="Add ${p.name} to cart"
+        >+</button>
+      </div>
+
+    </article>
+  `).join('') || `
+    <div class="none">
+      <i>🔍</i>
+      <h3>No matching gifts</h3>
+      <p>
+        Try a different word, check the spelling
+        or clear your filters.
+      </p>
+
+      <button class="btn" onclick="go('All')">
+        Show all gifts
+      </button>
+
+      <div>
+        ${[...new Set(P.map(p => p.cat))]
+          .slice(0, 4)
+          .map(x => `
+            <button class="alt" onclick="go('${x}')">
+              ${x}
+            </button>
+          `).join('')}
+      </div>
+    </div>
+  `;
+
+  /* Cart counters */
+  const cartCount = Object.values(cart)
+    .reduce((total, quantity) => total + quantity, 0);
+
+  document.querySelectorAll('[data-c]').forEach(el => {
+    el.textContent = cartCount;
+  });
+
+  /* Wishlist counters */
+  document.querySelectorAll('[data-w]').forEach(el => {
+    el.textContent = wish.length;
+  });
+}
+
+/* Save cart and wishlist */
+function save() {
+  try {
+    localStorage.setItem('gg_cart', JSON.stringify(cart));
+    localStorage.setItem('gg_wish', JSON.stringify(wish));
+  } catch (error) {
+    console.error('Save error:', error);
   }
 
   draw();
 
-  if ($('#d').open && view === 'cart') {
+  if ($('#d')?.open && view === 'cart') {
     openList('cart');
   }
 }
 
-function qty(id,n){
+/* Update product quantity */
+function qty(id, n) {
+  id = Number(id);
+  n = Number(n);
+
+  const product = P.find(p => p.id === id);
+
+  if (!product || !Number.isFinite(n)) return;
+
   const current = Number(cart[id] || 0);
-  const next = current + Number(n);
+  const next = current + Math.trunc(n);
 
   if (next <= 0) {
     delete cart[id];
@@ -45,52 +263,928 @@ function qty(id,n){
 
   draw();
 
-  if ($('#d').open && view === 'cart') {
+  if ($('#d')?.open && view === 'cart') {
     openList('cart');
   }
 }
-function like(id){wish=wish.includes(id)?wish.filter(x=>x!=id):[...wish,id];save()}
-function pimg(p){return `<span class="thumb"><span>${p.emoji}</span><img src="${p.image}" alt="${p.name}" onerror="this.remove()"></span>`}
-function show(id){const p=P.find(x=>x.id==id);view='';modal(`<div class="pv">${pic(p)}<div><small>${p.cat}</small><h2>${p.name}</h2><strong>${rs(p.price)}</strong><div class="about"><h4>About this gift</h4><p>${p.description}</p>${forWho(p)}</div><div class="qt"><span>Quantity</span><div><button type="button" aria-label="Less" onclick="step(-1)">−</button><input id="n" value="1" readonly aria-label="Quantity"><button type="button" aria-label="More" onclick="step(1)">+</button></div></div><button class="btn full" onclick="addOnce(${id},+$('#n').value||1);openList('cart')">Add to cart</button><button class="fav ${wish.includes(id)?'on':''}" aria-label="Wishlist" aria-pressed="${wish.includes(id)}" onclick="like(${id});this.classList.toggle('on');this.setAttribute('aria-pressed',wish.includes(${id}))"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button><ul class="info"><li><i>🎁</i>Free gift wrapping</li><li><i>💵</i>Cash on delivery</li><li><i>🚚</i>Free delivery above Rs. 3,000</li></ul></div></div><h3>Related products</h3><div class="rel">${P.filter(x=>x.cat==p.cat&&x.id!=id).slice(0,3).map(x=>`<button onclick="show(${x.id})">${pimg(x)}<b>${x.name}</b><em>${rs(x.price)}</em></button>`).join('')}</div>`,'product')}
-function openList(t){view=t;const c=t=='cart',l=P.filter(p=>c?cart[p.id]:wish.includes(p.id)),sum=l.reduce((a,p)=>a+p.price*(cart[p.id]||0),0);
-const rows=l.map(p=>`<div class="line"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pimg(p)}</button><div><b>${p.name}</b><p>${rs(p.price)}</p>${c?`<div class="step"><button onclick="qty(${p.id},-1)" aria-label="Less">−</button>${cart[p.id]}<button onclick="qty(${p.id},1)" aria-label="More">+</button></div>`:`<button class="pill ${cart[p.id]?'in':''}" onclick="addOnce(${p.id})">${cart[p.id]?'✓ Added to cart':'Add to cart'}</button>`}</div><button class="x" onclick="${c?`qty(${p.id},-${cart[p.id]})`:`like(${p.id})`}" aria-label="Remove">✕</button></div>`).join('');
-const bar=c&&l.length?`<div class="sum"><p>${sum>3000?'You get free delivery.':'Free delivery on orders above Rs. 3,000.'}</p><progress max="3000" value="${sum}"></progress><h3><span>Subtotal</span><span>${rs(sum)}</span></h3><button class="btn full" onclick="checkout()">Checkout</button></div>`:'';
-modal(`<h2>${c?'Your cart':'Your wishlist'}</h2>${rows||'<div class="empty">Nothing here yet.<br><button class="btn" onclick="$(\'#d\').close();go(\'All\')">Browse gifts</button></div>'}${bar}`,'drawer')}
-function modal(h,k){const d=$('#d');const fresh=!d.open||d.className!==k;d.className=k;d.style.transform=d.style.transition='';d.innerHTML='<i class="grab"></i><form method="dialog" class="close"><button aria-label="Close">✕</button></form>'+h;if(!d.open)d.showModal();if(fresh)rise(d)}
-function tag(t){go('All');$('#s').value=t;draw();$('#shop').scrollIntoView()}
-function pick(w){who=w;cat='All';max=99999;draw();$('#shop').scrollIntoView()}
-$('#fp').onchange=e=>{max=+e.target.value;draw()};$('#fw').onchange=e=>{who=e.target.value;draw()};
-$('#s').oninput=()=>{F={r:[],c:[],k:[],s:false,m:0};cat='All';who='';max=99999;draw();suggest()};$('#sort').onchange=draw;
-const SYN={ghari:'watch',kitab:'book',kitaab:'book',khushbu:'perfume',itar:'perfume',attar:'perfume',batwa:'wallet',basta:'backpack',bag:'backpack',chasma:'sunglasses',ainak:'sunglasses',mombatti:'candle',meetha:'chocolate',bottal:'bottle',headphone:'earbuds',headphones:'earbuds',ammi:'mother',abbu:'father',dost:'friend',biwi:'wife',shohar:'husband'};
-const SKIP='for the a ke ka ki liye gift gifts under below tak se kam rs rupees'.split(' ');
-function near(a,b){const m=a.length>6?2:a.length>3?1:0;if(Math.abs(a.length-b.length)>m)return false;let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let d=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(t+1,r[j-1]+1,d+(a[i-1]!=b[j-1]));d=t}}return r[b.length]<=m}
-function parse(q){let lim=Infinity;q=q.replace(/,/g,'').replace(/\d{3,}/,n=>{lim=+n;return ''});return{lim,w:q.split(/[^a-z]+/).filter(x=>x&&!SKIP.includes(x)&&!(x.length>1&&'gifts'.startsWith(x))).map(x=>SYN[x]||x)}}
-const hit=(t,x)=>t.toLowerCase().split(/[^a-z]+/).some(v=>v==x||v==x+'s'||x==v+'s'||v.startsWith(x)||near(x,v));
-function found(p,q){const s=parse(q);return p.price<=s.lim&&s.w.every(x=>hit(p.name+' '+p.cat+' '+p.tags.join(' '),x))}
-function score(p,q){return parse(q).w.filter(x=>hit(p.name,x)).length}
-function checkout(){view='';modal(`<h2>Delivery details</h2><form class="order" onsubmit="send(event)"><input name="n" required placeholder="Full name" aria-label="Full name"><input name="p" type="tel" required pattern="[0-9+ -]{10,15}" placeholder="Phone number" aria-label="Phone number"><input name="c" required placeholder="City" aria-label="City"><textarea name="a" required rows="3" placeholder="Full address" aria-label="Address"></textarea><p class="note">Payment: cash on delivery. Delivery is free above Rs. 3,000; for smaller orders we confirm the charge on WhatsApp.</p><button class="btn full">Send order on WhatsApp</button></form>`,'drawer');fill(get('gg_user',{}))}
-function send(e){e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),l=P.filter(p=>cart[p.id]);if(!l.length)return;const m=['New order',...l.map(p=>`${cart[p.id]} x ${p.name} = ${rs(p.price*cart[p.id])}`),'Subtotal: '+rs(l.reduce((a,p)=>a+p.price*cart[p.id],0)),'Name: '+v.n,'Phone: '+v.p,'City: '+v.c,'Address: '+v.a,'Payment: Cash on delivery'].join('\n');window.open('https://wa.me/923417764028?text='+encodeURIComponent(m),'_blank');e.target.querySelector('.note').textContent='WhatsApp opened. Press send there to place your order.'}
-const inp=(n,t,l,x='')=>`<input name="${n}" type="${t}" required ${x} placeholder="${l} *" aria-label="${l}">`,pw=(n,l)=>`<div class="pw">${inp(n,'password',l,'minlength="8"')}<button type="button" aria-label="Show password" onclick="const i=this.previousElementSibling,s=i.type=='password';i.type=s?'text':'password';this.classList.toggle('open',s);this.setAttribute('aria-label',s?'Hide password':'Show password')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>`;
-const social=()=>`<p class="or">or continue with</p><div class="soc">${[['Google','G','#ea4335'],['Facebook','f','#1877f2'],['Twitter (X)','𝕏','#111']].map(([n,i,c])=>`<button type="button" aria-label="${n}" style="color:${c}" onclick="toast('${n} sign-in is not set up yet','info')">${i}</button>`).join('')}</div>`;
-function account(mode){view='';const up=mode!='in';
-modal(`<div class="acc"><h2>Welcome</h2><p>${up?'Create your account':'Sign in to your account'}</p><form class="order" onsubmit="${up?'saveUser':'signIn'}(event)">${up?inp('f','text','First name')+inp('l','text','Last name')+inp('e','email','Email')+inp('p','tel','Phone number')+inp('c','text','City')+pw('pw','Password')+pw('pw2','Confirm password')+`<label class="chk"><input type="checkbox" required>I agree to the <a href="#privacy" onclick="event.preventDefault();goTo('privacy')">privacy policy</a></label>`:inp('e','email','Email')+pw('pw','Password')}<button class="btn full">${up?'Sign up':'Sign in'}</button></form>${social()}<p>${up?'Already have an account?':"Don't have an account?"} <button class="lnk" onclick="account('${up?'in':'up'}')">${up?'Sign in':'Sign up'}</button></p><p class="note">Demo: online accounts are not active yet. Your password is not saved or sent.</p></div>`,'drawer')}
-function signIn(e){e.preventDefault();e.target.reset();toast('Sign-in is not active yet','info')}
-function fill(u){for(const k in u){const e=$('#d .order [name="'+k+'"]');if(e)e.value=u[k]}}
-function saveUser(e){e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));if(v.pw!==v.pw2){toast('Passwords do not match','info');return}delete v.pw;delete v.pw2;v.n=v.f+' '+v.l;try{localStorage.gg_user=JSON.stringify(v)}catch(x){toast('Could not save details','info');return}$('#d').close();toast('Details saved on this device')}
-function openHash(){const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=='DETAILS')e.open=true}
-onhashchange=openHash;openHash();
-function sheet(t,s,x){view='';modal(`<h2>${t}</h2><p class="sub">${s}</p>${x}`,'drawer menu')}
-const count=f=>P.filter(f).length+' gifts';
-function categories(){const E={Tech:'🎧',Fashion:'👜',Home:'🕯️',Books:'📚',Treats:'🍫',Fitness:'🧘'},all=[...new Set(P.map(p=>p.cat))];
-sheet('Categories','What are you looking for?',`<div class="tiles">${all.map(x=>`<button onclick="$('#d').close();go('${x}')"><i>${E[x]||'🎁'}</i><b>${x}</b><small>${count(p=>p.cat==x)}</small></button>`).join('')}</div><button class="btn full" onclick="$('#d').close();go('All')">View all ${P.length} gifts</button><button class="alt full" onclick="helpBox()">Help, returns and contact</button>`)}
-function budget(){sheet('Your budget','Pick a price range and see matching gifts.',`<div class="tiles two">${[1500,2500,3500,99999].map(n=>`<button onclick="pickBudget(${n})"><small>${n<99999?'Up to':'No limit'}</small><b>${n<99999?rs(n):'Any price'}</b><small>${count(p=>p.price<=n)}</small></button>`).join('')}</div>`)}
-function pickBudget(n){$('#d').close();go('All');max=n;draw()}
-function helpBox(){sheet('Help centre','How can we help you?',`<div class="list">${[['faq','💬','Common questions','Delivery, payment and wrapping'],['returns','↩️','Returns','Returns and exchanges'],['privacy','🔒','Privacy','How your details are kept'],['contact','📞','Contact us','WhatsApp and email']].map(([i,e,t,s])=>`<button onclick="goTo('${i}')"><i>${e}</i><span><b>${t}</b><small>${s}</small></span><em>›</em></button>`).join('')}</div><a class="btn full chat" href="https://wa.me/923417764028" target="_blank" rel="noopener">Chat on WhatsApp</a>`)}
-function goTo(i){$('#d').close();const e=document.getElementById(i);if(e.tagName=='DETAILS')e.open=true;e.scrollIntoView()}
-function go(c){F={r:[],c:[],k:[],s:false,m:0};cat=c;who='';max=99999;$('#s').value='';draw();$('#shop').scrollIntoView()}
-function rail(){$('#rail').innerHTML=[2,19,13,5,8,15,4,18].map(i=>P.find(p=>p.id==i)).map(p=>`<article class="card"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pic(p)}</button><h3>${p.name}</h3><small>${p.cat}</small><div class="row"><b>${rs(p.price)}</b><button class="add" data-add="${p.id}" onclick="addOnce(${p.id})">+</button></div></article>`).join('')}
-const sl=$('#sl');function dots(){const n=Math.round(sl.scrollLeft/sl.clientWidth);$('#dots').innerHTML=[0,1,2].map(i=>`<button class="${i==n?'on':''}" aria-label="Slide ${i+1}" onclick="sl.scrollTo({left:${i}*sl.clientWidth,behavior:'smooth'})"></button>`).join('')}
-sl.onscroll=dots;dots();rail();draw();
+/* ==========================================
+   GIFTGURU - PRODUCT DETAILS & WISHLIST
+========================================== */
+
+function like(id) {
+  id = Number(id);
+
+  if (!P.some(p => p.id === id)) return;
+
+  wish = wish.includes(id)
+    ? wish.filter(x => x !== id)
+    : [...wish, id];
+
+  save();
+}
+
+function pimg(p) {
+  return `
+    <span class="thumb">
+      <span>${p.emoji || '🎁'}</span>
+      <img
+        src="${p.image || ''}"
+        alt="${p.name}"
+        loading="lazy"
+        onerror="this.remove()"
+      >
+    </span>
+  `;
+}
+
+/* Product details */
+function show(id) {
+  const p = P.find(x => x.id === Number(id));
+  if (!p) return;
+
+  view = '';
+
+  modal(`
+    <div class="pv">
+      ${pic(p)}
+
+      <div>
+        <small>${p.cat}</small>
+        <h2>${p.name}</h2>
+        <strong>${rs(p.price)}</strong>
+
+        <div class="about">
+          <h4>About this gift</h4>
+          <p>${p.description || 'A thoughtful gift for someone special.'}</p>
+          ${forWho(p)}
+        </div>
+
+        <div class="qt">
+          <span>Quantity</span>
+          <div>
+            <button type="button" aria-label="Less" onclick="step(-1)">−</button>
+            <input id="n" value="1" readonly aria-label="Quantity">
+            <button type="button" aria-label="More" onclick="step(1)">+</button>
+          </div>
+        </div>
+
+        <button
+          class="btn full"
+          onclick="addOnce(${p.id}, Number($('#n')?.value || 1));openList('cart')"
+        >Add to cart</button>
+
+        <button
+          class="fav ${wish.includes(p.id) ? 'on' : ''}"
+          aria-label="Wishlist"
+          aria-pressed="${wish.includes(p.id)}"
+          onclick="
+            like(${p.id});
+            this.classList.toggle('on',wish.includes(${p.id}));
+            this.setAttribute('aria-pressed',wish.includes(${p.id}));
+          "
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>
+          </svg>
+        </button>
+
+        <ul class="info">
+          <li><i>🎁</i>Free gift wrapping</li>
+          <li><i>💵</i>Cash on delivery</li>
+          <li><i>🚚</i>Free delivery above Rs. 3,000</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Related products</h3>
+
+    <div class="rel">
+      ${P.filter(x => x.cat === p.cat && x.id !== p.id)
+        .slice(0, 3)
+        .map(x => `
+          <button onclick="show(${x.id})">
+            ${pimg(x)}
+            <b>${x.name}</b>
+            <em>${rs(x.price)}</em>
+          </button>
+        `).join('')}
+    </div>
+  `, 'product');
+}
+
+/* ==========================================
+   CART & WISHLIST PAGE
+========================================== */
+
+function openList(t) {
+  const isCart = t === 'cart';
+
+  view = t;
+
+  const list = P.filter(p =>
+    isCart ? Boolean(cart[p.id]) : wish.includes(p.id)
+  );
+
+  const sum = list.reduce(
+    (total, p) => total + p.price * (cart[p.id] || 0),
+    0
+  );
+
+  const rows = list.map(p => `
+    <div class="line">
+
+      <button
+        onclick="show(${p.id})"
+        aria-label="View ${p.name}"
+      >${pimg(p)}</button>
+
+      <div>
+        <b>${p.name}</b>
+        <p>${rs(p.price)}</p>
+
+        ${isCart
+          ? `
+            <div class="step">
+              <button onclick="qty(${p.id},-1)" aria-label="Less">−</button>
+              ${cart[p.id]}
+              <button onclick="qty(${p.id},1)" aria-label="More">+</button>
+            </div>
+          `
+          : `
+            <button
+              class="pill ${cart[p.id] ? 'in' : ''}"
+              onclick="addOnce(${p.id})"
+            >
+              ${cart[p.id] ? '✓ Added to cart' : 'Add to cart'}
+            </button>
+          `
+        }
+      </div>
+
+      <button
+        class="x"
+        onclick="${isCart
+          ? `qty(${p.id},-${cart[p.id]})`
+          : `like(${p.id})`
+        }"
+        aria-label="Remove"
+      >✕</button>
+
+    </div>
+  `).join('');
+
+  const bar = isCart && list.length
+    ? `
+      <div class="sum">
+        <p>
+          ${sum > 3000
+            ? 'You get free delivery.'
+            : 'Free delivery on orders above Rs. 3,000.'
+          }
+        </p>
+
+        <progress max="3000" value="${Math.min(sum, 3000)}"></progress>
+
+        <h3>
+          <span>Subtotal</span>
+          <span>${rs(sum)}</span>
+        </h3>
+
+        <button class="btn full" onclick="checkout()">
+          Checkout
+        </button>
+      </div>
+    `
+    : '';
+
+  modal(`
+    <h2>${isCart ? 'Your cart' : 'Your wishlist'}</h2>
+
+    ${rows || `
+      <div class="empty">
+        Nothing here yet.<br>
+        <button
+          class="btn"
+          onclick="$('#d').close();go('All')"
+        >Browse gifts</button>
+      </div>
+    `}
+
+    ${bar}
+  `, 'drawer');
+}
+
+/* ==========================================
+   MODAL SYSTEM
+========================================== */
+
+function modal(h, k) {
+  const d = $('#d');
+  if (!d) return;
+
+  const fresh = !d.open || d.className !== k;
+
+  d.className = k;
+  d.style.transform = '';
+  d.style.transition = '';
+
+  d.innerHTML = `
+    <i class="grab"></i>
+    <form method="dialog" class="close">
+      <button aria-label="Close">✕</button>
+    </form>
+    ${h}
+  `;
+
+  if (!d.open) d.showModal();
+
+  if (fresh && typeof rise === 'function') {
+    rise(d);
+  }
+}
+
+/* ==========================================
+   SEARCH & FILTER CONTROLS
+========================================== */
+
+function tag(t) {
+  go('All');
+
+  const search = $('#s');
+  if (search) search.value = t;
+
+  draw();
+
+  $('#shop')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+function pick(w) {
+  who = w;
+  cat = 'All';
+  max = 99999;
+
+  draw();
+
+  $('#shop')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+if ($('#fp')) {
+  $('#fp').onchange = e => {
+    max = Number(e.target.value) || 99999;
+    draw();
+  };
+}
+
+if ($('#fw')) {
+  $('#fw').onchange = e => {
+    who = e.target.value;
+    draw();
+  };
+}
+
+const SYN = {
+  ghari: 'watch',
+  kitab: 'book',
+  kitaab: 'book',
+  khushbu: 'perfume',
+  itar: 'perfume',
+  attar: 'perfume',
+  batwa: 'wallet',
+  basta: 'backpack',
+  bag: 'backpack',
+  chasma: 'sunglasses',
+  ainak: 'sunglasses',
+  mombatti: 'candle',
+  meetha: 'chocolate',
+  bottal: 'bottle',
+  headphone: 'earbuds',
+  headphones: 'earbuds',
+  ammi: 'mother',
+  abbu: 'father',
+  dost: 'friend',
+  biwi: 'wife',
+  shohar: 'husband'
+};
+
+const SKIP = 'for the a ke ka ki liye gift gifts under below tak se kam rs rupees'
+  .split(' ');
+
+/* Fuzzy word matching */
+function near(a, b) {
+  const m = a.length > 6 ? 2 : a.length > 3 ? 1 : 0;
+
+  if (Math.abs(a.length - b.length) > m) return false;
+
+  let r = [...Array(b.length + 1).keys()];
+
+  for (let i = 1; i <= a.length; i++) {
+    let d = r[0];
+    r[0] = i;
+
+    for (let j = 1; j <= b.length; j++) {
+      const t = r[j];
+
+      r[j] = Math.min(
+        t + 1,
+        r[j - 1] + 1,
+        d + (a[i - 1] !== b[j - 1] ? 1 : 0)
+      );
+
+      d = t;
+    }
+  }
+
+  return r[b.length] <= m;
+}
+
+/* Search query parser */
+function parse(q) {
+  let lim = Infinity;
+
+  q = String(q || '')
+    .toLowerCase()
+    .replace(/,/g, '')
+    .replace(/\d{3,}/, n => {
+      lim = Number(n);
+      return '';
+    });
+
+  const words = q
+    .split(/[^a-z]+/)
+    .filter(x =>
+      x &&
+      !SKIP.includes(x) &&
+      !(x.length > 1 && 'gifts'.startsWith(x))
+    )
+    .map(x => SYN[x] || x);
+
+  return { lim, w: words };
+}
+
+/* Match product text */
+const hit = (text, word) =>
+  String(text || '')
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .some(v =>
+      v === word ||
+      v === word + 's' ||
+      word === v + 's' ||
+      v.startsWith(word) ||
+      near(word, v)
+    );
+
+function found(p, q) {
+  const s = parse(q);
+
+  const searchable = [
+    p.name,
+    p.cat,
+    ...(Array.isArray(p.tags) ? p.tags : [])
+  ].join(' ');
+
+  return p.price <= s.lim &&
+    s.w.every(x => hit(searchable, x));
+}
+
+function score(p, q) {
+  return parse(q).w.filter(x =>
+    hit(p.name, x)
+  ).length;
+}
+
+/* ==========================================
+   CHECKOUT
+========================================== */
+
+function checkout() {
+  view = '';
+
+  modal(`
+    <h2>Delivery details</h2>
+
+    <form class="order" onsubmit="send(event)">
+
+      <input
+        name="n"
+        required
+        maxlength="100"
+        placeholder="Full name"
+        aria-label="Full name"
+      >
+
+      <input
+        name="p"
+        type="tel"
+        required
+        pattern="[0-9+ -]{10,15}"
+        placeholder="Phone number"
+        aria-label="Phone number"
+      >
+
+      <input
+        name="c"
+        required
+        maxlength="80"
+        placeholder="City"
+        aria-label="City"
+      >
+
+      <textarea
+        name="a"
+        required
+        maxlength="500"
+        rows="3"
+        placeholder="Full address"
+        aria-label="Address"
+      ></textarea>
+
+      <p class="note">
+        Payment: cash on delivery.
+        Delivery is free above Rs. 3,000;
+        for smaller orders we confirm the charge on WhatsApp.
+      </p>
+
+      <button class="btn full">
+        Send order on WhatsApp
+      </button>
+
+    </form>
+  `, 'drawer');
+
+  fill(get('gg_user', {}));
+}
+
+/* Send order through WhatsApp */
+function send(e) {
+  e.preventDefault();
+
+  const form = e.target;
+
+  if (!form.reportValidity()) return;
+
+  const v = Object.fromEntries(new FormData(form));
+
+  const list = P.filter(p => cart[p.id]);
+
+  if (!list.length) {
+    toast('Your cart is empty', 'info');
+    return;
+  }
+
+  const subtotal = list.reduce(
+    (total, p) => total + p.price * cart[p.id],
+    0
+  );
+
+  const message = [
+    'New GiftGuru order',
+    '',
+    ...list.map(p =>
+      `${cart[p.id]} x ${p.name} = ${rs(p.price * cart[p.id])}`
+    ),
+    '',
+    'Subtotal: ' + rs(subtotal),
+    '',
+    'Name: ' + v.n,
+    'Phone: ' + v.p,
+    'City: ' + v.c,
+    'Address: ' + v.a,
+    'Payment: Cash on delivery'
+  ].join('\n');
+
+  const url = 'https://wa.me/923417764028?text=' +
+    encodeURIComponent(message);
+
+  const opened = window.open(url, '_blank', 'noopener');
+
+  const note = form.querySelector('.note');
+
+  if (note) {
+    note.textContent = opened
+      ? 'WhatsApp opened. Press send there to place the order.'
+      : 'Please allow pop-ups and try again.';
+  }
+}
+
+/* ==========================================
+   ACCOUNT DEMO
+========================================== */
+
+const inp = (n, t, l, x = '') => `
+  <input
+    name="${n}"
+    type="${t}"
+    required
+    ${x}
+    placeholder="${l} *"
+    aria-label="${l}"
+  >
+`;
+
+const pw = (n, l) => `
+  <div class="pw">
+    ${inp(n, 'password', l, 'minlength="8"')}
+
+    <button
+      type="button"
+      aria-label="Show password"
+      onclick="
+        const i=this.previousElementSibling;
+        const s=i.type==='password';
+        i.type=s?'text':'password';
+        this.classList.toggle('open',s);
+        this.setAttribute('aria-label',s?'Hide password':'Show password');
+      "
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        aria-hidden="true"
+      >
+        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+        <path class="slash" d="M4 4l16 16"/>
+      </svg>
+    </button>
+  </div>
+`;
+
+const social = () => `
+  <p class="or">or continue with</p>
+
+  <div class="soc">
+    ${[
+      ['Google', 'G', '#ea4335'],
+      ['Facebook', 'f', '#1877f2'],
+      ['Twitter (X)', '𝕏', '#111']
+    ].map(([name, icon, color]) => `
+      <button
+        type="button"
+        aria-label="${name}"
+        style="color:${color}"
+        onclick="toast('${name} sign-in is not set up yet','info')"
+      >${icon}</button>
+    `).join('')}
+  </div>
+`;
+
+function account(mode) {
+  view = '';
+
+  const up = mode !== 'in';
+
+  modal(`
+    <div class="acc">
+      <h2>Welcome</h2>
+
+      <p>
+        ${up
+          ? 'Create your account'
+          : 'Sign in to your account'
+        }
+      </p>
+
+      <form
+        class="order"
+        onsubmit="${up ? 'saveUser' : 'signIn'}(event)"
+      >
+        ${up
+          ? inp('f', 'text', 'First name') +
+            inp('l', 'text', 'Last name') +
+            inp('e', 'email', 'Email') +
+            inp('p', 'tel', 'Phone number') +
+            inp('c', 'text', 'City') +
+            pw('pw', 'Password') +
+            pw('pw2', 'Confirm password') +
+            `
+              <label class="chk">
+                <input type="checkbox" required>
+                I agree to the
+                <a
+                  href="#privacy"
+                  onclick="event.preventDefault();goTo('privacy')"
+                >privacy policy</a>
+              </label>
+            `
+          : inp('e', 'email', 'Email') +
+            pw('pw', 'Password')
+        }
+
+        <button class="btn full">
+          ${up ? 'Sign up' : 'Sign in'}
+        </button>
+      </form>
+
+      ${social()}
+
+      <p>
+        ${up
+          ? 'Already have an account?'
+          : "Don't have an account?"
+        }
+
+        <button
+          class="lnk"
+          onclick="account('${up ? 'in' : 'up'}')"
+        >${up ? 'Sign in' : 'Sign up'}</button>
+      </p>
+
+      <p class="note">
+        Demo: online accounts are not active yet.
+        Your password is not saved or sent.
+      </p>
+    </div>
+  `, 'drawer');
+}
+
+function signIn(e) {
+  e.preventDefault();
+  e.target.reset();
+  toast('Sign-in is not active yet', 'info');
+}
+
+function fill(u) {
+  if (!u || typeof u !== 'object') return;
+
+  for (const k in u) {
+    const input = $('#d .order [name="' + k + '"]');
+    if (input) input.value = u[k];
+  }
+}
+
+function saveUser(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const v = Object.fromEntries(new FormData(form));
+
+  if (v.pw !== v.pw2) {
+    toast('Passwords do not match', 'info');
+    return;
+  }
+
+  /* Never save passwords in localStorage */
+  delete v.pw;
+  delete v.pw2;
+
+  v.n = `${v.f} ${v.l}`.trim();
+
+  try {
+    localStorage.setItem('gg_user', JSON.stringify(v));
+  } catch (error) {
+    toast('Could not save details', 'info');
+    return;
+  }
+
+  $('#d')?.close();
+  toast('Details saved on this device');
+}
+
+/* ==========================================
+   HASH & INFORMATION PAGES
+========================================== */
+
+function openHash() {
+  if (!location.hash) return;
+
+  const element = document.getElementById(
+    location.hash.slice(1)
+  );
+
+  if (element && element.tagName === 'DETAILS') {
+    element.open = true;
+  }
+}
+
+window.addEventListener('hashchange', openHash);
+openHash();
+
+function sheet(t, s, x) {
+  view = '';
+
+  modal(`
+    <h2>${t}</h2>
+    <p class="sub">${s}</p>
+    ${x}
+  `, 'drawer menu');
+}
+
+const count = f =>
+  P.filter(f).length + ' gifts';
+
+function categories() {
+  const E = {
+    Tech: '🎧',
+    Fashion: '👜',
+    Home: '🕯️',
+    Books: '📚',
+    Treats: '🍫',
+    Fitness: '🧘'
+  };
+
+  const all = [...new Set(P.map(p => p.cat))];
+
+  sheet(
+    'Categories',
+    'What are you looking for?',
+    `
+      <div class="tiles">
+        ${all.map(x => `
+          <button onclick="$('#d').close();go('${x}')">
+            <i>${E[x] || '🎁'}</i>
+            <b>${x}</b>
+            <small>${count(p => p.cat === x)}</small>
+          </button>
+        `).join('')}
+      </div>
+
+      <button
+        class="btn full"
+        onclick="$('#d').close();go('All')"
+      >View all ${P.length} gifts</button>
+
+      <button class="alt full" onclick="helpBox()">
+        Help, returns and contact
+      </button>
+    `
+  );
+}
+
+function budget() {
+  sheet(
+    'Your budget',
+    'Pick a price range and see matching gifts.',
+    `
+      <div class="tiles two">
+        ${[1500, 2500, 3500, 99999].map(n => `
+          <button onclick="pickBudget(${n})">
+            <small>${n < 99999 ? 'Up to' : 'No limit'}</small>
+            <b>${n < 99999 ? rs(n) : 'Any price'}</b>
+            <small>${count(p => p.price <= n)}</small>
+          </button>
+        `).join('')}
+      </div>
+    `
+  );
+}
+
+function pickBudget(n) {
+  $('#d')?.close();
+  go('All');
+
+  max = Number(n) || 99999;
+  draw();
+}
+
+function helpBox() {
+  sheet(
+    'Help centre',
+    'How can we help you?',
+    `
+      <div class="list">
+        ${[
+          ['faq', '💬', 'Common questions', 'Delivery, payment and wrapping'],
+          ['returns', '↩️', 'Returns', 'Returns and exchanges'],
+          ['privacy', '🔒', 'Privacy', 'How your details are kept'],
+          ['contact', '📞', 'Contact us', 'WhatsApp and email']
+        ].map(([id, icon, title, sub]) => `
+          <button onclick="goTo('${id}')">
+            <i>${icon}</i>
+            <span>
+              <b>${title}</b>
+              <small>${sub}</small>
+            </span>
+            <em>›</em>
+          </button>
+        `).join('')}
+      </div>
+
+      <a
+        class="btn full chat"
+        href="https://wa.me/923417764028"
+        target="_blank"
+        rel="noopener"
+      >Chat on WhatsApp</a>
+    `
+  );
+}
+
+function goTo(i) {
+  $('#d')?.close();
+
+  const element = document.getElementById(i);
+
+  if (!element) {
+    toast('This information is not available', 'info');
+    return;
+  }
+
+  if (element.tagName === 'DETAILS') {
+    element.open = true;
+  }
+
+  element.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ==========================================
+   CATEGORY NAVIGATION
+========================================== */
+
+function go(c) {
+  F = {
+    r: [],
+    c: [],
+    k: [],
+    s: false,
+    m: 0
+  };
+
+  cat = c;
+  who = '';
+  max = 99999;
+
+  const search = $('#s');
+  if (search) search.value = '';
+
+  draw();
+
+  $('#shop')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ==========================================
+   FEATURED PRODUCT RAIL
+========================================== */
+
+function rail() {
+  const element = $('#rail');
+  if (!element) return;
+
+  element.innerHTML = [2, 19, 13, 5, 8, 15, 4, 18]
+    .map(id => P.find(p => p.id === id))
+    .filter(Boolean)
+    .map(p => `
+      <article class="card">
+
+        <button
+          onclick="show(${p.id})"
+          aria-label="View ${p.name}"
+        >${pic(p)}</button>
+
+        <h3>${p.name}</h3>
+        <small>${p.cat}</small>
+
+        <div class="row">
+          <b>${rs(p.price)}</b>
+          <button
+            class="add"
+            data-add="${p.id}"
+            onclick="addOnce(${p.id})"
+          >+</button>
+        </div>
+
+      </article>
+    `).join('');
+}
+
+/* ==========================================
+   HERO SLIDER DOTS
+========================================== */
+
+const sl = $('#sl');
+
+function dots() {
+  if (!sl || !$('#dots')) return;
+
+  const n = sl.clientWidth
+    ? Math.round(sl.scrollLeft / sl.clientWidth)
+    : 0;
+
+  $('#dots').innerHTML = [0, 1, 2]
+    .map(i => `
+      <button
+        class="${i === n ? 'on' : ''}"
+        aria-label="Slide ${i + 1}"
+        onclick="sl.scrollTo({
+          left: ${i} * sl.clientWidth,
+          behavior: 'smooth'
+        })"
+      ></button>
+    `).join('');
+}
+
+if (sl) {
+  sl.addEventListener('scroll', dots, { passive: true });
+}
+
+dots();
+rail();
+draw();
+
 function mark(sel,el){document.querySelectorAll(sel).forEach(x=>x.classList.toggle('active',x==el))}
 mark('.nav>*',$('.nav .all'));mark('.dock>*',$('.dock>a'));
 document.addEventListener('click',e=>{const n=e.target.closest('.nav>*'),d=e.target.closest('.dock>*');if(n)mark('.nav>*',n);if(d)mark('.dock>*',d)});
@@ -120,7 +1214,7 @@ function findNow(){scrollTo({top:0});$('#s').focus({preventScroll:true})}
 draw();
 $('#d').addEventListener('close',()=>mark('.dock>*',$('.dock>a')));
 let tt;function toast(m,type){const t=$('#toast');t.textContent=(type=='info'?'ℹ ':'✓ ')+m;try{if(t.matches(':popover-open'))t.hidePopover();t.showPopover()}catch(e){}t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>{t.classList.remove('show');try{t.hidePopover()}catch(e){}},2200)}
-function addOnce(id,n=1){if(cart[id]){toast('Already in your bag','info');return}cart[id]=n;save();toast(P.find(p=>p.id==id).name+' added to bag')}
+function addOnce(id,n=1){if(cart[id]){toast('Already in your bag','info');return}cart[id]=n;save();toast((P.find(p=>p.id==id)?.name||'Product')+' added to bag')}
 const like0=like;like=id=>{like0(id);toast(wish.includes(id)?'Saved to wishlist':'Removed from wishlist')};
 function sync(){document.querySelectorAll('[data-add]').forEach(b=>{const on=!!cart[b.dataset.add];b.classList.toggle('in',on);b.textContent=on?'✓':'+';b.setAttribute('aria-label',on?'In bag':'Add to bag')})}
 const draw0=draw;draw=()=>{draw0();sync()};draw();
@@ -185,9 +1279,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sbox,.dock'))$('#su
 function step(n){const i=$('#n');i.value=Math.min(20,Math.max(1,+i.value+n))}
 
 function forWho(p){const L={wife:'Wife',husband:'Husband',mother:'Mother',father:'Father',friend:'Friend',brother:'Brother',student:'Students',birthday:'Birthday',anniversary:'Anniversary',eid:'Eid'},l=(p.tags||[]).filter(t=>L[t]);return l.length?`<h4>Perfect for</h4><div class="for">${l.map(t=>`<span>${L[t]}</span>`).join('')}</div>`:''}
-const addOnce0=addOnce;addOnce=(id,n)=>{addOnce0(id,n);sync()};
-(()=>{const r=$('#rail');new MutationObserver(sync).observe(r,{childList:true});sync();
-})();
+const addOnce0=addOnce;addOnce=(id,n=1)=>{addOnce0(id,n);sync()};
+(()=>{const r=$('#rail');if(r)new MutationObserver(sync).observe(r,{childList:true});sync()})();
 (()=>{const E={Tech:'🎧',Fashion:'👜',Home:'🕯️',Books:'📚',Treats:'🍫',Fitness:'🧘'};
 const u=get('gg_user',{}),h=new Date().getHours(),hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
 const g=document.createElement('div');g.className='greet';g.innerHTML='<i></i><p><small></small><b>Find the perfect gift</b></p>';
@@ -197,21 +1290,24 @@ document.querySelectorAll('.slide>div').forEach(d=>d.insertAdjacentHTML('afterbe
 const c=document.createElement('div');c.className='rounds';$('#dots').after(c);
 const CAT={Tech:3394650,Home:6683024,Fashion:15763948};window.rounds=()=>{c.innerHTML='<button class="allc" onclick="go(\'All\');$(\'#shop\').scrollIntoView()"><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg></i>All</button>'+[...new Set(P.map(p=>p.cat))].map(x=>{const p=P.find(y=>y.cat==x);return `<button onclick="go('${x}')"><i><span>${E[x]||'🎁'}</span><img src="${CAT[x]?`https://images.pexels.com/photos/${CAT[x]}/pexels-photo-${CAT[x]}.jpeg?auto=compress&cs=tinysrgb&w=240`:p.image}" data-own="${p.image}" alt="" onerror="if(this.dataset.own){this.src=this.dataset.own;delete this.dataset.own}else this.remove()"></i>${x}</button>`}).join('')};rounds();
 new MutationObserver(rounds).observe($('#rail'),{childList:true})})();
+
 /* filter: pills, two-sided price slider, live result count */
 const passF0=passF;passF=p=>passF0(p)&&(!F.l||p.price>=F.l);
 const prices=()=>[Math.min(...P.map(p=>p.price)),Math.max(...P.map(p=>p.price))];
 function readF(f){const v=new FormData(f),[lo,hi]=prices(),a=+v.get('l'),b=+v.get('m');return{F:{r:[],c:v.getAll('c'),k:v.getAll('k'),s:!!v.get('s'),l:Math.min(a,b)>lo?Math.min(a,b):0,m:Math.max(a,b)<hi?Math.max(a,b):0},who:v.get('who')}}
-function live(){const f=$('#d .ff'),x=readF(f),old=F,[lo,hi]=prices(),v=new FormData(f);F=x.F;const n=P.filter(p=>passF(p)&&(!x.who||p.tags.includes(x.who))).length;F=old;
+function live(){const f=$('#d .ff');if(!f)return;const x=readF(f),old=F,[lo,hi]=prices(),v=new FormData(f);F=x.F;const n=P.filter(p=>passF(p)&&(!x.who||(p.tags||[]).includes(x.who))).length;F=old;
 $('#pv').textContent=rs(Math.min(v.get('l'),v.get('m')))+' – '+rs(Math.max(v.get('l'),v.get('m')));$('#go').textContent=`Show ${n} results →`}
 filters=()=>{const [lo,hi]=prices(),pill=(n,v,on)=>`<label class="fp"><input type="checkbox" name="${n}" value="${v}" ${on?'checked':''}><span>${v}</span></label>`,range=(n,v)=>`<input type="range" name="${n}" min="${lo}" max="${hi}" value="${v}" aria-label="${n=='l'?'Minimum':'Maximum'} price">`;
 view='';modal(`<h2>Filters</h2><form class="ff" onsubmit="applyF(event)" oninput="live()"><h4>Category</h4><div class="pills">${[...new Set(P.map(p=>p.cat))].map(x=>pill('c',x,F.c.includes(x))).join('')}</div><h4>Price range <b id="pv"></b></h4><div class="dual">${range('l',F.l||lo)}${range('m',F.m||hi)}</div><h4>Color</h4><div class="sw">${Object.keys(HEX).map(x=>`<label><input type="checkbox" name="k" value="${x}" ${F.k.includes(x)?'checked':''}><i style="background:${HEX[x]}"></i>${x}</label>`).join('')}</div><label class="chk"><input type="checkbox" name="s" value="1" ${F.s?'checked':''}>In stock only</label><h4>For</h4><select name="who">${[...$('#fw').options].map(o=>`<option value="${o.value}" ${o.value==who?'selected':''}>${o.text}</option>`).join('')}</select><div class="apply"><button type="button" class="alt" onclick="$('#d').close();go('All')">Reset all</button><button class="btn" id="go"></button></div></form>`,'drawer');live()};
 applyF=e=>{e.preventDefault();const x=readF(e.target);F=x.F;who=x.who;cat='All';max=99999;$('#s').value='';draw();$('#d').close();$('#shop').scrollIntoView()};
+
 /* cart: trash button and clear totals */
 const openList0=openList;openList=t=>{openList0(t);if(t!='cart')return;
 document.querySelectorAll('#d .line .x').forEach(b=>b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>');
 const s=$('#d .sum');if(!s)return;const n=subtotal();s.innerHTML=totals(n)+'<button class="btn full" onclick="checkout()">Checkout →</button>'};
 const subtotal=()=>P.reduce((a,p)=>a+p.price*(cart[p.id]||0),0);
 const totals=n=>`<div class="tot"><p>Subtotal<b>${rs(n)}</b></p><p>Delivery<b>${n>3000?'Free':'Confirmed on WhatsApp'}</b></p><p class="big">${n>3000?'Total':'Total before delivery'}<b>${rs(n)}</b></p></div>`;
+
 /* checkout: details, review, then WhatsApp */
 const steps=i=>`<ol class="steps">${['Delivery','Review','WhatsApp'].map((t,k)=>`<li class="${k<i?'done':k==i?'now':''}"><i>${k<i?'✓':k+1}</i>${t}</li>`).join('')}</ol>`;
 let order={};
@@ -219,43 +1315,66 @@ checkout=()=>{view='';modal(`<h2>Checkout</h2>${steps(0)}<form class="order" ons
 function review(e){e.preventDefault();order=Object.fromEntries(new FormData(e.target));const n=subtotal();
 modal(`<h2>Checkout</h2>${steps(1)}<div class="box"><h4>Deliver to <button class="lnk" onclick="checkout()">Change</button></h4><p id="to"></p></div><div class="box"><h4>Your items</h4>${P.filter(p=>cart[p.id]).map(p=>`<p class="it"><span>${cart[p.id]} × ${p.name}</span><b>${rs(p.price*cart[p.id])}</b></p>`).join('')}</div><div class="box pay"><h4>Payment</h4><p>💵 Cash on delivery</p></div>${totals(n)}<button class="btn full" onclick="place()">Send order on WhatsApp</button><p class="note" id="sent"></p>`,'drawer checkout');$('#to').textContent=[order.n,order.p,order.a,order.c].join(', ')}
 function place(){const l=P.filter(p=>cart[p.id]);if(!l.length)return;const m=['New order',...l.map(p=>`${cart[p.id]} x ${p.name} = ${rs(p.price*cart[p.id])}`),'Subtotal: '+rs(subtotal()),'Name: '+order.n,'Phone: '+order.p,'City: '+order.c,'Address: '+order.a,'Payment: Cash on delivery'].join('\n');window.open('https://wa.me/923417764028?text='+encodeURIComponent(m),'_blank');$('#sent').textContent='WhatsApp opened. Press send there to place your order.'}
+
 /* glass bar: highlight the tapped item */
 const lit=el=>document.querySelectorAll('.gp>*').forEach(x=>x.classList.toggle('on',x==el));
 $('.gp').addEventListener('click',e=>{const t=e.target.closest('.gp>*');if(t)lit(t)});
 $('#d').addEventListener('close',()=>lit($('.gp>a')));
+
 /* hearts on Top picks cards too */
-function railHearts(){document.querySelectorAll('#rail .card').forEach(c=>{const id=+c.querySelector('[data-add]').dataset.add;let b=c.querySelector('.heart');if(!b){b=document.createElement('button');b.className='heart';b.setAttribute('aria-label','Wishlist');b.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>';b.onclick=()=>like(id);c.append(b)}b.classList.toggle('on',wish.includes(id))})}
+function railHearts(){document.querySelectorAll('#rail .card').forEach(c=>{const add=c.querySelector('[data-add]');if(!add)return;const id=+add.dataset.add;let b=c.querySelector('.heart');if(!b){b=document.createElement('button');b.className='heart';b.setAttribute('aria-label','Wishlist');b.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>';b.onclick=()=>like(id);c.append(b)}b.classList.toggle('on',wish.includes(id))})}
 const draw1=draw;draw=()=>{draw1();railHearts()};new MutationObserver(railHearts).observe($('#rail'),{childList:true});draw();
+
 /* wishlist as a photo grid with category tabs */
 let wtab='All';const HS='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>';
 const openList1=openList;openList=t=>{if(t!='wish'){openList1(t);return}view='wish';const all=P.filter(p=>wish.includes(p.id)),cats=['All',...new Set(all.map(p=>p.cat))];if(!cats.includes(wtab))wtab='All';const l=all.filter(p=>wtab=='All'||p.cat==wtab);
 modal(`<h2>Wishlist</h2><div class="wt">${cats.map(c=>`<button class="${c==wtab?'on':''}" onclick="wtab='${c}';openList('wish')">${c}</button>`).join('')}<span>${all.length} saved</span></div>${l.length?`<div class="grid wg">${l.map(p=>`<article class="card"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pic(p)}</button><small>${p.cat}</small><button class="heart on" onclick="like(${p.id})" aria-label="Remove">${HS}</button><h3>${p.name}</h3><div class="row"><b>${rs(p.price)}</b><button class="add" data-add="${p.id}" onclick="addOnce(${p.id})">+</button></div></article>`).join('')}</div>`:'<div class="empty">Tap a heart to save a gift here.</div>'}`,'drawer wishpage');sync()};
+
 /* first-visit welcome screens */
 (()=>{let seen;try{seen=localStorage.gg_seen}catch(e){}if(seen)return;
 const S=[['Gifts that<br>feel personal.','Thoughtful picks for every person and budget.',1229180],['Wrapped<br>for free.','Your present arrives ready to hand over.',10336057],['Pay when<br>it arrives.','Cash on delivery, order on WhatsApp.',4920957]];let i=0;
 const w=document.createElement('div');w.className='welcome';document.body.append(w);document.body.style.overflow='hidden';
 const done=()=>{w.remove();document.body.style.overflow='';try{localStorage.gg_seen=1}catch(e){}};
 const paint=()=>{const [t,s,id]=S[i];w.innerHTML=`<img src="https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" onerror="this.remove()"><div><p class="bars">${S.map((x,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</p><h2>${t}</h2><p>${s}</p><p class="acts2"><button class="nx">${i<2?'Next':'Start shopping'} →</button><button class="sk">Skip</button></p></div>`;w.querySelector('.nx').onclick=()=>{if(++i<S.length)paint();else done()};w.querySelector('.sk').onclick=done};paint()})();
+
 /* HD gift photos (Pexels); fall back to the previous photo if one fails */
 const HD=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1920`;
 function hd(img,id){const old=img.getAttribute('src');img.onerror=()=>{img.onerror=null;img.src=old};img.src=HD(id)}
 document.querySelectorAll('.slide>img').forEach((m,i)=>hd(m,[31496295,19791015,5486845][i]));
 const wel=document.querySelector('.welcome');if(wel){const set=()=>{const m=wel.querySelector('img'),k=[...wel.querySelectorAll('.bars i')].findIndex(x=>x.classList.contains('on'));if(m&&!m.dataset.hd){m.dataset.hd=1;hd(m,[5486829,29873592,29873585][k])}};set();new MutationObserver(set).observe(wel,{childList:true})}
+
 /* greeting row: bell and cart */
 const ico=d=>`<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${d}"/></svg>`;
 $('.greet').insertAdjacentHTML('beforeend',`<div class="gb"><button onclick="updates()" aria-label="Store updates">${ico('M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4')}</button><button onclick="openList('cart')" aria-label="Cart">${ico('M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01')}<b data-c>0</b></button></div>`);
 function updates(){sheet('Updates','Good to know before you order.',`<div class="box">🚚 Free delivery above Rs. 3,000</div><div class="box">🎁 Free gift wrapping</div><div class="box">💵 Cash on delivery</div><button class="btn full" onclick="track()">Track order (demo)</button>`)}
 function track(){view='';modal(`<h2>Track order</h2><p class="demo">Demo only. Live tracking is not connected. Ask us on WhatsApp about your order.</p><ol class="tl">${['Order sent on WhatsApp','Confirmed by us','Packed and wrapped','Out for delivery','Delivered'].map(t=>`<li>${t}</li>`).join('')}</ol><a class="btn full chat" href="https://wa.me/923417764028" target="_blank" rel="noopener">Ask on WhatsApp</a>`,'drawer menu')}
 const help=document.querySelectorAll('.foot>div')[2];if(help)help.insertAdjacentHTML('beforeend','<button onclick="track()">Track order (demo)</button>');
+
 /* price histogram in filters */
-const live0=live;live=()=>{live0();const d=$('#d .dual');if(!d)return;let h=$('#d .hist');const [lo,hi]=prices(),N=20,n=Array(N).fill(0),step=(hi-lo)/N;P.forEach(p=>n[Math.min(N-1,Math.floor((p.price-lo)/step))]++);if(!h){d.insertAdjacentHTML('beforebegin','<div class="hist" aria-hidden="true"></div>');h=$('#d .hist')}
+const live0=live;live=()=>{live0();const d=$('#d .dual');if(!d)return;let h=$('#d .hist');const [lo,hi]=prices(),N=20,n=Array(N).fill(0),step=(hi-lo)/N;if(!step)return;P.forEach(p=>n[Math.min(N-1,Math.floor((p.price-lo)/step))]++);if(!h){d.insertAdjacentHTML('beforebegin','<div class="hist" aria-hidden="true"></div>');h=$('#d .hist')}
 const [a,b]=[...d.querySelectorAll('input')].map(x=>+x.value).sort((x,y)=>x-y),top=Math.max(...n);h.innerHTML=n.map((c,i)=>`<i class="${lo+step*(i+1)>a&&lo+step*i<=b?'on':''}" style="height:${8+c/top*44}px"></i>`).join('')};
+
 /* cart shows the category */
-const openList2=openList;openList=t=>{openList2(t);if(t=='cart')document.querySelectorAll('#d .line').forEach(l=>{const b=l.querySelector('div>b'),p=P.find(x=>x.name==b.textContent);if(p)b.insertAdjacentHTML('beforebegin',`<small>${p.cat}</small>`)});sync()};
+const openList2=openList;openList=t=>{openList2(t);if(t=='cart')document.querySelectorAll('#d .line').forEach(l=>{const b=l.querySelector('div>b');if(!b)return;const p=P.find(x=>x.name==b.textContent);if(p)b.insertAdjacentHTML('beforebegin',`<small>${p.cat}</small>`)});sync()};
+
 /* checkout review: delivery and payment cards, total beside the button */
-const review0=review;review=e=>{review0(e);const n=subtotal(),pay=$('#d .box.pay');pay.innerHTML='<h4>Payment method</h4><div class="opt"><i>💵</i><span><b>Cash on delivery</b><small>Pay when it arrives</small></span></div>';
-pay.insertAdjacentHTML('beforebegin',`<div class="box"><h4>Delivery method</h4><div class="opt"><i>🚚</i><span><b>Standard delivery</b><small>${n>3000?'Free':'Charge confirmed on WhatsApp'}</small></span></div></div>`);
-const btn=$('#d .btn.full');btn.textContent='Order on WhatsApp →';btn.classList.remove('full');const w=document.createElement('div');w.className='paybar';w.innerHTML=`<span>${n>3000?'Total':'Before delivery'}<b>${rs(n)}</b></span>`;btn.before(w);w.append(btn)};
+const review0=review;
+review=e=>{
+  review0(e);
+  const n=subtotal(),pay=$('#d .box.pay');
+  if(!pay)return;
+  pay.innerHTML='<h4>Payment method</h4><div class="opt"><i>💵</i><span><b>Cash on delivery</b><small>Pay when it arrives</small></span></div>';
+  pay.insertAdjacentHTML('beforebegin',`<div class="box"><h4>Delivery method</h4><div class="opt"><i>🚚</i><span><b>Standard delivery</b><small>${n>3000?'Free':'Charge confirmed on WhatsApp'}</small></span></div></div>`);
+  const btn=$('#d .btn.full');
+  if(!btn)return;
+  btn.textContent='Order on WhatsApp →';
+  btn.classList.remove('full');
+  const w=document.createElement('div');
+  w.className='paybar';
+  w.innerHTML=`<span>${n>3000?'Total':'Before delivery'}<b>${rs(n)}</b></span>`;
+  btn.before(w);
+  w.append(btn);
+};
 draw();
 /* demo photos from Pexels (free stock); your own file is used if one fails */
 const STOCK={};
@@ -275,11 +1394,38 @@ document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
-function roundPics(){const box=$('.rounds'),a=box.querySelector('.allc i');if(a&&!a.querySelector('svg'))a.innerHTML=FOUR;box.querySelectorAll('button:not(.allc)').forEach(btn=>{const cat=btn.textContent.replace(/[^A-Za-z& ]/g,'').trim(),p=P.find(p=>p.cat==cat&&p.name.toLowerCase().includes(BEST[cat]))||P.find(p=>p.cat==cat),m=btn.querySelector('img'),src=p&&(p.local||p.image);if(m&&src&&m.getAttribute('src')!=src)m.src=src})}
+function roundPics(){
+  const box=$('.rounds');
+  if(!box)return;
+  const a=box.querySelector('.allc i');
+  if(a&&!a.querySelector('svg'))a.innerHTML=FOUR;
+  box.querySelectorAll('button:not(.allc)').forEach(btn=>{
+    const cat=btn.textContent.replace(/[^A-Za-z& ]/g,'').trim();
+    const p=P.find(p=>p.cat==cat&&p.name.toLowerCase().includes(BEST[cat]))||P.find(p=>p.cat==cat);
+    const m=btn.querySelector('img'),src=p&&(p.local||p.image);
+    if(m&&src&&m.getAttribute('src')!=src)m.src=src;
+  });
+}
 new MutationObserver(roundPics).observe($('.rounds'),{childList:true});roundPics();
-/* wishlist search bar, as in the reference */
-const openList3=openList;openList=t=>{openList3(t);if(t!='wish')return;const bar=document.createElement('div');bar.className='ws';bar.innerHTML=`<input type="search" placeholder="Search saved gifts" aria-label="Search saved gifts"><button onclick="filters()" aria-label="Filters">${$('.sbox .sf').innerHTML}</button>`;$('#d .wt').before(bar);
-bar.querySelector('input').oninput=e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#d .wg .card').forEach(c=>c.hidden=!c.querySelector('h3').textContent.toLowerCase().includes(q))}};
+/* wishlist search bar */
+const openList3=openList;
+openList=t=>{
+  openList3(t);
+  if(t!='wish')return;
+  const wt=$('#d .wt'),sf=$('.sbox .sf');
+  if(!wt||!sf)return;
+  const bar=document.createElement('div');
+  bar.className='ws';
+  bar.innerHTML=`<input type="search" placeholder="Search saved gifts" aria-label="Search saved gifts"><button onclick="filters()" aria-label="Filters">${sf.innerHTML}</button>`;
+  wt.before(bar);
+  bar.querySelector('input').oninput=e=>{
+    const q=e.target.value.toLowerCase().trim();
+    document.querySelectorAll('#d .wg .card').forEach(c=>{
+      c.hidden=!c.querySelector('h3')?.textContent.toLowerCase().includes(q);
+    });
+  };
+};
+
 /* logo: greeting circle and welcome screen */
 const LOGO="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2228%22%20fill%3D%22%23143d2e%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e9c57d%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M70%2045C65%2038%2058%2035%2050%2035C37%2035%2028%2045%2028%2058S37%2081%2050%2081S72%2072%2072%2059H54%22%20stroke-width%3D%228.5%22/%3E%3Cpath%20d%3D%22M50%2027C43%2012%2030%2013%2031%2021S43%2028%2050%2027C57%2012%2070%2013%2069%2021S57%2028%2050%2027Z%22%20stroke-width%3D%224.5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2227%22%20r%3D%224.5%22%20fill%3D%22%23fff3d6%22/%3E%3C/svg%3E";const av=$('.greet i');if(av&&!get('gg_user',{}).f)av.innerHTML='<img class="mark" src="'+LOGO+'" alt="GiftGuru">';
 document.querySelector('.welcome>div')?.insertAdjacentHTML('afterbegin','<img class="mark big" src="'+LOGO+'" alt="GiftGuru">');
