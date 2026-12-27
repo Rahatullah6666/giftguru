@@ -91,8 +91,54 @@ function sync(){document.querySelectorAll('[data-add]').forEach(b=>{const on=!!c
 const draw0=draw;draw=()=>{draw0();sync()};draw();
 $('#sort').addEventListener('change',e=>e.target.blur());
 ["tag('father')","tag('brother')","tag('fitness')"].forEach((a,i)=>{const b=[...document.querySelectorAll('.banners button')].slice(-3)[i],p=P.find(x=>x.name.toLowerCase().includes(['wallet','board','yoga'][i]));if(!b||!p)return;b.classList.add('pb');const m=document.createElement('img');m.src=p.image;m.alt=p.name;m.loading='lazy';m.onerror=()=>m.remove();b.prepend(m);b.querySelector('i')?.remove()});
-fetch('products.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{if(!Array.isArray(list)||!list.length)return;const old=Object.fromEntries(P.map(p=>[p.id,p]));
-const all=list.map(p=>{const o=old[p.id]||{};return{emoji:'🎁',description:'',stock:true,...o,...p,tags:'stock' in p?p.tags||[]:[...new Set([...(o.tags||[]),...(p.tags||[])])]}});P.splice(0,P.length,...all);draw();rail()}).catch(()=>{});
+(async () => {
+  try {
+    const { data, error } = await supabaseClient
+      .from('products')
+      .select('name, price, description, image_url, stock, tags, categories(name)')
+      .eq('is_active', true);
+
+    if (error) throw error;
+    if (!Array.isArray(data) || !data.length) return;
+
+    const oldByName = new Map(
+      P.map(p => [p.name.trim().toLowerCase(), p])
+    );
+
+    const all = data.map(row => {
+      const old = oldByName.get(
+        String(row.name || '').trim().toLowerCase()
+      ) || {};
+
+      const category = Array.isArray(row.categories)
+        ? row.categories[0]
+        : row.categories;
+
+      return {
+        ...old,
+        id: old.id,
+        name: row.name,
+        price: Number(row.price),
+        description: row.description || old.description || '',
+        image: row.image_url || old.image,
+        cat: category?.name || old.cat || 'Other',
+        tags: Array.isArray(row.tags) ? row.tags : (old.tags || []),
+        stock: Number(row.stock) > 0,
+        emoji: old.emoji || '🎁',
+        color: old.color || 'Black'
+      };
+    }).filter(p => Number.isFinite(p.id));
+
+    if (all.length) {
+      P.splice(0, P.length, ...all);
+      draw();
+      rail();
+    }
+  } catch (error) {
+    console.error('Supabase products error:', error.message);
+  }
+})();
+
 function suggest(){const q=$('#s').value.toLowerCase().trim(),box=$('#sug');if(!q){box.hidden=true;return}
 const l=P.filter(p=>found(p,q)||p.name.toLowerCase().split(' ').some(w=>w.startsWith(q))).sort((a,b)=>score(b,q)-score(a,q));
 box.innerHTML=l.length?l.slice(0,5).map(p=>`<button onclick="pickSug(${p.id})">${pimg(p)}<span><b>${p.name}</b><small>${p.cat}</small></span><em>${rs(p.price)}</em></button>`).join('')+`<button class="all" onclick="results()">See all ${l.length} results</button>`:'<p>No products found. Try another word.</p>';box.hidden=false}
