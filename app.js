@@ -656,3 +656,21 @@ loadProducts();
 document.addEventListener("DOMContentLoaded", () => {
   if (window.lucide) window.lucide.createIcons();
 });
+
+// GiftGuru - Supabase product connection
+async function loadSupabaseProducts() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("products")
+      .select("*")
+      .eq("is_active", true);
+
+    if (error) throw error;
+
+    console.log("Supabase products loaded:", data);
+    return data || [];
+  } catch (error) {
+    console.error("Supabase error:", error.message);
+    return [];
+  }
+}
