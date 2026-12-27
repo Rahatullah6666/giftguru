@@ -12,8 +12,43 @@ $('#fp').value=max;$('#fw').value=who;$('#count').textContent=l.length+' product
 $('#grid').innerHTML=l.map(p=>`<article class="card"><button onclick="show(${p.id})" aria-label="View ${p.name}">${pic(p)}</button><button class="heart ${wish.includes(p.id)?'on':''}" onclick="like(${p.id})" aria-label="Wishlist"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button><h3>${p.name}</h3><small>${p.cat}</small><div class="row"><b>${rs(p.price)}</b><button class="add" data-add="${p.id}" onclick="addOnce(${p.id})">+</button></div></article>`).join('')||`<div class="none"><i>🔍</i><h3>No matching gifts</h3><p>Try a different word, check the spelling or clear your filters.</p><button class="btn" onclick="go('All')">Show all gifts</button><div>${[...new Set(P.map(p=>p.cat))].slice(0,4).map(x=>`<button class="alt" onclick="go('${x}')">${x}</button>`).join('')}</div></div>`;
 document.querySelectorAll('[data-c]').forEach(e=>e.textContent=Object.values(cart).reduce((a,b)=>a+b,0));
 document.querySelectorAll('[data-w]').forEach(e=>e.textContent=wish.length)}
-function save(){try{localStorage.gg_cart=JSON.stringify(cart);localStorage.gg_wish=JSON.stringify(wish)}catch(e){}draw();if($('#d').open&&view)openList(view)}
-function qty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<1)delete cart[id];save()}
+function save(){
+  try {
+    localStorage.gg_cart = JSON.stringify(cart);
+    localStorage.gg_wish = JSON.stringify(wish);
+  } catch(e) {
+    console.error('Save error:', e);
+  }
+
+  draw();
+
+  if ($('#d').open && view === 'cart') {
+    openList('cart');
+  }
+}
+
+function qty(id,n){
+  const current = Number(cart[id] || 0);
+  const next = current + Number(n);
+
+  if (next <= 0) {
+    delete cart[id];
+  } else {
+    cart[id] = Math.min(20, next);
+  }
+
+  try {
+    localStorage.setItem('gg_cart', JSON.stringify(cart));
+  } catch (error) {
+    console.error('Cart save error:', error);
+  }
+
+  draw();
+
+  if ($('#d').open && view === 'cart') {
+    openList('cart');
+  }
+}
 function like(id){wish=wish.includes(id)?wish.filter(x=>x!=id):[...wish,id];save()}
 function pimg(p){return `<span class="thumb"><span>${p.emoji}</span><img src="${p.image}" alt="${p.name}" onerror="this.remove()"></span>`}
 function show(id){const p=P.find(x=>x.id==id);view='';modal(`<div class="pv">${pic(p)}<div><small>${p.cat}</small><h2>${p.name}</h2><strong>${rs(p.price)}</strong><div class="about"><h4>About this gift</h4><p>${p.description}</p>${forWho(p)}</div><div class="qt"><span>Quantity</span><div><button type="button" aria-label="Less" onclick="step(-1)">−</button><input id="n" value="1" readonly aria-label="Quantity"><button type="button" aria-label="More" onclick="step(1)">+</button></div></div><button class="btn full" onclick="addOnce(${id},+$('#n').value||1);openList('cart')">Add to cart</button><button class="fav ${wish.includes(id)?'on':''}" aria-label="Wishlist" aria-pressed="${wish.includes(id)}" onclick="like(${id});this.classList.toggle('on');this.setAttribute('aria-pressed',wish.includes(${id}))"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button><ul class="info"><li><i>🎁</i>Free gift wrapping</li><li><i>💵</i>Cash on delivery</li><li><i>🚚</i>Free delivery above Rs. 3,000</li></ul></div></div><h3>Related products</h3><div class="rel">${P.filter(x=>x.cat==p.cat&&x.id!=id).slice(0,3).map(x=>`<button onclick="show(${x.id})">${pimg(x)}<b>${x.name}</b><em>${rs(x.price)}</em></button>`).join('')}</div>`,'product')}
