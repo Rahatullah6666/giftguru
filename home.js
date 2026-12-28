@@ -37,12 +37,169 @@ function checkout(){view='';modal(`<h2>Delivery details</h2><form class="order" 
 function send(e){e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),l=P.filter(p=>cart[p.id]);if(!l.length)return;const m=['New order',...l.map(p=>`${cart[p.id]} x ${p.name} = ${rs(p.price*cart[p.id])}`),'Subtotal: '+rs(l.reduce((a,p)=>a+p.price*cart[p.id],0)),'Name: '+v.n,'Phone: '+v.p,'City: '+v.c,'Address: '+v.a,'Payment: Cash on delivery'].join('\n');window.open('https://wa.me/923417764028?text='+encodeURIComponent(m),'_blank');e.target.querySelector('.note').textContent='WhatsApp opened. Press send there to place your order.'}
 const inp=(n,t,l,x='')=>`<input name="${n}" type="${t}" required ${x} placeholder="${l} *" aria-label="${l}">`,pw=(n,l)=>`<div class="pw">${inp(n,'password',l,'minlength="8"')}<button type="button" aria-label="Show password" onclick="const i=this.previousElementSibling,s=i.type=='password';i.type=s?'text':'password';this.classList.toggle('open',s);this.setAttribute('aria-label',s?'Hide password':'Show password')"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>`;
 const social=()=>`<p class="or">or continue with</p><div class="soc">${[['Google','G','#ea4335'],['Facebook','f','#1877f2'],['Twitter (X)','𝕏','#111']].map(([n,i,c])=>`<button type="button" aria-label="${n}" style="color:${c}" onclick="toast('${n} sign-in is not set up yet','info')">${i}</button>`).join('')}</div>`;
-function account(mode){view='';const up=mode!='in';
-modal(`<div class="acc"><h2>Welcome</h2><p>${up?'Create your account':'Sign in to your account'}</p><form class="order" onsubmit="${up?'saveUser':'signIn'}(event)">${up?inp('f','text','First name')+inp('l','text','Last name')+inp('e','email','Email')+inp('p','tel','Phone number')+inp('c','text','City')+pw('pw','Password')+pw('pw2','Confirm password')+`<label class="chk"><input type="checkbox" required>I agree to the <a href="#privacy" onclick="event.preventDefault();goTo('privacy')">privacy policy</a></label>`:inp('e','email','Email')+pw('pw','Password')}<button class="btn full">${up?'Sign up':'Sign in'}</button></form>${social()}<p>${up?'Already have an account?':"Don't have an account?"} <button class="lnk" onclick="account('${up?'in':'up'}')">${up?'Sign in':'Sign up'}</button></p><p class="note">Demo: online accounts are not active yet. Your password is not saved or sent.</p></div>`,'drawer')}
-function signIn(e){e.preventDefault();e.target.reset();toast('Sign-in is not active yet','info')}
+function account(mode){
+  view='';
+  const up = mode !== 'in';
+
+  modal(`<div class="acc">
+    <h2>Welcome</h2>
+    <p>${up?'Create your account':'Sign in to your account'}</p>
+
+    <form class="order" onsubmit="${up?'saveUser':'signIn'}(event)">
+      ${up
+        ? inp('f','text','First name')+
+          inp('l','text','Last name')+
+          inp('e','email','Email')+
+          inp('p','tel','Phone number')+
+          inp('c','text','City')+
+          pw('pw','Password')+
+          pw('pw2','Confirm password')+
+          `<label class="chk">
+            <input type="checkbox" required>
+            I agree to the
+            <a href="#privacy" onclick="event.preventDefault();goTo('privacy')">privacy policy</a>
+          </label>`
+        : inp('e','email','Email')+pw('pw','Password')
+      }
+
+      <button class="btn full">${up?'Sign up':'Sign in'}</button>
+    </form>
+    ${social()}
+
+    <p>${up?'Already have an account?':"Don't have an account?"}
+      <button class="lnk" onclick="account('${up?'in':'up'}')">
+        ${up?'Sign in':'Sign up'}
+      </button>
+    </p>
+
+    <p class="note">Your account is securely managed by Supabase.</p>
+  </div>`,'drawer');
+}
+
+function signIn(e){
+  e.preventDefault();
+
+  const f = e.target;
+  const v = Object.fromEntries(new FormData(f));
+
+  const email = (v.e || '').trim().toLowerCase();
+  const password = v.pw || '';
+
+  if(!email || !password){
+    toast('Please enter email and password','info');
+    return;
+  }
+
+  if(typeof supabaseClient === 'undefined'){
+    toast('Authentication is not configured','info');
+    return;
+  }
+
+  supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  }).then(({data,error})=>{
+    if(error){
+      toast(error.message,'info');
+      return;
+    }
+    const user = data.user;
+    const meta = user.user_metadata || {};
+
+    const profile = {
+      f: meta.first_name || '',
+      l: meta.last_name || '',
+      e: user.email || email,
+      p: meta.phone || '',
+      c: meta.city || '',
+      n: ((meta.first_name || '')+' '+(meta.last_name || '')).trim()
+    };
+
+    try{
+      localStorage.setItem('gg_user',JSON.stringify(profile));
+    }catch(err){}
+
+    $('#d').close();
+    toast('Login successful');
+    draw();
+
+  }).catch(()=>{
+    toast('Login failed. Please try again.','info');
+  });
+}
+
 function fill(u){for(const k in u){const e=$('#d .order [name="'+k+'"]');if(e)e.value=u[k]}}
-function saveUser(e){e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));if(v.pw!==v.pw2){toast('Passwords do not match','info');return}delete v.pw;delete v.pw2;v.n=v.f+' '+v.l;try{localStorage.gg_user=JSON.stringify(v)}catch(x){toast('Could not save details','info');return}$('#d').close();toast('Details saved on this device')}
-function openHash(){const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=='DETAILS')e.open=true}
+function saveUser(e){
+  e.preventDefault();
+
+  const f = e.target;
+  const v = Object.fromEntries(new FormData(f));
+
+  const first = (v.f || '').trim();
+  const last = (v.l || '').trim();
+  const email = (v.e || '').trim().toLowerCase();
+  const phone = (v.p || '').trim();
+  const city = (v.c || '').trim();
+  const password = v.pw || '';
+
+  if(password !== (v.pw2 || '')){
+    toast('Passwords do not match','info');
+    return;
+  }
+
+  if(password.length < 6){
+    toast('Password must be at least 6 characters','info');
+    return;
+  }
+
+  if(!first || !last || !email){
+    toast('Please complete required fields','info');
+    return;
+  }
+  if(typeof supabaseClient === 'undefined'){
+    toast('Authentication is not configured','info');
+    return;
+  }
+
+  supabaseClient.auth.signUp({
+    email,
+    password,
+    options:{
+      emailRedirectTo: window.location.origin,
+      data:{
+        first_name:first,
+        last_name:last,
+        phone,
+        city
+      }
+    }
+  }).then(({data,error})=>{
+    if(error){
+      toast(error.message,'info');
+      return;
+    }
+    if(data.session){
+      try{
+        localStorage.setItem('gg_user',JSON.stringify({
+          f:first,l:last,e:email,p:phone,c:city,
+          n:(first+' '+last).trim()
+        }));
+      }catch(err){}
+
+      $('#d').close();
+      toast('Account created successfully');
+      draw();
+    }else{
+      toast('Account created! Please verify your email.');
+      account('in');
+    }
+
+  }).catch(()=>{
+    toast('Signup failed. Please try again.','info');
+  });
+}
+    
+  function openHash(){const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName=='DETAILS')e.open=true}
 onhashchange=openHash;openHash();
 function sheet(t,s,x){view='';modal(`<h2>${t}</h2><p class="sub">${s}</p>${x}`,'drawer menu')}
 const count=f=>P.filter(f).length+' gifts';
