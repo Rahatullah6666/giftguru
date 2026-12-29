@@ -105,4 +105,26 @@
     const wishButton = document.querySelector('#d .acc .btn');
     if (get('gg_session', null) && wishButton) wishButton.insertAdjacentHTML('beforebegin', '<button class="btn full" onclick="track()">My orders</button>');
   };
+
+  // Show clearly which products are out of stock
+  const soldOut = id => P.find(p => p.id == id)?.stock === false;
+  const syncButtons = sync;
+  sync = () => {
+    syncButtons();
+    document.querySelectorAll('[data-add]').forEach(b => {
+      const out = soldOut(b.dataset.add);
+      b.classList.toggle('out', out);
+      if (out) { b.textContent = 'Sold out'; b.setAttribute('aria-label', 'Out of stock'); }
+    });
+  };
+  document.head.insertAdjacentHTML('beforeend', '<style>.card .add.out,.rail .add.out{width:auto!important;padding:0 10px;border-radius:20px;background:#d9dcd4!important;color:#5f6861!important;font:600 11px Sora,sans-serif;box-shadow:none}.add.out:after{content:none!important}</style>');
+
+  // Name the sold out product before sending the order
+  const sendOrder = place;
+  place = () => {
+    const gone = P.find(p => cart[p.id] && p.stock === false);
+    if (gone) return toast(gone.name + ' is out of stock. Remove it from your cart', 'info');
+    return sendOrder();
+  };
+  sync();
 })();
