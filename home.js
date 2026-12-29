@@ -91,7 +91,7 @@ function sync(){document.querySelectorAll('[data-add]').forEach(b=>{const on=!!c
 const draw0=draw;draw=()=>{draw0();sync()};draw();
 $('#sort').addEventListener('change',e=>e.target.blur());
 ["tag('father')","tag('brother')","tag('fitness')"].forEach((a,i)=>{const b=[...document.querySelectorAll('.banners button')].slice(-3)[i],p=P.find(x=>x.name.toLowerCase().includes(['wallet','board','yoga'][i]));if(!b||!p)return;b.classList.add('pb');const m=document.createElement('img');m.src=p.image;m.alt=p.name;m.loading='lazy';m.onerror=()=>m.remove();b.prepend(m);b.querySelector('i')?.remove()});
-fetch('products.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{if(!Array.isArray(list)||!list.length)return;const old=Object.fromEntries(P.map(p=>[p.id,p]));
+window.jsonReady=fetch('products.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{if(!Array.isArray(list)||!list.length)return;const old=Object.fromEntries(P.map(p=>[p.id,p]));
 const all=list.map(p=>{const o=old[p.id]||{};return{emoji:'🎁',description:'',stock:true,...o,...p,tags:'stock' in p?p.tags||[]:[...new Set([...(o.tags||[]),...(p.tags||[])])]}});P.splice(0,P.length,...all);draw();rail()}).catch(()=>{});
 function suggest(){const q=$('#s').value.toLowerCase().trim(),box=$('#sug');if(!q){box.hidden=true;return}
 const l=P.filter(p=>found(p,q)||p.name.toLowerCase().split(' ').some(w=>w.startsWith(q))).sort((a,b)=>score(b,q)-score(a,q));
@@ -190,7 +190,7 @@ const h=$('#top');h.innerHTML='Top picks <button onclick="go(\'All\');$(\'#shop\
 $('#rail').after($('.perks'));$('#s').placeholder='Search gifts, books, tech...';draw()}
 /* every panel: back button, centred title; filters get "Reset all" on top */
 const modal0=modal;modal=(h,k)=>{modal0(h,k);const d=$('#d');if(k=='product')return;d.querySelector('.close button').textContent='‹';const r=d.querySelector('.apply .alt');if(r){r.className='reset';d.querySelector('h2').after(r)}};
-document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v23</span>');
+document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v24</span>');
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
