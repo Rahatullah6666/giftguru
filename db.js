@@ -1,6 +1,6 @@
 /* GiftGuru: products from Supabase. Fill in the two lines below. */
-const SUPABASE_URL = 'PASTE_PROJECT_URL_HERE';
-const SUPABASE_KEY = 'PASTE_PUBLISHABLE_KEY_HERE';
+const SUPABASE_URL = 'https://jaacxbccwabdsbsnzwhc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_EMPOHRSpxqQVdbTKUSAwHQ_lHW-MJ-F';
 
 (async () => {
   const note = text => document.querySelector('.legal')?.insertAdjacentHTML('beforeend', `<span>${text}</span>`);
