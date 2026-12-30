@@ -1,0 +1,14 @@
+/* press feedback for every button */
+button,a.btn,a.alt,.nav a,.chip,summary{-webkit-tap-highlight-color:transparent;transition:transform .15s,background-color .15s,box-shadow .2s,filter .15s,color .15s,translate .25s,opacity .25s}
+.tap{transform:scale(.94)!important;box-shadow:0 0 0 5px #143d2e33!important;filter:brightness(.92)}
+.btn.tap,.add.tap,.pill.tap,.more.tap{filter:brightness(1.35)}
+.alt.tap,.lnk.tap,.reset.tap,.nrow.tap,.list button.tap,.tiles button.tap,.chipgrid button.tap,.close button.tap,.gb button.tap,.acts button.tap,.chip.tap{background-color:#dfe8d9!important}
+.card>button.tap{box-shadow:none!important;transform:scale(.97)!important;filter:brightness(.9)}
+.card>button.heart.tap{transform:scale(1.2)!important;box-shadow:0 0 0 7px #e2b45c55!important}
+/* back arrow moves left when tapped */
+.close button.tap{transform:translateX(-6px) scale(.94)!important;color:var(--g)}
+/* loading circle while a page is opening */
+.busy{pointer-events:none;opacity:.85}
+.busy::after{content:""!important;display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.tap{transform:none!important}.busy::after{animation:none}}
