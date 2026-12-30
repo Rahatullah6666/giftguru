@@ -1,43 +1,52 @@
-# GiftGuru: AI Personal Shopper
+# GiftGuru
 
-A demo e-commerce store where you describe who the gift is for, and an AI assistant picks products from the catalog with a short reason for each.
+A mobile-first gift shop built with HTML, CSS, JavaScript and Supabase.
 
 **Live demo:** https://giftguru-eta.vercel.app
-
-Example: *"Meri behen ke liye 1500 tak ka gift, kitabein aur candles pasand hain"* (English and Roman Urdu both work).
+This is a portfolio project. Please do not place real orders.
 
 ## Features
+- Search with spelling tolerance, Roman Urdu words and budget search
+- Filters, sorting, gift finder, wishlist and cart
+- Sign up and login (Supabase Auth)
+- Cart and wishlist saved to the account
+- Cash on delivery orders, then a WhatsApp message
+- "My orders" with order status
+- Admin page: manage orders, products and photos
 
-- AI shopper that understands natural language and budgets
-- 20 products with search and category filters
-- Cart with quantities, saved in the browser, demo checkout
-- Mobile-first responsive design
-- Automatic fallback to a local keyword matcher if the AI is unavailable
+## Tech
+HTML, CSS, vanilla JavaScript, Supabase (Postgres, Auth, Storage), Vercel.
 
-## Tech stack
+## Security
+- Row Level Security is on for all shop tables: users see only their own data.
+- Prices and totals are calculated in the database (`place_order` function), not in the browser.
+- Admin rights are checked by database policies.
+- Only the publishable key is in the website code.
 
-- Frontend: HTML, CSS, vanilla JavaScript
-- Backend: Vercel serverless function (Node.js) at `/api/chat`
-- AI: Google Gemini API
-- Hosting: Vercel, deployed from GitHub on every commit
+## Screenshots
+| Home | Cart |
+|---|---|
+| ![Home](screenshot-home.jpg) | ![Cart](screenshot-cart.jpg) |
 
-## How it works
+| My orders | Admin |
+|---|---|
+| ![My orders](screenshot-orders.jpg) | ![Admin](screenshot-admin.jpg) |
 
-1. The browser sends the user's message to `/api/chat`.
-2. The serverless function adds the product catalog (`products.json`, shared with the frontend) to a system prompt and calls the Gemini API, asking for JSON output.
-3. The function checks that every returned product ID exists in the catalog, then sends the picks back.
-4. The page shows each pick with the AI's reason. If the call fails, a local matcher takes over.
+## Project files
+| File | Purpose |
+|---|---|
+| `index.html`, `home.css`, `home.js` | Shop interface |
+| `db.js` | Loads products |
+| `auth.js` | Sign up and login |
+| `orders.js`, `orders.sql` | Orders |
+| `sync.js` | Cart and wishlist sync |
+| `admin.html`, `admin.css`, `admin.js` | Admin page |
 
-The API key lives in Vercel environment variables and is never exposed to the browser.
+## Run locally
+Run `python -m http.server` in the project folder, then open http://localhost:8000.
+To use your own Supabase project, change the URL and key in `db.js`. The tables and policies must be created in that project.
 
-## What I learned
-
-- Building and deploying a full-stack app entirely from a phone
-- Calling an LLM from a backend, structured JSON output, validating model output
-- Keeping secrets out of client code
-
-## Roadmap
-
-- Real product photos
-- Rate limiting on the AI endpoint
-- Rebuild in React/Next.js
+## Known limits
+- No online payment
+- Delivery charges under Rs. 3,000 are confirmed on WhatsApp
+- Sample product photos and data
