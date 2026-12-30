@@ -87,7 +87,7 @@
     try {
       const key = await token();
       if (!key) return askLogin();
-      const orders = await api('orders?select=*,order_items(product_name,quantity)&order=created_at.desc&limit=10', key);
+      const orders = await api('orders?select=*,order_items(product_name,quantity)&order=created_at.desc&limit=10&user_id=eq.' + get('gg_session', {}).user.id, key);
       const card = o => {
         const step = STATUS.indexOf(String(o.order_status).toLowerCase());
         return `<div class="box"><h4>${esc(o.order_number)} <b>${rs(Number(o.total))}</b></h4><p>${new Date(o.created_at).toLocaleDateString('en-GB')} · ${esc(o.order_status)}</p>${o.order_items.map(i => `<p>${i.quantity} × ${esc(i.product_name)}</p>`).join('')}${step < 0 ? '' : `<ol class="tl">${LABEL.map((l, i) => `<li class="${i <= step ? 'done' : ''}">${l}</li>`).join('')}</ol>`}</div>`;
