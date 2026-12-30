@@ -104,6 +104,11 @@
     openAccount(mode);
     const wishButton = document.querySelector('#d .acc .btn');
     if (get('gg_session', null) && wishButton) wishButton.insertAdjacentHTML('beforebegin', '<button class="btn full" onclick="track()">My orders</button>');
+    // Only the admin sees a button to the admin page
+    if (get('gg_session', null) && wishButton) token().then(key => key && api('rpc/is_admin', key, {})).then(isAdmin => {
+      if (isAdmin === true && wishButton.isConnected && !document.querySelector('#d .adm'))
+        wishButton.parentElement.insertAdjacentHTML('beforeend', '<a class="alt full adm" href="admin.html" style="display:block;text-align:center">Admin panel</a>');
+    }).catch(() => {});
   };
 
   // Show clearly which products are out of stock

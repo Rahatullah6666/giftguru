@@ -61,6 +61,28 @@
     return { field, box: el('label', {}, label, field) };
   };
 
+  // Make the photo smaller in the browser, upload it, and return its public link
+  const upload = async file => {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+    const canvas = el('canvas', { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(done => canvas.toBlob(done, 'image/jpeg', 0.85));
+    await db('categories?select=id&limit=1'); // renews the login if needed
+    const path = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+    const res = await fetch(`${URL_}/storage/v1/object/${path}`, {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'image/jpeg' },
+      body: blob
+    });
+    if (!res.ok) throw new Error('Photo not uploaded: ' + ((await res.json()).message || res.status));
+    return `${URL_}/storage/v1/object/public/${path}`;
+  };
+  const picker = () => el('input', { type: 'file', accept: 'image/*' });
+
   const orders = async () => {
     const list = await db('orders?select=*,order_items(product_name,quantity)&order=created_at.desc&limit=50');
     return list.length ? list.map(o => {
@@ -81,7 +103,7 @@
     const [list, cats] = await Promise.all([db('products?select=*&order=name'), db('categories?select=id,name&order=name')]);
 
     const name = input('Name'), price = input('Price (Rs.)', '', 'number'), stock = input('Stock', 10, 'number');
-    const image = input('Image link (https://… or images/products/…)'), about = input('Description');
+    const image = picker(), about = input('Description');
     const category = el('select');
     cats.forEach(c => category.append(el('option', { value: c.id, textContent: c.name })));
     const add = el('button', { textContent: 'Add product' });
@@ -92,14 +114,15 @@
         await change('products', 'POST', {
           name: name.field.value.trim(),
           slug: name.field.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36),
+          image_url: image.files[0] ? await upload(image.files[0]) : null,
           price: Number(price.field.value), stock: Number(stock.field.value) || 0,
-          description: about.field.value, image_url: image.field.value, category_id: category.value || null, is_active: true
+          description: about.field.value, category_id: category.value || null, is_active: true
         });
         say('Product added');
         show('Products');
       } catch (error) { say(error.message); add.disabled = false; }
     };
-    const form = el('div', { className: 'card' }, el('h3', { textContent: 'New product' }), name.box, price.box, stock.box, el('label', {}, 'Category', category), image.box, about.box, add);
+    const form = el('div', { className: 'card' }, el('h3', { textContent: 'New product' }), name.box, price.box, stock.box, el('label', {}, 'Category', category), el('label', {}, 'Photo', image), about.box, add);
 
     return [form, ...list.map(p => {
       const cost = input('Price', p.price, 'number'), left = input('Stock', p.stock, 'number');
@@ -107,7 +130,23 @@
       live.append(el('option', { value: '1', textContent: 'Shown' }), el('option', { value: '', textContent: 'Hidden', selected: !p.is_active }));
       const save = el('button', { textContent: 'Save' });
       action(save, () => change('products?id=eq.' + p.id, 'PATCH', { price: Number(cost.field.value), stock: Number(left.field.value), is_active: !!live.value }));
-      return el('div', { className: 'card' }, el('h3', { textContent: p.name }),
+      const shot = el('img', { className: 'shot', alt: p.name, src: p.image_url || `images/products/${p.slug}.jpg` });
+      shot.onerror = () => shot.hidden = true;
+      const photo = picker();
+      photo.onchange = async () => {
+        if (!photo.files[0]) return;
+        photo.disabled = true;
+        say('Uploading…');
+        try {
+          const link = await upload(photo.files[0]);
+          await change('products?id=eq.' + p.id, 'PATCH', { image_url: link });
+          shot.src = link;
+          shot.hidden = false;
+          say('Photo changed');
+        } catch (error) { say(error.message); }
+        photo.disabled = false;
+      };
+      return el('div', { className: 'card' }, el('h3', { textContent: p.name }), shot, el('label', {}, 'Change photo', photo),
         el('div', { className: 'row' }, cost.box, left.box, el('label', {}, 'In shop', live)), save);
     })];
   };
