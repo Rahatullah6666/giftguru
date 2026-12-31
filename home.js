@@ -194,7 +194,7 @@ document.querySelector('.legal')?.insertAdjacentHTML('beforeend','<span>Design v
 /* category circles: four-dot "All" icon and the best photo of each category */
 const BEST={Books:'atomic',Tech:'earbuds',Home:'mug',Fashion:'backpack',Treats:'chocolate',Fitness:'yoga'};
 const FOUR='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></svg>';
-function roundPics(){const box=$('.rounds'),a=box.querySelector('.allc i');if(a&&!a.querySelector('svg'))a.innerHTML=FOUR;box.querySelectorAll('button:not(.allc)').forEach(btn=>{const cat=btn.textContent.replace(/[^A-Za-z& ]/g,'').trim(),p=P.find(p=>p.cat==cat&&p.name.toLowerCase().includes(BEST[cat]))||P.find(p=>p.cat==cat),m=btn.querySelector('img'),src=p&&(p.local||p.image);if(m&&src&&m.getAttribute('src')!=src)m.src=src})}
+function roundPics(){const box=$('.rounds'),a=box.querySelector('.allc i');if(a&&!a.querySelector('svg'))a.innerHTML=FOUR;box.querySelectorAll('button:not(.allc)').forEach(btn=>{const cat=btn.textContent.replace(/[^A-Za-z& ]/g,'').trim(),p=P.find(p=>p.cat==cat&&p.name.toLowerCase().includes(BEST[cat]))||P.find(p=>p.cat==cat),m=btn.querySelector('img'),src=p&&(p.image||p.local);if(m&&src&&m.getAttribute('src')!=src)m.src=src})}
 new MutationObserver(roundPics).observe($('.rounds'),{childList:true});roundPics();
 /* wishlist search bar, as in the reference */
 const openList3=openList;openList=t=>{openList3(t);if(t!='wish')return;const bar=document.createElement('div');bar.className='ws';bar.innerHTML=`<input type="search" placeholder="Search saved gifts" aria-label="Search saved gifts"><button onclick="filters()" aria-label="Filters">${$('.sbox .sf').innerHTML}</button>`;$('#d .wt').before(bar);
@@ -260,3 +260,5 @@ if(rows.length&&rows.length==P.filter(p=>cart[p.id]).length&&ids.every(id=>cart[
 const sum=d.querySelector('.sum'),n=subtotal();if(sum)sum.innerHTML=totals(n)+'<button class="btn full" onclick="checkout()">Checkout →</button>';return}}
 if(same&&t=='wish'){const shown=d.querySelectorAll('.wg .card').length,want=P.filter(p=>wish.includes(p.id)&&(wtab=='All'||p.cat==wtab)).length;if(shown&&shown==want){sync();return}}
 const y=d.scrollTop;quiet=same;openListFull(t);quiet=false;if(same)d.scrollTop=y};
+/* when database products arrive, the collection banners use their new photos too */
+window.jsonReady?.then(()=>setTimeout(()=>{['wallet','board','yoga'].forEach(k=>{const p=P.find(x=>x.name.toLowerCase().includes(k)),m=p&&[...document.querySelectorAll('.banners img')].find(i=>i.alt===p.name);if(m&&p.image)m.src=p.image});rounds();},2500));

@@ -64,12 +64,21 @@
   // Make the photo smaller in the browser, upload it, and return its public link
   const upload = async file => {
     const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
-    const canvas = el('canvas', { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
+    const canvas = el('canvas', { width: 840, height: 1200 });
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const draw = (scale, top) => {
+      const w = bitmap.width * scale, h = bitmap.height * scale;
+      ctx.drawImage(bitmap, (840 - w) / 2, top ?? (1200 - h) / 2, w, h);
+    };
+    ctx.fillStyle = '#eceeea';
+    ctx.fillRect(0, 0, 840, 1200);
+    // a soft, blurred copy fills the space around the photo
+    ctx.filter = 'blur(40px)';
+    draw(Math.max(840 / bitmap.width, 1200 / bitmap.height) * 1.1);
+    ctx.filter = 'none';
+    // the whole photo sits a little high, above the name and price
+    const fit = Math.min(840 / bitmap.width, 1200 / bitmap.height);
+    draw(fit, Math.max(0, (1200 - bitmap.height * fit) * 0.3));
     const blob = await new Promise(done => canvas.toBlob(done, 'image/jpeg', 0.85));
     await db('categories?select=id&limit=1'); // renews the login if needed
     const path = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
