@@ -70,8 +70,10 @@
         date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
         total: Number(result.total), items: items.map(p => ({ n: p.name, q: cart[p.id], id: p.id }))
       });
+      cache = null;
       cart = {};
       save();
+      warm();
       openPage(`<h2>Order placed</h2><div class="empty"><i class="big">✅</i><h3>${result.order_number}</h3><p>Your order is saved. Total ${rs(Number(result.total))}, cash on delivery.</p><a class="btn full chat" target="_blank" rel="noopener" href="https://wa.me/923417764028?text=${encodeURIComponent(message)}">Send on WhatsApp</a><button class="alt full" onclick="track()">My orders</button></div>`);
     } catch (error) {
       toast(error.message, 'info');
@@ -83,16 +85,35 @@
   const LABEL = ['Order placed', 'Confirmed', 'Packed and wrapped', 'Out for delivery', 'Delivered'];
   const esc = text => String(text).replace(/[<>&"]/g, c => `&#${c.charCodeAt(0)};`);
 
+  // Orders are fetched early, so "My orders" opens at once
+  let cache = null;
+  const fetchOrders = async key => {
+    const user = get('gg_session', {}).user.id;
+    const data = await api('orders?select=*,order_items(product_name,quantity)&order=created_at.desc&limit=10&user_id=eq.' + user, key);
+    cache = { user, data };
+    return data;
+  };
+  const warm = () => { if (get('gg_session', null)) token().then(key => key && fetchOrders(key)).catch(() => {}); };
+  warm();
+
   track = async () => {
     try {
       const key = await token();
       if (!key) return askLogin();
-      const orders = await api('orders?select=*,order_items(product_name,quantity)&order=created_at.desc&limit=10&user_id=eq.' + get('gg_session', {}).user.id, key);
+      const ready = cache && cache.user === get('gg_session', {}).user.id;
+      const orders = ready ? cache.data : await fetchOrders(key);
       const card = o => {
         const step = STATUS.indexOf(String(o.order_status).toLowerCase());
         return `<div class="box"><h4>${esc(o.order_number)} <b>${rs(Number(o.total))}</b></h4><p>${new Date(o.created_at).toLocaleDateString('en-GB')} · ${esc(o.order_status)}</p>${o.order_items.map(i => `<p>${i.quantity} × ${esc(i.product_name)}</p>`).join('')}${step < 0 ? '' : `<ol class="tl">${LABEL.map((l, i) => `<li class="${i <= step ? 'done' : ''}">${l}</li>`).join('')}</ol>`}</div>`;
       };
-      openPage(`<h2>My orders</h2>${orders.map(card).join('') || '<div class="empty"><i class="big">📦</i><h3>No order yet</h3></div>'}`);
+      const page = list => `<h2>My orders</h2>${list.map(card).join('') || '<div class="empty"><i class="big">📦</i><h3>No order yet</h3></div>'}`;
+      openPage(page(orders));
+      // Show a newer status quietly if it changed
+      if (ready) {
+        const fresh = await fetchOrders(key);
+        const title = document.querySelector('#d[open] h2');
+        if (title?.textContent === 'My orders' && JSON.stringify(fresh) !== JSON.stringify(orders)) openPage(page(fresh));
+      }
     } catch (error) {
       toast(error.message, 'info');
     }
@@ -102,6 +123,7 @@
   const openAccount = account;
   account = mode => {
     openAccount(mode);
+    warm();
     const wishButton = document.querySelector('#d .acc .btn');
     if (get('gg_session', null) && wishButton) wishButton.insertAdjacentHTML('beforebegin', '<button class="btn full" onclick="track()">My orders</button>');
     // Only the admin sees a button to the admin page
