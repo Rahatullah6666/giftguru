@@ -10,7 +10,5 @@
 .gcount{position:absolute;right:10px;bottom:10px;background:#0d2a1fb3;color:#fff;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:600}
 dialog .thumb img{object-fit:cover!important}
 dialog .gal img{object-fit:cover!important;background:#eceeea!important}
-/* whole product, centred, on a soft blurred copy of the same photo */
-.gtrack figure{position:relative;isolation:isolate}
-.gtrack figure::before{content:"";position:absolute;inset:-30px;background:var(--bg-photo) center/cover;filter:blur(22px) saturate(1.1);opacity:.75;z-index:-1}
-dialog .gtrack img{object-fit:contain!important;background:transparent!important}
+dialog .gtrack img{object-fit:cover!important}
+.gthumbs{max-height:calc(100% - 20px);overflow-y:auto;scrollbar-width:none}.gthumbs button{flex:none}

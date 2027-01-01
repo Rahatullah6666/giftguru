@@ -17,7 +17,7 @@
   const make = (tag, cls, props = {}) => Object.assign(document.createElement(tag), { className: cls, ...props });
 
   const gallery = p => {
-    const photos = [p.image, ...(extra.get(p.dbid) || [])].filter(Boolean).slice(0, 5);
+    const photos = [p.image, ...(extra.get(p.dbid) || [])].filter(Boolean).slice(0, 8);
     const box = make('div', 'gal'), track = make('div', 'gtrack');
     photos.forEach((src, i) => {
       const figure = make('figure', '');

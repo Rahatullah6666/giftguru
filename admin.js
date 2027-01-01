@@ -61,28 +61,44 @@
     return { field, box: el('label', {}, label, field) };
   };
 
-  // Make the photo smaller in the browser, upload it, and return its public link
-  const upload = async file => {
-    const bitmap = await createImageBitmap(file);
+  // The admin moves and zooms the photo inside a 4:5 frame. What you see is what the shop shows
+  const frame = bitmap => new Promise(done => {
     const canvas = el('canvas', { width: 960, height: 1200 });
     const ctx = canvas.getContext('2d');
-    const draw = scale => {
-      const w = bitmap.width * scale, h = bitmap.height * scale;
-      ctx.drawImage(bitmap, (960 - w) / 2, (1200 - h) / 2, w, h);
-    };
     const fill = Math.max(960 / bitmap.width, 1200 / bitmap.height);
     const fit = Math.min(960 / bitmap.width, 1200 / bitmap.height);
-    ctx.fillStyle = '#eceeea';
-    ctx.fillRect(0, 0, 960, 1200);
-    if (fit / fill >= 0.7) {
-      draw(fill); // close to the right shape: fill the frame, trimming the edges a little
-    } else {
-      // very wide or very tall: keep the whole product on a soft blurred background
-      ctx.filter = 'blur(40px)';
-      draw(fill * 1.1);
-      ctx.filter = 'none';
-      draw(fit);
-    }
+    let scale = fill, x = 480, y = 600, last = null;
+    const draw = () => {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, 960, 1200);
+      const w = bitmap.width * scale, h = bitmap.height * scale;
+      ctx.drawImage(bitmap, x - w / 2, y - h / 2, w, h);
+    };
+    const zoom = el('input', { type: 'range', min: fit / fill, max: 3, step: 0.01, value: 1 });
+    zoom.setAttribute('aria-label', 'Zoom');
+    zoom.oninput = () => { scale = fill * zoom.value; draw(); };
+    canvas.onpointerdown = e => { last = e; canvas.setPointerCapture(e.pointerId); };
+    canvas.onpointerup = canvas.onpointercancel = () => last = null;
+    canvas.onpointermove = e => {
+      if (!last) return;
+      const ratio = 960 / canvas.clientWidth;
+      x += (e.clientX - last.clientX) * ratio;
+      y += (e.clientY - last.clientY) * ratio;
+      last = e;
+      draw();
+    };
+    const use = el('button', { textContent: 'Use this photo' });
+    const box = el('div', { className: 'cropper' }, el('div', {},
+      el('p', { textContent: 'Drag to centre the product. Use the slider to zoom.' }), canvas, zoom, use));
+    use.onclick = () => { box.remove(); done(canvas); };
+    draw();
+    document.body.append(box);
+  });
+
+  // Upload the framed photo and return its public link
+  const upload = async file => {
+    const bitmap = await createImageBitmap(file);
+    const canvas = await frame(bitmap);
     const blob = await new Promise(done => canvas.toBlob(done, 'image/jpeg', 0.85));
     await db('categories?select=id&limit=1'); // renews the login if needed
     const path = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
@@ -175,8 +191,8 @@
       };
       mine.forEach(addThumb);
       many.onchange = async () => {
-        const files = [...many.files].slice(0, 4 - mine.length);
-        if (!files.length) return say('Maximum 5 photos');
+        const files = [...many.files].slice(0, 7 - mine.length);
+        if (!files.length) return say('Maximum 8 photos');
         many.disabled = true;
         try {
           for (const [i, file] of files.entries()) {
@@ -190,7 +206,7 @@
         many.value = '';
         many.disabled = false;
       };
-      const moreBox = more ? [el('label', {}, 'More photos (up to 4): back, side, top', many), extra] : [el('p', { textContent: 'Run gallery.sql to add more photos.' })];
+      const moreBox = more ? [el('label', {}, 'More photos (up to 7): back, side, top, close up', many), extra] : [el('p', { textContent: 'Run gallery.sql to add more photos.' })];
       return el('div', { className: 'card' }, el('h3', { textContent: p.name }), shot, el('label', {}, 'Change photo', photo), ...moreBox,
         el('div', { className: 'row' }, cost.box, left.box, el('label', {}, 'In shop', live)), save);
     })];
