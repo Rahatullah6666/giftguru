@@ -1,0 +1,10 @@
+.share{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:30px;border:1px solid #d5d9ce;background:#fff;font-weight:600;font-size:13px}
+.freeship{margin-top:12px;padding:12px 14px;border-radius:16px;background:#f3f1e6;font-size:13px;font-weight:600;color:#143d2e}
+.freeship progress{display:block;width:100%;height:6px;margin-top:6px;accent-color:#143d2e}
+.buybar{position:sticky;bottom:-18px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fffffff2;border-top:1px solid #e4e7de;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.buybar span{display:grid;font-size:11px;color:#657069;line-height:1.3}.buybar b{font-size:20px;color:#17211c}
+.buybar .btn{flex:1;max-width:230px;text-align:center}
+.recent h3{margin-top:22px}
+.recent div{display:flex;gap:10px;overflow-x:auto}
+.recent button{flex:0 0 96px;display:grid;gap:4px;justify-items:center;font-size:11px;font-weight:600}
+.recent .thumb{width:96px;height:96px}
