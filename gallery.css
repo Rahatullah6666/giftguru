@@ -1,0 +1,16 @@
+/* every product photo fills the same 4:5 frame; thumbnails stand on the photo */
+.gal{min-width:0;position:relative;align-self:start;margin-top:8px}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;background:#eceeea}
+.gtrack figure{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;overflow:hidden}
+.gtrack img{width:100%;height:100%;object-fit:cover}
+.gthumbs{position:absolute;left:10px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:8px;padding:6px;border-radius:18px;background:#ffffff73;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #fff}
+.gthumbs button{width:44px;height:52px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#eceeea;padding:0}
+.gthumbs button.on{border-color:#143d2e;box-shadow:0 4px 12px #0003}
+.gthumbs img{width:100%;height:100%;object-fit:cover}
+.gcount{position:absolute;right:10px;bottom:10px;background:#0d2a1fb3;color:#fff;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:600}
+dialog .thumb img{object-fit:cover!important}
+dialog .gal img{object-fit:cover!important;background:#eceeea!important}
+/* whole product, centred, on a soft blurred copy of the same photo */
+.gtrack figure{position:relative;isolation:isolate}
+.gtrack figure::before{content:"";position:absolute;inset:-30px;background:var(--bg-photo) center/cover;filter:blur(22px) saturate(1.1);opacity:.75;z-index:-1}
+dialog .gtrack img{object-fit:contain!important;background:transparent!important}
