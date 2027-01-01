@@ -9,3 +9,4 @@ button{background:#143d2e;color:#fff;border:0;font-weight:600;cursor:pointer}
 label{display:block;font-size:12px;color:#657069;margin-top:8px;flex:1}label input,label select{margin-top:2px}
 #msg{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#0d2a1f;color:#fff;padding:10px 18px;border-radius:30px;width:max-content;max-width:92%}#msg:empty{display:none}
 .shot{display:block;width:120px;height:120px;object-fit:cover;border-radius:12px;margin-top:8px}.shot[hidden]{display:none}
+.extra{display:flex;flex-wrap:wrap;gap:8px}.extra span{position:relative}.extra img{display:block;width:64px;height:80px;object-fit:cover;border-radius:10px;margin-top:8px}.extra button{position:absolute;top:2px;right:-6px;width:24px;height:24px;padding:0;margin:0;border-radius:50%;background:#b23b2e;font-size:12px}

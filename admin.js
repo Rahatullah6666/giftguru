@@ -64,21 +64,25 @@
   // Make the photo smaller in the browser, upload it, and return its public link
   const upload = async file => {
     const bitmap = await createImageBitmap(file);
-    const canvas = el('canvas', { width: 840, height: 1200 });
+    const canvas = el('canvas', { width: 960, height: 1200 });
     const ctx = canvas.getContext('2d');
-    const draw = (scale, top) => {
+    const draw = scale => {
       const w = bitmap.width * scale, h = bitmap.height * scale;
-      ctx.drawImage(bitmap, (840 - w) / 2, top ?? (1200 - h) / 2, w, h);
+      ctx.drawImage(bitmap, (960 - w) / 2, (1200 - h) / 2, w, h);
     };
+    const fill = Math.max(960 / bitmap.width, 1200 / bitmap.height);
+    const fit = Math.min(960 / bitmap.width, 1200 / bitmap.height);
     ctx.fillStyle = '#eceeea';
-    ctx.fillRect(0, 0, 840, 1200);
-    // a soft, blurred copy fills the space around the photo
-    ctx.filter = 'blur(40px)';
-    draw(Math.max(840 / bitmap.width, 1200 / bitmap.height) * 1.1);
-    ctx.filter = 'none';
-    // the whole photo sits a little high, above the name and price
-    const fit = Math.min(840 / bitmap.width, 1200 / bitmap.height);
-    draw(fit, Math.max(0, (1200 - bitmap.height * fit) * 0.3));
+    ctx.fillRect(0, 0, 960, 1200);
+    if (fit / fill >= 0.7) {
+      draw(fill); // close to the right shape: fill the frame, trimming the edges a little
+    } else {
+      // very wide or very tall: keep the whole product on a soft blurred background
+      ctx.filter = 'blur(40px)';
+      draw(fill * 1.1);
+      ctx.filter = 'none';
+      draw(fit);
+    }
     const blob = await new Promise(done => canvas.toBlob(done, 'image/jpeg', 0.85));
     await db('categories?select=id&limit=1'); // renews the login if needed
     const path = `products/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
@@ -109,7 +113,8 @@
   };
 
   const products = async () => {
-    const [list, cats] = await Promise.all([db('products?select=*&order=name'), db('categories?select=id,name&order=name')]);
+    const [list, cats, more] = await Promise.all([db('products?select=*&order=name'), db('categories?select=id,name&order=name'),
+      db('product_images?select=*&order=created_at').catch(() => null)]);
 
     const name = input('Name'), price = input('Price (Rs.)', '', 'number'), stock = input('Stock', 10, 'number');
     const image = picker(), about = input('Description');
@@ -155,7 +160,38 @@
         } catch (error) { say(error.message); }
         photo.disabled = false;
       };
-      return el('div', { className: 'card' }, el('h3', { textContent: p.name }), shot, el('label', {}, 'Change photo', photo),
+      // Up to 4 extra photos (back, side, top, close up)
+      const extra = el('div', { className: 'extra' });
+      const mine = (more || []).filter(x => x.product_id === p.id);
+      const many = el('input', { type: 'file', accept: 'image/*', multiple: true });
+      const addThumb = row => {
+        const del = el('button', { textContent: '✕', title: 'Remove photo' });
+        const box = el('span', {}, el('img', { src: row.image_url, alt: '' }), del);
+        del.onclick = async () => {
+          try { await change('product_images?id=eq.' + row.id, 'DELETE'); box.remove(); mine.splice(mine.indexOf(row), 1); say('Removed'); }
+          catch (error) { say(error.message); }
+        };
+        extra.append(box);
+      };
+      mine.forEach(addThumb);
+      many.onchange = async () => {
+        const files = [...many.files].slice(0, 4 - mine.length);
+        if (!files.length) return say('Maximum 5 photos');
+        many.disabled = true;
+        try {
+          for (const [i, file] of files.entries()) {
+            say(`Uploading ${i + 1} of ${files.length}…`);
+            const [row] = await db('product_images', 'POST', { product_id: p.id, image_url: await upload(file) });
+            mine.push(row);
+            addThumb(row);
+          }
+          say('Photos added');
+        } catch (error) { say(error.message); }
+        many.value = '';
+        many.disabled = false;
+      };
+      const moreBox = more ? [el('label', {}, 'More photos (up to 4): back, side, top', many), extra] : [el('p', { textContent: 'Run gallery.sql to add more photos.' })];
+      return el('div', { className: 'card' }, el('h3', { textContent: p.name }), shot, el('label', {}, 'Change photo', photo), ...moreBox,
         el('div', { className: 'row' }, cost.box, left.box, el('label', {}, 'In shop', live)), save);
     })];
   };
